@@ -1,0 +1,33 @@
+:root {
+  --bulma-primary: #232628;
+  --bulma-link: #5799c1;
+  --bulma-text: #ffffff;
+
+  /* Fondos del tema */
+  --bulma-body-background-color: #16191b;
+  --bulma-background: #232628;
+
+  /* Hover */
+  --bulma-primary-hover: #90bad3;;
+}
+.button.is-link {
+  background-color: var(--bulma-link);
+  border-color: var(--bulma-link);
+  color: white;
+}
+
+.button.is-link:hover {
+  background-color: var(--bulma-primary-hover);
+  border-color: var(--bulma-primary-hover);
+}
+
+.navbar-item:hover {
+  background-color: var(--bulma-primary-hover);
+}
+
+.color {
+  background-color: #16191b; 
+}
+.a{
+    color: #FffFFF;
+}
