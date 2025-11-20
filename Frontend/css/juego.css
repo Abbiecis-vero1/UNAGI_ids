@@ -1,0 +1,21 @@
+
+.panel-interno {
+    background-color: var(--color-secundary);
+    height: 100%; 
+    padding: 1.5rem; 
+    border-radius: 8px; 
+    color:#ffffff;
+}
+
+.tarjeta {
+    background-color: var(--color-paneles); 
+    border-radius: 8px;
+    height: 100%; 
+}
+
+.title{
+    color: var(--color-p);
+}
+.tarjeta{
+    color: #ffffff;
+}
