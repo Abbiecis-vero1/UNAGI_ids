@@ -19,3 +19,18 @@
 .tarjeta{
     color: #ffffff;
 }
+.opcion-evidencia {
+    background-color: rgba(255, 255, 255, 0.05); 
+    border: 1px dashed #00d1b2;   
+    color: #fff;
+    border-radius: 4px;
+    cursor: grab; 
+}
+.zona-categoria {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px dashed #ce0b32;  
+    border-radius: 4px;
+}
+.title--h5{
+    color:rgb(209, 68, 68);
+}
