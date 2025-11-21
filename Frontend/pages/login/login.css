@@ -1,0 +1,89 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: url("https://cdn.discordapp.com/attachments/1440781202066767992/1440786690489979043/Diseno_sin_titulo_1.png?ex=692166eb&is=6920156b&hm=955bf2aaa03fcd58bcbcc2c0128e2e90576f4dab29ec34642a297a716af50329&") no-repeat center center/cover;
+    height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.65);
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.login-container {
+    position: relative;
+    width: 450px;
+    padding: 60px;
+    margin: auto;
+    margin-top: 70px;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 8px;
+    color: white;
+    z-index: 2;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #333;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    background: #e50914;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #f6121d;
+}
+
+.extra {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.remember {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
