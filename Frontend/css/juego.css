@@ -11,13 +11,20 @@
     background-color: var(--color-paneles); 
     border-radius: 8px;
     height: 100%; 
+    color: #ffffff;
+    transition: transform 0.3s ease;
 }
-
+.tarjeta:hover {
+    transform: translateY(-5px); 
+}
+.cont-juego{
+    background-color: var(--color-paneles); 
+    border-radius: 8px;
+    height: 100%; 
+    color: #ffffff;
+}
 .title{
     color: var(--color-p);
-}
-.tarjeta{
-    color: #ffffff;
 }
 .opcion-evidencia {
     background-color: var(--third-color); 
@@ -25,6 +32,9 @@
     color: #fff;
     border-radius: 4px;
     cursor: grab; 
+}
+.opcion-evidencia:hover{
+    background-color: var(--third-color-hover);
 }
 .zona-categoria {
     background-color: var(--third-color);
@@ -45,6 +55,7 @@
     height: auto;
     background-color: var(--third-color);
     border:none;
+    transition: transform 0.3s ease;
 }
 .option:hover{
     background-color: var(--color-link);

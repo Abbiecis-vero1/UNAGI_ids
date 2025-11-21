@@ -6,6 +6,7 @@
     --color-link: #9c76a2;
     --color-p: #d292dc;
     --third-color: rgba(255, 255, 255, 0.05);
+    --third-color-hover: rgba(255, 255, 255, 0.158);
 }/*
 :root {
     --color-primary: #010b14;
