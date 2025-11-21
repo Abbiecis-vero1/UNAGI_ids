@@ -10,7 +10,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+        <nav class="navbar" role="navigation" aria-label="main navigation">
         <div class="navbar-brand">
             <a class="navbar-item" href="https://bulma.io">
                 <svg width="640" height="160" viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -51,15 +51,138 @@
             </div>
     </nav>
     </header>
-    <section>
-        <div class="container">
-        <h1>Nombre del juego</h1>
+    <section class="section">
+        <div class="container has-text-centered mb-4">
+        <h1 class="title has-text-white mb-2 mt-2">Nombre del juego</h1>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi quasi fugiat mollitia molestias inventore quod, minima magnam, nulla repellendus officiis velit atque? Iusto quas molestiae error doloremque reic</p>
         </div>
-        <div>
-            
+        <!--CAJA DE INFO DE GENERAL-->
+        <div class="container">
+            <div class="caja columns is-variable">    
+                <!--CAJA INFO CASO-->           
+                <div class="caja__info column is-two-fifths">
+                    <div class="panel-interno">
+                        <h2 class="title is-4 mb-4">Informacion del Caso</h2>
+                        <p><strong>Víctima:</strong> Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología</p>
+                        <p><strong>Escena:</strong> Oficina privada del museo</p>
+                        <p><strong>Causa de muerte:</strong> Envenenamiento por ricina</p>
+                        <p><strong>Elemento peculiar:</strong> Falta un artefacto precolombino valioso</p>
+                        <p><strong>Hora del crimen:</strong> Entre las 21:30 y 22:30</p>
+                        <h3 class="title is-5 mb-0 mt-3">Tu mision:</h3>
+                        <p>Completa todos los mini-juegos de investigación para reunir pruebas y determinar al culpable.</p>
+                    </div>
+                </div>
+            <!--CAJA SOSPECHSOS-->
+                <div class="caja__sospechoso column">       
+                    <div class="panel-interno p-5"> 
+                        <h2 class="title is-4 mb-4">Sospechosos</h2>
+                        <div class="columns is-variable is-3"> 
+                            <div class="column">
+                                <div class="tarjeta p-4">
+                                    <p><strong>Relación:</strong> Asistente del curador</p>
+                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
+                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="tarjeta p-4">
+                                    <p><strong>Relación:</strong> Asistente del curador</p>
+                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
+                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="tarjeta p-4">
+                                    <p><strong>Relación:</strong> Asistente del curador</p>
+                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
+                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--CONTENEDOR PARA JUEGO AGARRAR Y ARRASTRAR-->
+        <div class="container mt-5">         
+            <div class="panel-interno" style="border-radius: 10px;">
+                
+                <h2 class="title is-4 mb-1">Análisis de Evidencias</h2>
+                <p class="has-text-white mb-5">Arrastra cada evidencia a la categoría correcta...</p> 
+                <div class="columns is-variable">
+                    <div class="column is-half">
+                        <div class="tarjeta p-4"> 
+                            <div class="opcion-evidencia p-2 mb-3">
+                                Huellas de Sofía en la vitrina
+                            </div>
+
+                            <div class="opcion-evidencia p-2 mb-3">
+                                Café envenenado con ricina
+                            </div>
+
+                            <div class="opcion-evidencia p-2 mb-3">
+                                Mensajes amenazantes de Carlos
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-half">
+                        <div class="tarjeta p-4">   
+                            <div class="zona-categoria p-4 mb-3">
+                                <h5 class="has-text-weight-bold title--h5">MOTIVO</h5>
+                                <p class="is-size-7 has-text-grey-light">Razones para cometer el crimen</p>
+                            </div>
+
+                            <div class="zona-categoria p-4 mb-3">
+                                <h5 class="has-text-weight-bold title--h5">MÉTODO</h5>
+                                <p class="is-size-7 has-text-grey-light">Cómo se cometió el crimen</p>
+                            </div>
+
+                            <div class="zona-categoria p-4 mb-3">
+                                <h5 class="has-text-weight-bold title--h5">OPORTUNIDAD</h5>
+                                <p class="is-size-7 has-text-grey-light">Posibilidad de cometer el crimen</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="buttons mt-2">
+                    <button class="button is-success">Verificar Clasificación</button>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-5">
+            <div class="columns">
+                <div class="caja__sospechoso column">       
+                    <div class="panel-interno p-5"> 
+                        <h2 class="title is-4 mb-4">Sospechosos</h2>
+                        <div class="columns is-variable is-3"> 
+                            <div class="column">
+                                <div class="tarjeta p-4">
+                                    <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="tarjeta p-4">
+                                    <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="tarjeta p-4">
+                                    <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="buttons mt-2">
+                                <button class="button is-success">Verificar Sospechoso</button>
+                            </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
+    
     <script src="../js/main.js"></script>
 </body>
 </html>

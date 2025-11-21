@@ -1,33 +1,35 @@
 :root {
-  --bulma-primary: #232628;
-  --bulma-link: #5799c1;
-  --bulma-text: #ffffff;
-
-  /* Fondos del tema */
-  --bulma-body-background-color: #16191b;
-  --bulma-background: #232628;
-
-  /* Hover */
-  --bulma-primary-hover: #90bad3;;
+    --color-primary: #16191b;
+    --color-secundary: #232628;
+    --color-paneles: #292c2e;
+    --color-bottom: #9c76a2;
+    --color-link: #9c76a2;
+    --color-p: #d292dc;
+}/*
+:root {
+    --color-primary: #010b14;
+    --color-secundary: #222224;
+    --color-paneles: #041629;
+    --color-bottom: #9c76a2;
+    --color-link: #9c76a2;
+}*/
+.navbar{
+    background-color: var(--color-secundary);
 }
 .button.is-link {
-  background-color: var(--bulma-link);
-  border-color: var(--bulma-link);
+  background-color: var(--color-link);
   color: white;
 }
 
 .button.is-link:hover {
-  background-color: var(--bulma-primary-hover);
+  background-color: var(--color-link);
   border-color: var(--bulma-primary-hover);
 }
 
 .navbar-item:hover {
-  background-color: var(--bulma-primary-hover);
+  background-color: var(--color-link);
 }
 
-.color {
-  background-color: #16191b; 
-}
 .a{
     color: #FffFFF;
 }

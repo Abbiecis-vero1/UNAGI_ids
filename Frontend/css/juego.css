@@ -1,0 +1,36 @@
+
+.panel-interno {
+    background-color: var(--color-secundary);
+    height: 100%; 
+    padding: 1.5rem; 
+    border-radius: 8px; 
+    color:#ffffff;
+}
+
+.tarjeta {
+    background-color: var(--color-paneles); 
+    border-radius: 8px;
+    height: 100%; 
+}
+
+.title{
+    color: var(--color-p);
+}
+.tarjeta{
+    color: #ffffff;
+}
+.opcion-evidencia {
+    background-color: rgba(255, 255, 255, 0.05); 
+    border: 1px dashed #00d1b2;   
+    color: #fff;
+    border-radius: 4px;
+    cursor: grab; 
+}
+.zona-categoria {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px dashed #ce0b32;  
+    border-radius: 4px;
+}
+.title--h5{
+    color:rgb(209, 68, 68);
+}
