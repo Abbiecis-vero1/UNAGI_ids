@@ -1,6 +1,6 @@
 
 .panel-interno {
-    background-color: var(--color-secundary);
+    background-color: var(--color-secondary);
     height: 100%; 
     padding: 1.5rem; 
     border-radius: 8px; 
@@ -20,17 +20,32 @@
     color: #ffffff;
 }
 .opcion-evidencia {
-    background-color: rgba(255, 255, 255, 0.05); 
+    background-color: var(--third-color); 
     border: 1px dashed #00d1b2;   
     color: #fff;
     border-radius: 4px;
     cursor: grab; 
 }
 .zona-categoria {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--third-color);
     border: 1px dashed #ce0b32;  
     border-radius: 4px;
 }
 .title--h5{
     color:rgb(209, 68, 68);
+}
+.caja-pregunta{
+    background-color: var(--color-paneles);
+}
+.pregunta{
+    background-color: red;
+}
+.option{
+    white-space: normal;
+    height: auto;
+    background-color: var(--third-color);
+    border:none;
+}
+.option:hover{
+    background-color: var(--color-link);
 }

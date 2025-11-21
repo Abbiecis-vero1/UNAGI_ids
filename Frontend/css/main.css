@@ -1,20 +1,21 @@
 :root {
     --color-primary: #16191b;
-    --color-secundary: #232628;
+    --color-secondary: #232628;
     --color-paneles: #292c2e;
     --color-bottom: #9c76a2;
     --color-link: #9c76a2;
     --color-p: #d292dc;
+    --third-color: rgba(255, 255, 255, 0.05);
 }/*
 :root {
     --color-primary: #010b14;
-    --color-secundary: #222224;
+    --color-secondary: #222224;
     --color-paneles: #041629;
     --color-bottom: #9c76a2;
     --color-link: #9c76a2;
 }*/
 .navbar{
-    background-color: var(--color-secundary);
+    background-color: var(--color-secondary);
 }
 .button.is-link {
   background-color: var(--color-link);
