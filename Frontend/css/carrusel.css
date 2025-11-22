@@ -1,0 +1,67 @@
+
+/* El hero necesita posición relativa para que el carrusel pueda ir detrás */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* CONTENEDOR DEL CARRUSEL (fondo) */
+.carousel-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Fondo detrás del texto */
+    overflow: hidden;
+}
+
+
+/* Cada slide ocupa todo el hero */
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Ocultas por defecto */
+    transition: opacity 1s ease-in-out;
+}
+
+
+/* Slide visible */
+.carousel-slide.active {
+    opacity: 1;
+}
+
+
+/* Las imágenes se ajustan */
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* (Opcional) Oscurecer un poco la imagen para que el texto se lea mejor */
+.carousel-slide::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45); /* capa oscura */
+    z-index: 1;
+}
+
+/* Asegurar que el texto esté por encima */
+.hero-body {
+    position: relative;
+    z-index: 2;
+}
+
+
