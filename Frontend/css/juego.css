@@ -1,3 +1,9 @@
+:root {
+    --color-code: #14181f;
+}
+.title{
+    color: var(--color-p);
+}
 
 .panel-interno {
     background-color: var(--color-secondary);
@@ -23,9 +29,24 @@
     height: 100%; 
     color: #ffffff;
 }
-.title{
-    color: var(--color-p);
+/*css del introduccir codigo*/
+.cont-code{
+    background-color: var(--color-primary); 
+    border-radius: 8px;
+    height: 100%; 
+    color: #ffffff;
 }
+.cont-display{
+    border:solid 1px #575a5f;
+    border-radius: 5px;
+}
+.boton-code{
+    background-color: var(--third-color);
+}
+.boton-code:hover{
+    background-color: #575a5f;
+}
+/*----------------*/
 .opcion-evidencia {
     background-color: var(--third-color); 
     border: 1px dashed #00d1b2;   
