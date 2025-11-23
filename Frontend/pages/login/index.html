@@ -3,32 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detectives - Iniciar Sesión</title>
+    <title>Academia de Detectives - Iniciar Sesión</title>
 
      <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
+    <div class="background"></div>
     <div class="overlay"></div>
 
-    <div class="login-container">
-        <h2>Iniciar sesión</h2>
+    <div class="form-container-wrapper">
+        <div class="form-container">
+            <h2>Iniciar sesión</h2>
 
-        <form>
             <input type="text" placeholder="Email o usuario">
             <input type="password" placeholder="Contraseña">
             <button class="btn">Iniciar sesión</button>
 
-            <div class="remember">
-                <input type="checkbox" id="rec">
-                <label for="rec">Recordarme</label>
-            </div>
-
-            <p class="extra">
-                ¿Primera vez aquí? <a href="../register/register.html">Registrate</a>
+            <div class="extra">
+                <label class="remember">
+                    <input type="checkbox"> Recordarme
+                </label>
+            <p>¿Primera vez acá? <a href="../registro/index.html">Registrate</a>
             </p>
-
-        </form>
     </div>
 </body>
 </html>
