@@ -1,25 +1,43 @@
-const slides = document.querySelectorAll('.carousel-slide');
-let index = 0;
+document.addEventListener("DOMContentLoaded", () => {
 
+  // ---------- CARRUSEL ----------
+  const slides = document.querySelectorAll('.carousel-slide');
+  let index = 0;
 
-function showSlide(i) {
-    slides.forEach(slide => slide.classList.remove('active'));
-    slides[i].classList.add('active');
-}
+  function showSlide(i) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[i].classList.add('active');
+  }
 
+  function nextSlide() {
+      index++;
+      if (index >= slides.length) {
+          index = 0; 
+      }
+      showSlide(index);
+  }
 
-function nextSlide() {
-    index++;
-    if (index >= slides.length) {
-        index = 0; // Volver al inicio
-    }
-    showSlide(index);
-}
+  if (slides.length > 0) {
+      setInterval(nextSlide, 4000);
+      showSlide(index);
+  }
 
-setInterval(nextSlide, 4000);
+  // ---------- FADE IN ----------
+  const frases = document.querySelectorAll('.fade-in');
 
-showSlide(index);
+  function mostrarAlHacerScroll() {
+    const trigger = window.innerHeight * 0.9;
 
+    frases.forEach(frase => {
+      const top = frase.getBoundingClientRect().top;
+      if (top < trigger) {
+        frase.classList.add('visible');
+      }
+    });
+  }
 
+  window.addEventListener('scroll', mostrarAlHacerScroll);
+  mostrarAlHacerScroll();
 
+});
 

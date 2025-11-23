@@ -67,13 +67,28 @@
 
 /*   * CONTENIDO DEL SEGUNDO HERO  */
 
-.sobre-juego {
-    background-image: url('../img/secunfondo.png'); /* <- Aquí pones la URL */
-    background-size: cover;
-    background-position: center;
-    color: white; /* Ajusta según la visibilidad del texto */
-    position: relative;
+/* Fondo compartido para TODAS las secciones */
+body {
+  background-image: url('../img/secunfondo.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  position: relative; /* Necesario para que el overlay se posicione bien */
+  z-index: 0;
 }
+
+body::before {
+  content: "";
+  position: fixed; /* cubre siempre toda la pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* la oscuridad */
+  z-index: -1; /* queda detrás de TODO el contenido */
+}
+
 
 .sobre-juego::after{
     content: "";
@@ -82,7 +97,6 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(27, 27, 27, 0.9); /* capa oscura */
     z-index: 0;
 
 }
@@ -147,7 +161,7 @@
 
 .sobre-juego-hover-pequeño:hover {
   transform: translateY(-5px);
-  background-color: rgba(10, 0, 26, 0.9);
+  background-color: rgba(10, 0, 26, 0.7);
 }
 
 /* --- CAMBIO EN EL HOVER --- */
@@ -158,6 +172,92 @@
   margin-bottom: 5px;
   
 }
+
+
+/* TERCERA PARTE HOME /*
+
+/* Tarjeta azul estilo FBI */
+.fbi-box {
+  border-left: 10px solid #0c4499;
+  border-right: 10px solid #0c4499;
+  background: #020a1f;
+  
+}
+
+/* Tarjeta rojo peligro */
+.danger-box {
+  border-left: 10px solid #d63131;
+  border-right: 10px solid #d63131;
+  background: #3b0707;
+  
+}
+
+/* Texto consistente */
+.fbi-box ul li,
+.danger-box ul li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* Fade-in (tu animación) */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tipografía global para tu sección */
+.fbi-box h3,
+.danger-box h3 {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 1px;
+}
+
+.fbi-box ul li,
+.danger-box ul li {
+  font-family: "Roboto Slab", serif;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Para que el texto esté por encima */
+.danger-box * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ✨ Fade-in suave */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Footer */
+
+.footer{
+  background-color: #16191b;
+}
+.img-footer {
+    max-height: 80px; 
+    width: auto;      
+    object-fit: contain; 
+}
+#p-footer{
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
 
 
 
