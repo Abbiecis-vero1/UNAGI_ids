@@ -112,15 +112,13 @@
                 <p class="has-text-white mb-5">Arrastra cada evidencia a la categoría correcta...</p> 
                 <div class="columns is-variable">
                     <div class="column is-half">
-                        <div class="tarjeta p-4"> 
+                        <div class="cont-juego p-4"> 
                             <div class="opcion-evidencia p-2 mb-3">
                                 Huellas de Sofía en la vitrina
                             </div>
-
                             <div class="opcion-evidencia p-2 mb-3">
                                 Café envenenado con ricina
                             </div>
-
                             <div class="opcion-evidencia p-2 mb-3">
                                 Mensajes amenazantes de Carlos
                             </div>
@@ -128,7 +126,7 @@
                     </div>
 
                     <div class="column is-half">
-                        <div class="tarjeta p-4">   
+                        <div class="cont-juego p-4">   
                             <div class="zona-categoria p-4 mb-3">
                                 <h5 class="has-text-weight-bold title--h5">MOTIVO</h5>
                                 <p class="is-size-7 has-text-grey-light">Razones para cometer el crimen</p>
@@ -152,25 +150,105 @@
                 </div>
             </div>
         </div>
+        <!--CONTENEDOR CODIGO-->
+        <div class="container mt-5">
+            <div class="panel-interno" style="border-radius: 10px;">
+                
+                <h2 class="title is-4 mb-1">Codigo encontrado</h2>
+                <p class="has-text-white mb-5">Haz encontrado algun codigo? puedes probar suerte</p> 
+                <div class="columns is-centered">
+                    <div class="column is-half">
+                        <div class="cont-code p-4"> 
+                            <div class="cont-display mb-3 has-text-centered is-size-2">
+                               - - - -
+                            </div>
+                            <div class="columns is-multiline is-mobile is-variable is-2">
+                                
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">1</button></div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">2</button></div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">3</button></div>
+
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">4</button></div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">5</button></div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">6</button></div>
+
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">7</button></div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">8</button></div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">9</button></div>
+
+                                <div class="column is-4">
+                                    <button class="button is-fullwidth is-light" >C</button>
+                                </div>
+                                <div class="column is-4"><button class="button boton-code is-fullwidth">0</button></div>
+                                <div class="column is-4">
+                                    <button class="button is-fullwidth is-primary">↵</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--CONTENEDOR DEL JUEGO DE PREGUNTAS-->
+        <div class="container mt-5">
+            <div class="panel-interno">
+                <h2 class="title is-4 mb-1">Análisis de Declaraciones</h2>
+                <p class="has-text-white mb-5">Selecciona la opcion que contradice la respuesta del acusado</p> 
+                <div class="columns"> 
+                    <div class="column"> 
+                        <div class="p-4 cont-juego">
+                            <h4 class="is-size-5 mb-5 has-text-centered">Declaración de Sofía: "Estuve en casa viendo películas toda la noche"</h4>
+
+                            <div class="buttons is-centered">
+                                
+                                <button class="button has-text-white mb-3 option p-3">
+                                    Huellas en la escena del crimen
+                                </button>
+
+                                <button class="button has-text-white mb-3 option p-3">
+                                    Registro de su tarjeta en cafetería a las 21:15
+                                </button>
+
+                                <button class="button has-text-white mb-3 option p-3">
+                                    Conocimiento del sistema de alarmas
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--CONTENEDOR DECISION FINAL-->
         <div class="container mt-5">
             <div class="columns">
                 <div class="caja__sospechoso column">       
                     <div class="panel-interno p-5"> 
                         <h2 class="title is-4 mb-4">Sospechosos</h2>
+                        <p class="has-text-white mb-5">Selecciona quien es el culpable segun lo recolectado</p> 
                         <div class="columns is-variable is-3"> 
                             <div class="column">
-                                <div class="tarjeta p-4">
+                                <div class="tarjeta p-4" style="background-color: var(--third-color);">
                                     <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
+                                    <p><strong>Relación:</strong> Asistente del curador</p>
+                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
+                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
                                 </div>
                             </div>
                             <div class="column">
-                                <div class="tarjeta p-4">
+                                <div class="tarjeta p-4" style="background-color: var(--third-color);">
                                     <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
+                                    <p><strong>Relación:</strong> Asistente del curador</p>
+                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
+                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
                                 </div>
                             </div>
                             <div class="column">
-                                <div class="tarjeta p-4">
+                                <div class="tarjeta p-4" style="background-color: var(--third-color);">
                                     <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
+                                    <p><strong>Relación:</strong> Asistente del curador</p>
+                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
+                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
                                 </div>
                             </div>
                         </div>
@@ -182,6 +260,28 @@
             </div>
         </div>
     </section>
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="columns">
+                <div class="column">
+                    <h4>Seguinos:</h4>
+                    <p id="p-footer">@lu</p>
+                    <p id="p-footer">@cami</p>
+                    <p id="p-footer">@abbie</p>
+                    <p id="p-footer">@max</p>
+                </div>
+                <div class="column is-narrow">
+                    <img src="../img/lofk.png" class="img-footer" alt="">
+                </div>
+                <div class="column">
+                    <h4>Contacto:</h4>
+                    <p id="p-footer">11-2233-4455</p>
+                    <p id="p-footer">Calle Falsa 123</p>
+                    <p>Andate Moretti</p>
+                </div>
+            </div>
+        </div>
+    </footer>
     
     <script src="../js/main.js"></script>
 </body>
