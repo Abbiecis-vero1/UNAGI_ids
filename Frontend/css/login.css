@@ -10,7 +10,7 @@ body {
 }
 
 .background {
-    background: url("https://media.discordapp.net/attachments/1440781202066767992/1440786690489979043/Diseno_sin_titulo_1.png?ex=692166eb&is=6920156b&hm=955bf2aaa03fcd58bcbcc2c0128e2e90576f4dab29ec34642a297a716af50329&=&format=webp&quality=lossless&width=1210&height=681");
+    background: url("../img/fondo.webp");
     position: fixed;
     top: 0;
     right: 0;
