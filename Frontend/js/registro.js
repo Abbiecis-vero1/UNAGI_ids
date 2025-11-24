@@ -17,6 +17,24 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const birth = new Date(birthDate);
+        const today = new Date();
+
+        let edad = today.getFullYear() - birth.getFullYear();
+        const difmes = today.getMonth() - birth.getMonth();
+
+        if (edad < 13) {
+            alert("Debes tener al menos 13 años para crear tu cuenta")
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+        alert("Por favor, ingrese un correo electrónico válido.");
+        return;
+        }
+
         if (password.length < 6) {
             alert("La contraseña debe tener al menos 6 caracteres.");
             return;
