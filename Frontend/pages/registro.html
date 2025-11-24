@@ -19,12 +19,12 @@
 
             <div class="input-group">
                 <label>Nombre completo</label>
-                <input type="text" required>
+                <input type="text" name="fullname" required>
             </div>
 
             <div class="input-group">
                 <label>Pais</label>
-                <input type="text" name="Pais" required />
+                <input type="text" name="pais" required />
             </div>
 
             <div class="input-group">
@@ -34,26 +34,27 @@
 
             <div class="input-group">
                 <label>Email</label>
-                <input type="email" required>
+                <input type="email" name="email" required>
             </div>
 
             <div class="input-group">
                 <label>Contraseña (mín. 6 caracteres)</label>
-                <input type="password" minlength="6" required>
+                <input type="password" name="password" minlength="6" required>
             </div>
 
             <div class="input-group">
                 <label>Repetir contraseña</label>
-                <input type="password" required>
+                <input type="password" name="confirmPassword" required>
             </div>
 
             <button class="btn-create">Crear cuenta</button>
 
             <p class="login-link">
-                ¿Ya tenés cuenta? <a href="../login/index.html">Iniciar sesión</a>
+                ¿Ya tenés cuenta? <a href="../pages/login.html">Iniciar sesión</a>
             </p>
 
         </form>
+        <script src="../js/registro.js"></script>
     </div>
 </div>
 </body>
