@@ -1,0 +1,30 @@
+/* Tarjeta azul estilo FBI */
+.fbi-box {
+  border-left: 6px solid #062655;
+  background: #f8faff;
+}
+
+/* Tarjeta rojo peligro */
+.danger-box {
+  border-left: 6px solid #6e0505;
+  background: #fff8f8;
+}
+
+/* Texto consistente */
+.fbi-box ul li,
+.danger-box ul li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* Fade-in (tu animación) */
+.fade-in {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
