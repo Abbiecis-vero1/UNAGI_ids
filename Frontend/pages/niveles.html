@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel con Botón Inferior Derecho</title>
+    <link rel="stylesheet" href="../css/niveles.css">   
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+<body>
+    <br>
+    <div class="nivel0">
+        <h2 class="nivel0-titulo">Nivel 0</h2>
+    </div>
+    <br>
+    <br>
+    <div class="carrusel-container">
+        <button class="flecha flecha-izquierda" onclick="moverCarrusel(-1)">&#10094;</button>
+        <div class="carrusel" id="carrusel">
+            <div class="nivel nivel1">
+                <div class="nivel-content">
+                    <h3 class="nivel-titulo">Nivel 1</h3>
+                    <p class="nivel-descripcion">Descripción del nivel 1. Explora paisajes naturales y descubre secretos ocultos en los bosques. Aventúrate en un mundo lleno de misterios por resolver.</p>
+                    <div class="jugar-btn-container">
+                        <button class="jugar-btn" onclick="jugarNivel(1)">
+                            <i class="fas fa-play"></i> JUGAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="nivel nivel2">
+                <div class="nivel-content">
+                    <h3 class="nivel-titulo">Nivel 2</h3>
+                    <p class="nivel-descripcion">Desafía las alturas en las montañas más peligrosas. Supera obstáculos y alcanza la cima. Cada paso te acerca a vistas espectaculares.</p>
+                    <div class="jugar-btn-container">
+                        <button class="jugar-btn" onclick="jugarNivel(2)">
+                            <i class="fas fa-play"></i> JUGAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="nivel nivel3">
+                <div class="nivel-content">
+                    <h3 class="nivel-titulo">Nivel 3</h3>
+                    <p class="nivel-descripcion">Sumérgete en las profundidades del océano y descubre tesoros submarinos escondidos. La vida marina te espera en cada rincón.</p>
+                    <div class="jugar-btn-container">
+                        <button class="jugar-btn" onclick="jugarNivel(3)">
+                            <i class="fas fa-play"></i> JUGAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="flecha flecha-derecha" onclick="moverCarrusel(1)">&#10095;</button>
+        
+        <div class="indicadores">
+            <span class="indicador activo" onclick="irANivel(0)"></span>
+            <span class="indicador" onclick="irANivel(1)"></span>
+            <span class="indicador" onclick="irANivel(2)"></span>
+        </div>
+    </div>
+
+    <script src="../js/niveles.js"></script>
+</body>
+</html>
