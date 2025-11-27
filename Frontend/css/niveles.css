@@ -3,42 +3,10 @@
     padding: 0;
     box-sizing: border-box;
 }
-/*NAVBAR*/
-:root {
-    --color-primary: #16191b;
-    --color-secondary: #232628;
-    --color-paneles: #292c2e;
-    --color-bottom: #9c76a2;
-    --color-link: #9c76a2;
-    --color-p: #d292dc;
-    --third-color: rgba(255, 255, 255, 0.05);
-    --third-color-hover: rgba(255, 255, 255, 0.158);
-}
-.navbar{
-    background-color: var(--color-secondary);
-}
-.button.is-link {
-  background-color: var(--color-link);
-  color: white;
-}
-
-.button.is-link:hover {
-  background-color: var(--color-link);
-  border-color: var(--bulma-primary-hover);
-}
-
-.navbar-item:hover {
-  background-color: var(--color-link);
-}
-
-.a{
-    color: #FffFFF;
-}
 /*BODY*/
 body {
     font-family: 'Arial', sans-serif;
-    background: url("../img/imagen_fondo.png") no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
     min-height: 100vh;
     position: relative;
 }

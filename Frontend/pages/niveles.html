@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrusel con Botón Inferior Derecho</title>
-    <link rel="stylesheet" href="../css/niveles.css">   
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="../css/niveles.css">   
+    <link rel="stylesheet" href="../css/main.css">
 </head>
 <body>
     <!--NAVBAR-->
@@ -37,10 +38,10 @@
                     <div class="navbar-end">
                         <div class="navbar-item">
                             <div class="buttons">
-                                <a class="button is-link">
+                                <a class="button is-link" href="registro.html">
                                     <strong>Sign up</strong>
                                 </a>
-                                <a class="button is-light">
+                                <a class="button is-light" href="login.html">
                                     Log in
                                 </a>
                             </div>
@@ -65,9 +66,7 @@
                     <h3 class="nivel-titulo">Nivel 1</h3>
                     <p class="nivel-descripcion">Descripción del nivel 1. Explora paisajes naturales y descubre secretos ocultos en los bosques. Aventúrate en un mundo lleno de misterios por resolver.</p>
                     <div class="jugar-btn-container">
-                        <button class="jugar-btn" onclick="jugarNivel(1)">
-                            <i class="fas fa-play"></i> JUGAR
-                        </button>
+                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
                     </div>
                 </div>
             </div>
@@ -76,9 +75,7 @@
                     <h3 class="nivel-titulo">Nivel 2</h3>
                     <p class="nivel-descripcion">Desafía las alturas en las montañas más peligrosas. Supera obstáculos y alcanza la cima. Cada paso te acerca a vistas espectaculares.</p>
                     <div class="jugar-btn-container">
-                        <button class="jugar-btn" onclick="jugarNivel(2)">
-                            <i class="fas fa-play"></i> JUGAR
-                        </button>
+                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
                     </div>
                 </div>
             </div>
@@ -87,9 +84,7 @@
                     <h3 class="nivel-titulo">Nivel 3</h3>
                     <p class="nivel-descripcion">Sumérgete en las profundidades del océano y descubre tesoros submarinos escondidos. La vida marina te espera en cada rincón.</p>
                     <div class="jugar-btn-container">
-                        <button class="jugar-btn" onclick="jugarNivel(3)">
-                            <i class="fas fa-play"></i> JUGAR
-                        </button>
+                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
                     </div>
                 </div>
             </div>
@@ -103,15 +98,15 @@
         </div>
     </div>
     <!--FOOTER-->
-    <footer class="footer">
+   <footer class="footer">
         <div class="content has-text-centered">
             <div class="columns">
                 <div class="column">
                     <h4>Seguinos:</h4>
-                    <p id="p-footer">@lu</p>
-                    <p id="p-footer">@cami</p>
-                    <p id="p-footer">@abbie</p>
-                    <p id="p-footer">@max</p>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@cami</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@abbie</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@max</a>
                 </div>
                    <img src="../img/lofk.png" class="img-footer" alt="">
                 <div class="column">
@@ -134,7 +129,6 @@
             </div>
         </div>
     </footer>
-
     <script src="../js/niveles.js"></script>
 </body>
 </html>

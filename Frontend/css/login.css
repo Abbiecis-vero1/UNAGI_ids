@@ -10,7 +10,7 @@ body {
 }
 
 .background {
-    background: url("../img/fondo.webp");
+    background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
     position: fixed;
     top: 0;
     right: 0;
@@ -26,7 +26,6 @@ body {
     height: 100%;
     top: 0;
     left: 0;
-    background: rgba(0,0,0,0.6);
     z-index: 1;
 }
 
@@ -43,9 +42,9 @@ body {
 .login-container {
     width: 100%;
     max-width: 480px;
-    background: #2c2c2c;
+    background: #000000a1;
     padding: 40px 50px;
-    border-radius: 14px;
+    border-radius: 7px;
     color: #fff;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
     box-sizing: border-box;
