@@ -43,6 +43,8 @@ body {
 .login-container {
     width: 100%;
     max-width: 480px;
+    gap: 18px;
+    margin: 0 auto;
     background: #2c2c2c;
     padding: 40px 50px;
     border-radius: 14px;
@@ -68,6 +70,7 @@ input {
     border-radius: 8px;
     color: #fff;
     font-size: 16px;
+    box-sizing: border-box; 
 }
 
 input::placeholder {
@@ -92,8 +95,9 @@ input::placeholder {
 }
 
 .extra {
-    margin-top: 15px;
-    font-size: 14px;
+    width: 100%;
+    margin-top: 10px;
+    text-align: left;
     color: #ccc;
 }
 
@@ -107,15 +111,27 @@ a:hover {
 }
 
 .remember {
-    margin-top: 10px;
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: flex-start;
+    gap: 4px;
+    margin: 0; 
+    padding: 0;
+}
+
+.remember input {
+    margin: 0; 
+    width: auto;      
+    height: auto;
+}
+
+.remember label {
+    cursor: pointer;
+    user-select: none;
 }
 
 @media (max-width: 520px) {
     .login-container {
-        width: 92%;
         padding: 20px;
         border-radius: 10px;
     }
