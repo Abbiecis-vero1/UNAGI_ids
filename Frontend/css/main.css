@@ -1,22 +1,17 @@
 :root {
-    --color-primary: #16191b;
-    --color-secondary: #232628;
-    --color-paneles: #292c2e;
+    --color-primary: #171717;
+    --color-secondary: #111;
+    --color-navbar: #0f0f0f;
+    --color-paneles: #1e1e1e;
     --color-bottom: #9c76a2;
-    --color-link: #9c76a2;
-    --color-p: #d292dc;
+    --color-link: rgb(155, 125, 94);
+    --color-p: rgb(255, 255, 255);
     --third-color: rgba(255, 255, 255, 0.05);
     --third-color-hover: rgba(255, 255, 255, 0.158);
-}/*
-:root {
-    --color-primary: #010b14;
-    --color-secondary: #222224;
-    --color-paneles: #041629;
-    --color-bottom: #9c76a2;
-    --color-link: #9c76a2;
-}*/
+}
+
 .navbar{
-    background-color: var(--color-secondary);
+    background-color: var(--color-navbar);
 }
 .button.is-link {
   background-color: var(--color-link);
@@ -36,7 +31,7 @@
     color: #FffFFF;
 }
 .footer{
-  background-color: #16191b;
+  background-color: #0f0f0f;
 }
 .img-footer {
     max-height: 80px; 
