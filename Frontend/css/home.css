@@ -1,0 +1,272 @@
+
+/* El hero necesita posición relativa para que el carrusel pueda ir detrás */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* CONTENEDOR DEL CARRUSEL (fondo) */
+.carousel-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Fondo detrás del texto */
+    overflow: hidden;
+}
+
+
+/* Cada slide ocupa todo el hero */
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Ocultas por defecto */
+    transition: opacity 1s ease-in-out;
+}
+
+
+/* Slide visible */
+.carousel-slide.active {
+    opacity: 1;
+}
+
+
+/* Las imágenes se ajustan */
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* (Opcional) Oscurecer un poco la imagen para que el texto se lea mejor */
+.carousel-slide::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45); /* capa oscura */
+    z-index: 1;
+}
+
+
+/* Asegurar que el texto esté por encima */
+.hero-body {
+    position: relative;
+    z-index: 2;
+}
+
+/*   * CONTENIDO DEL SEGUNDO HERO  */
+
+/* Fondo compartido para TODAS las secciones */
+body {
+  background-image: url('../img/secunfondo.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  position: relative; /* Necesario para que el overlay se posicione bien */
+  z-index: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed; /* cubre siempre toda la pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* la oscuridad */
+  z-index: -1; /* queda detrás de TODO el contenido */
+}
+
+
+.sobre-juego::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+
+}
+
+.sobre-juego .hero-body {
+  position: relative;
+  z-index: 2; /* contenido sobre el overlay */
+  color: rgb(252, 252, 252);
+}
+
+/* BLOQUE HOVER CON ICONO PNG */ 
+
+.iconos-container {
+  display: flex;
+  justify-content: center; /* bloques alineados horizontalmente */
+  gap: 60px;               /* espacio entre bloques */
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.sobre-juego-hover-pequeño {
+  display: inline-block;
+  width: 550px;               /* ancho uniforme */
+  padding: 15px;              /* más relleno para no verse vacío */
+  background-color: rgba(0,0,0,0.5);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+  vertical-align: top;
+  height: auto;               /* deja que crezca con el contenido */
+}
+
+.sobre-juego-hover-pequeño img {
+  width: 50px;
+  height: 50px;
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+.sobre-juego-hover-pequeño .title {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.sobre-juego-hover-pequeño .info-extra {
+  /* ESTADO INICIAL (OCULTO) */
+  max-height: 0;                /* Se colapsa verticalmente */
+  opacity: 0;                   /* Totalmente invisible */
+  padding: 0 10px;              /* Padding para el texto */
+  overflow: hidden;             /* Oculta lo que se sale del max-height: 0 */
+  
+  /* ESTILO VISUAL */
+  font-size: 1.3rem;
+  margin-top: 5px;
+  color: white;
+  text-align: center;
+  
+  /* ANIMACIÓN */
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; 
+}
+
+.sobre-juego-hover-pequeño:hover {
+  transform: translateY(-5px);
+  background-color: rgba(10, 0, 26, 0.7);
+}
+
+/* --- CAMBIO EN EL HOVER --- */
+.sobre-juego-hover-pequeño:hover .info-extra {
+  /* ESTADO AL HACER HOVER (VISIBLE) */
+  max-height: 500px; /* Un valor lo suficientemente grande para contener el texto en una línea */
+  opacity: 1;
+  margin-bottom: 5px;
+  
+}
+.button-start{
+    background: linear-gradient(to right, #533428, #684334);
+  border: none;
+  padding: 15px 25px;
+  font-size: 20px;
+}
+
+
+/* TERCERA PARTE HOME /*
+
+/* Tarjeta azul estilo FBI */
+.fbi-box {
+  border-left: 10px solid #0c4499;
+  border-right: 10px solid #0c4499;
+  background: #020a1fc7;
+  
+}
+
+/* Tarjeta rojo peligro */
+.danger-box {
+  border-left: 10px solid #d63131;
+  border-right: 10px solid #d63131;
+  background: #3b0707c2;
+  
+}
+
+/* Texto consistente */
+.fbi-box ul li,
+.danger-box ul li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* Fade-in (tu animación) */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tipografía global para tu sección */
+.fbi-box h3,
+.danger-box h3 {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 1px;
+}
+
+.fbi-box ul li,
+.danger-box ul li {
+  font-family: "Roboto Slab", serif;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Para que el texto esté por encima */
+.danger-box * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ✨ Fade-in suave */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Footer */
+
+.footer{
+  background-color: #16191b;
+}
+.img-footer {
+    max-height: 80px; 
+    width: auto;      
+    object-fit: contain; 
+}
+#p-footer{
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+
+
+
+
+
+

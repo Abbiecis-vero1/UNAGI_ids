@@ -1,11 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Academia de Detectives</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/main.css">
+        
 </head>
+
 <body>
-    <h1>Pagina Principal</h1>
+
+    <header>
+        <nav class="navbar" role="navigation" aria-label="main navigation">
+                <div class="navbar-brand">
+                    <a class="navbar-item" href="home.html">
+                        <img src="../img/lofk.png" alt="Logo de la Academia" class="logo">
+                        <h1 class="titulo-logo">Academia de Detectives</h1> 
+                    </a>
+                    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                        <span aria-hidden="true"></span>
+                        <span aria-hidden="true"></span>
+                        <span aria-hidden="true"></span>
+                        <span aria-hidden="true"></span>
+                    </a>
+                </div>
+                <div id="navbarBasicExample" class="navbar-menu">
+                    <div class="navbar-start">
+                    <a class="navbar-item has-text-white" href="home.html">
+                        Inicio
+                    </a>
+
+                    <a class="navbar-item has-text-white" href="niveles.html">
+                        Niveles
+                    </a>
+
+                </div>
+                    <div class="navbar-end">
+                        <div class="navbar-item">
+                            <div class="buttons">
+                                <a class="button is-link" href="registro.html">
+                                    <strong>Sign up</strong>
+                                </a>
+                                <a class="button is-light" href="login.html">
+                                    Log in
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </nav>    
+    </header>
+
+<!-- HERO CON CARRUSEL -->
+<section class="hero section is-medium">
+
+    <!-- Fondo del carrusel -->
+    <div class="carousel-background">
+        <div class="carousel-slide active">
+            <img src="../img/hero1.jpg" alt="Imagen 1">
+        </div>
+        <div class="carousel-slide">
+            <img src="../img/hero2.jpg" alt="Imagen 2">
+        </div>
+        <div class="carousel-slide">
+            <img src="../img/hero3.jpg" alt="Imagen 3">
+        </div>
+        <div class="carousel-slide">
+            <img src="../img/hero4.jpg" alt="Imagen 3">
+        </div>
+        <div class="carousel-slide">
+            <img src="../img/hero5.jpg" alt="Imagen 3">
+        </div>
+    </div>
+
+
+    <!-- Texto del hero -->
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <h1 class="title has-text-white">
+                ENTRENÁ TUS HABILIDADES DETECTIVES
+            </h1>
+            <h2 class="subtitle has-text-white">
+                Aprende el comportamiento criminal y superá todos los niveles.
+            </h2>
+            <a class="button is-medium button-start" href="niveles.html">Comenzar</a>
+        </div>
+    </div>
+
+</section>
+
+<section class="hero is-medium sobre-juego">
+  <div class="overlay"></div>
+  <div class="hero-body">
+    <div class="container has-text-centered iconos-container">
+      
+      <!-- Primer icono -->
+      <div class="sobre-juego-hover-pequeño">
+        <img src="../img/detec.png" alt="Icono 1">
+        <h2 class="title is-6">Perfil del FBI</h2>
+        <p class="info-extra">Un perfil del FBI es un análisis psicológico y conductual que crea un perfil de la personalidad y las características de un delincuente para ayudar en la investigación criminal.</p>
+      </div>
+
+      <!-- Segundo icono -->
+      <div class="sobre-juego-hover-pequeño">
+        <img src="../img/iconcri.png" alt="Icono 2">
+        <h2 class="title is-6">Evidencia Criminal</h2>
+        <p class="info-extra">Rastros que se encuentran en la escena de un crimen y que pueden ser analizados para obtener información sobre un hecho delictivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="columns">
+
+      <!-- Columna izquierda: Académica -->
+      <div class="column fade-in">
+        <div class="box fbi-box">
+          <h3 class="title is-4">Frases célebres</h3>
+          <ul>
+            <li>La creencia en una fuente sobrenatural del mal no es necesaria. Los hombres por sí mismos son muy capaces de cualquier maldad. 
+                --Joseph Conrad.</li>
+            <li>Nada es tan común como el deseo de ser notable. 
+                --William Shakespeare.</li>
+            <li>Desafortunadamente, una superabundancia de sueños se paga con un potencial crecimiento de pesadillas. 
+                --Sir Peter Ustinov.</li>
+            <li>El crimen masacra inocentes para obtener un premio, y la inocencia lucha con todas sus fuerzas contra los intentos del crimen. 
+                --Maximilien Robespierre.</li>
+            <li>Nada es más fácil que denunciar al malhechor. Nada es más difícil que entenderlo. 
+                --Fiodor Dostoievski.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Mente criminal -->
+      <div class="column fade-in">
+        <div class="box danger-box">
+          <h3 class="title is-4">Frases de asesinos seriales</h3>
+          <ul>
+            <li>«Debemos valorar a las personas por lo que tienen en su interior». 
+                -- Jack el destripador</li>
+            <li>«Para mí este mundo no es nada mas que maldad y mi propia maldad resulto surgir de las consecuencias de lo que estaba haciendo». 
+                -- Aileen Wuornos</li>
+            <li>Para mí, la vida es la cárcel más grande de todas. 
+                --Charles Manson</li>
+            <li>"No me arrepiento de nada." 
+                -- Richard Ramirez</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+   <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="columns">
+                <div class="column">
+                    <h4>Seguinos:</h4>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a>
+                </div>
+                   <img src="../img/lofk.png" class="img-footer" alt="">
+                <div class="column">
+                    <h4>Inspiraciones:</h4>
+                    <p id="p-footer">Criminal Minds</p>
+                    <p id="p-footer">Law and Order: SUV</p>
+                    <p id="p-footer">Mindhunter</p>
+                    <p id="p-footer">Twin Peaks</p>
+                </div>
+                <div class="column is-narrow">
+                    <img src="../img/lofk.png" class="img-footer" alt="">
+                                        
+                </div>
+                <div class="column">
+                    <h4>Contacto:</h4>
+                    <p id="p-footer">11-2233-4455</p>
+                    <p id="p-footer">Calle Falsa 123</p>
+                    <p>Andate Moretti</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+<script src="../js/carrusel.js"></script>
+<script src="../js/main.js"></script>
+ 
 </body>
 </html>
