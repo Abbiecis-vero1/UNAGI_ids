@@ -7,6 +7,6 @@ services:
       POSTGRES_DB: unagi_db
     volumes:
       - ./.volumes/postgres/data:/var/lib/postgresql/data/
-      - ./database/init.sql:/docker-entrypoint-initdb.d/schemas.sql
+      - ./data/schemas.sql:/docker-entrypoint-initdb.d/schemas.sql
     ports:
       - "5432:5432"
