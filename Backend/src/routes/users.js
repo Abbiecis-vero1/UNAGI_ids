@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers, createUsers} from "../models/usuario.model.js";
+import { getAllUsers, getOneUsers, createUsers, updateUser} from "../models/usuario.model.js";
 
 const router = Router();
 
@@ -48,6 +48,24 @@ router.post("/", async (req, res) => {
     } catch (error){
         console.log(error);
         res.status(500).json({ error: "Error creando usuario" });
+    }
+});
+
+/*
+curl --header "Content-Type: application/json"     
+--request PUT     
+--data '{"name":"Max Corregido", "email":"max@nuevo.com", "password":"789"}'     
+http://localhost:3000/users/67 */
+router.put("/:id", async (req, res) => {
+    try{
+        const user = await updateUser(req.params.id, req.body.name, req.body.email, req.body.password);
+        if (!user) {
+            return res.status(404).json({ message: "Usuario no encontrado" });
+        }
+        req,json(user);
+    } catch{
+        console.log(error);
+        res.status(500).json({ error: "Error actualizando usuario" });
     }
 });
 

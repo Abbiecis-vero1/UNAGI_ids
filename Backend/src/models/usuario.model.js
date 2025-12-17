@@ -34,3 +34,16 @@ export async function createUsers(
         throw error; 
     }
 }
+
+export async function updateUser(id, name, email, password) {
+    try {
+        const result = await pool.query(
+            "UPDATE users SET name = $1, email = $2, password = $3 WHERE id = $4 RETURNING *",
+            [name, email, password, id]
+        );
+        return result.rows[0];
+    } catch (error) {
+        console.error("Error en DB:", error);
+        throw error;
+    }
+}
