@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers} from "../models/usuario.model.js";
+import { getAllUsers, getOneUsers, createUsers} from "../models/usuario.model.js";
 
 const router = Router();
 
@@ -23,6 +23,31 @@ router.get("/:id", async (req, res) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Error obteniendo usuario" });
+    }
+});
+
+/*
+curl --header "Content-Type: application/json" \
+    --request POST \
+    --data '{"name":"max", "email":"max@gmail", "password":"123"}' \
+    http://localhost:3000/users
+*/
+
+router.post("/", async (req, res) => {
+    try {
+        if(!req.body.name || !req.body.email || !req.body.password){
+            return res.status(400).json({ error: "campos vacios"});
+        }
+        const newUsers = await createUsers(
+            req.body.name,
+            //req.body.country,
+            req.body.email,
+            req.body.password
+        );
+        res.json(newUsers);
+    } catch (error){
+        console.log(error);
+        res.status(500).json({ error: "Error creando usuario" });
     }
 });
 
