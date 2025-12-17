@@ -2,10 +2,13 @@ import express from "express";
 import cors from "cors";
 import { pool } from "./db.js";
 
+import levelsRouter from "./routes/levels.js";
+
 const app = express();
 app.use(express.json());
 app.use(cors());
 
+app.use("/api/levels", levelsRouter);
 
 app.get("/users", async (req, res) => {
     try {
