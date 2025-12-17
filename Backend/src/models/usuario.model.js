@@ -47,3 +47,16 @@ export async function updateUser(id, name, email, password) {
         throw error;
     }
 }
+
+export async function deleteUsers(id) {
+    try {
+        const result = await pool.query('DELETE FROM users WHERE id = $1', [id]);
+        if(result.rowCount === 0){
+            return undefined;
+        }
+        return id;
+    } catch (error) {
+        console.error("Error en DB:", error);
+        throw error; 
+    }
+}

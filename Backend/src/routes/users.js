@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers, createUsers, updateUser} from "../models/usuario.model.js";
+import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers} from "../models/usuario.model.js";
 
 const router = Router();
 
@@ -69,4 +69,21 @@ router.put("/:id", async (req, res) => {
     }
 });
 
+/*
+curl --header "Content-Type: application/json" \
+    --request DELETE \
+    http://localhost:3000/users/:id
+*/
+
+router.delete("/:id", async(req, res) =>{
+    try{
+        const user = await deleteUsers(req.params.id);
+        if(!user){
+            return res.status(404).json({ error: "no se puedo eliminar el personaje id: " + req.params.id});
+        }
+    } catch(error){
+        console.log(error);
+        res.status(500).json({ error: "Error eliminando usuario" });      
+    }
+})
 export default router;
