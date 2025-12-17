@@ -1,7 +1,9 @@
 import { Router } from "express";
 import {
   getAllCases,
-  getCaseById
+  getCaseById,
+  deleteCaseById,
+  updateCaseById
 } from "../models/cases.models.js";
 
 const router = Router();
@@ -58,15 +60,19 @@ router.delete("/:id", async (req, res) => {
 });
 
 //update
-app.get("/:id", async (req, res) => {
-   try {
-       const result = await pool.query(`SELECT * FROM cases where id = ${req.params.id}`);
-       res.json(result.rows[0]);
-   } catch (err) {
-       console.error(err);
-       res.status(500).json({ error: "DB error" });
-   }
-});
+router.put("/:id", async (req, res) => {
+  try {
+    const result = await updateCaseById(req.params.id, req.body);
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: "Caso no encontrado" });
+    }
+
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "DB error" });
+}});
 
 app.get("/", (req, res) => {
   res.json({ message: "Backend funcionando" });

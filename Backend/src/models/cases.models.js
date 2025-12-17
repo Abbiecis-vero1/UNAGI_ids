@@ -41,3 +41,38 @@ export const deleteCaseById = (id) => {
     [id]
   );
 };
+
+export const updateCaseById = (
+  id,
+  {
+    victim,
+    scene,
+    cause_of_death,
+    peculiar_element,
+    time_of_death_from,
+    time_of_death_to
+  }
+) => {
+  const query = `
+    UPDATE cases
+    SET
+      victim = $1,
+      scene = $2,
+      cause_of_death = $3,
+      peculiar_element = $4,
+      time_of_death_from = $5,
+      time_of_death_to = $6
+    WHERE id = $7
+    RETURNING *;
+  `;
+
+  return pool.query(query, [
+    victim,
+    scene,
+    cause_of_death,
+    peculiar_element,
+    time_of_death_from,
+    time_of_death_to,
+    id
+  ]);
+};
