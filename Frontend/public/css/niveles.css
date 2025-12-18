@@ -3,12 +3,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    --color-navbar: #0f0f0f;
+    --color-link: rgb(155, 125, 94);
 }
-<<<<<<< HEAD:Frontend/css/niveles.css
 
-=======
 /*BODY*/
->>>>>>> beda22188d4bf73a640a0f756dbef641e39c8a53:Frontend/public/css/niveles.css
+
 body {
     font-family: 'Arial', sans-serif;
     background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
@@ -28,18 +28,24 @@ body::before {
 }
 
 /* NAVBAR */
-.navbar {
-    background-color: #232628;
+
+.navbar{
+    background-color: var(--color-navbar);
+}
+.button.is-link {
+  background-color: var(--color-link);
+  color: white;
+}
+
+.button.is-link:hover {
+  background-color: var(--color-link);
+  border-color: var(--bulma-primary-hover);
 }
 
 .navbar-item:hover {
-    background-color: #9c76a2;
+  background-color: var(--color-link);
 }
 
-.button.is-link {
-    background-color: #9c76a2;
-    color: white;
-}
 
 /* NIVEL 0 */
 .nivel0 {
