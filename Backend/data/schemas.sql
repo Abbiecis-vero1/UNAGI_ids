@@ -38,8 +38,8 @@ VALUES
 
 INSERT INTO levels (numbers, title, sinopsis, image_url, level_status)
 VALUES
-(0, 'Introducción Academia de detecitves', 'Bienvenido', '../img/pared_caso.png', 'available'),
-(1, 'Nivel 1', 'asesinato peculiar', '../img/nivel1.png', 'available'),
-(2, 'Nivel 2', 'en un bosque desaparece', '../img/nivel2.png', 'available'),
-(3, 'Nivel 3', 'sumergete profundamente', '../img/nivel3.png', 'available');
+(0, 'Introducción Academia de detecitves', 'Bienvenido', '/img/pared_caso.png', 'available'),
+(1, 'Nivel 1', 'asesinato peculiar', '/img/nivel1.png', 'available'),
+(2, 'Nivel 2', 'en un bosque desaparece', '/img/nivel2.png', 'available'),
+(3, 'Nivel 3', 'sumergete profundamente', '/img/nivel3.png', 'available');
 

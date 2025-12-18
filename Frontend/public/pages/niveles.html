@@ -58,37 +58,12 @@
     <br>
     <br>
     <!--CARRUSEL NIVELES-->
-    <div class="carrusel-container">
+    <!--corrijo carrusel para conexión con back-->
+  <div class="carrusel-container">
         <button class="flecha flecha-izquierda" onclick="moverCarrusel(-1)">&#10094;</button>
-        <div class="carrusel" id="carrusel">
-            <div class="nivel nivel1">
-                <div class="nivel-content">
-                    <h3 class="nivel-titulo">Nivel 1</h3>
-                    <p class="nivel-descripcion">Descripción del nivel 1. Explora paisajes naturales y descubre secretos ocultos en los bosques. Aventúrate en un mundo lleno de misterios por resolver.</p>
-                    <div class="jugar-btn-container">
-                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
-                    </div>
-                </div>
-            </div>
-            <div class="nivel nivel2">
-                <div class="nivel-content">
-                    <h3 class="nivel-titulo">Nivel 2</h3>
-                    <p class="nivel-descripcion">Desafía las alturas en las montañas más peligrosas. Supera obstáculos y alcanza la cima. Cada paso te acerca a vistas espectaculares.</p>
-                    <div class="jugar-btn-container">
-                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
-                    </div>
-                </div>
-            </div>
-            <div class="nivel nivel3">
-                <div class="nivel-content">
-                    <h3 class="nivel-titulo">Nivel 3</h3>
-                    <p class="nivel-descripcion">Sumérgete en las profundidades del océano y descubre tesoros submarinos escondidos. La vida marina te espera en cada rincón.</p>
-                    <div class="jugar-btn-container">
-                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        
+        <div class="carrusel" id="carrusel"></div>
+        
         <button class="flecha flecha-derecha" onclick="moverCarrusel(1)">&#10095;</button>
         
         <div class="indicadores">
@@ -96,7 +71,8 @@
             <span class="indicador" onclick="irANivel(1)"></span>
             <span class="indicador" onclick="irANivel(2)"></span>
         </div>
-    </div>
+  </div>
+
     <!--FOOTER-->
    <footer class="footer">
         <div class="content has-text-centered">
@@ -129,6 +105,7 @@
             </div>
         </div>
     </footer>
+    <script src="../js/api/levels.api.js"></script>
     <script src="../js/niveles.js"></script>       
     <script src="../js/main.js"></script>
 </body>

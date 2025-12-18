@@ -24,6 +24,11 @@ async function mostrarNiveles() {
             descripcion.className = "nivel-descripcion";
             descripcion.innerHTML = level.sinopsis;
 
+            const imagenNivel = document.createElement("img");  
+            imagenNivel.src = level.image_url; 
+            imagenNivel.alt = level.title;
+            imagenNivel.className = "nivel-imagen"
+
             const btnContainer = document.createElement("div");
             btnContainer.className = "jugar-btn-container";
             btnContainer.innerHTML = `<a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>`;
@@ -32,7 +37,7 @@ async function mostrarNiveles() {
             contentDiv.appendChild(descripcion);
             contentDiv.appendChild(btnContainer);
             nivelDiv.appendChild(contentDiv);
-            
+            nivelDiv.appendChild(imagenNivel);
             carrusel.appendChild(nivelDiv);
 
 
