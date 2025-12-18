@@ -19,6 +19,12 @@ export const createCase = ({
   time_of_death_from,
   time_of_death_to
 }) => {
+  if (!victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
+    throw new Error("Todos los campos son obligatorios");
+  }
+  if (time_of_death_from > time_of_death_to) {
+    throw new Error("La hora de inicio debe ser menor a la hora de final");
+  }
   const query = `
     INSERT INTO cases
       (victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to)
@@ -54,6 +60,12 @@ export const updateCaseById = (
     time_of_death_to
   }
 ) => {
+    if (!victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
+    throw new Error("Todos los campos son obligatorios");
+  }
+    if (time_of_death_from > time_of_death_to) {
+    throw new Error("La hora de inicio debe ser menor a la hora de final");
+   }
   const query = `
     UPDATE cases
     SET
