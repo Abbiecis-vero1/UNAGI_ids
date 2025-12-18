@@ -9,25 +9,22 @@ async function mostrarNiveles() {
         carrusel.innerHTML = ""; 
 
         data.forEach(level => {
-            
             const nivelDiv = document.createElement("div");
             nivelDiv.className = "nivel";
             
+            const rutaLimpia = level.image_url.replace('../', '/');
+            nivelDiv.style.backgroundImage = `url('..${rutaLimpia}')`;
+
             const contentDiv = document.createElement("div");
             contentDiv.className = "nivel-content";
 
             const titulo = document.createElement("h3");
             titulo.className = "nivel-titulo";
-            titulo.innerHTML = level.title;
+            titulo.textContent = level.title;
 
             const descripcion = document.createElement("p");
             descripcion.className = "nivel-descripcion";
-            descripcion.innerHTML = level.sinopsis;
-
-            const imagenNivel = document.createElement("img");  
-            imagenNivel.src = level.image_url; 
-            imagenNivel.alt = level.title;
-            imagenNivel.className = "nivel-imagen"
+            descripcion.textContent = level.sinopsis;
 
             const btnContainer = document.createElement("div");
             btnContainer.className = "jugar-btn-container";
@@ -37,13 +34,9 @@ async function mostrarNiveles() {
             contentDiv.appendChild(descripcion);
             contentDiv.appendChild(btnContainer);
             nivelDiv.appendChild(contentDiv);
-            nivelDiv.appendChild(imagenNivel);
             carrusel.appendChild(nivelDiv);
-
-
         });
         
-        console.log(data);
     } catch (error) {
         console.error("Error al cargar niveles:", error);
     }
