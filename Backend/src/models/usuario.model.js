@@ -41,7 +41,7 @@ export async function updateUser(id, name, country, birth_date, email, password)
     try {
         const result = await pool.query(
             "UPDATE users SET name = $1, country=$2, birth_date=$3, email = $4, password = $5 WHERE id = $6 RETURNING *",
-            [name, country, birth_date, email, password]
+            [name, country, birth_date, email, password, id]
         );
         return result.rows[0];
     } catch (error) {

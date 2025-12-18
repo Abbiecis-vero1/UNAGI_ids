@@ -23,6 +23,14 @@ async function mostrarPerfil() {
                 btnDelete.dataset.userId = user.id;
                 btnDelete.onclick = deleteUser; 
             }
+
+            const btnEdit = document.getElementById("btnEdit");
+            if (btnEdit) {
+                btnEdit.onclick = function() {
+                    window.location.href = "../pages/editar_perfil.html";
+                };
+            }
+
         } else {
             console.error("Usuario no encontrado en la base de datos");
             document.getElementById("name").textContent = "Usuario no encontrado";

@@ -15,11 +15,11 @@ router.get("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
     try {
-        const users = await getOneUsers(req.params.id);
+        const user = await getOneUsers(req.params.id);
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
-        res.json(users);
+        res.json(user);
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Error obteniendo usuario" });

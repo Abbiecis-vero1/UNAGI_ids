@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"> 
+    <link rel="stylesheet" href="../css/main.css">
+    <title>Registrarse</title>
+    <link rel="stylesheet" href="../css/registro.css" />
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-half">
+                    <div class="box">
+                        <h1 class="title">Editar mis datos</h1>
+                        
+                        <form id="form-edit">
+                            <div class="field">
+                                <label class="label">Nombre</label>
+                                <div class="control">
+                                    <input class="input" type="text" id="edit-name" required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Email</label>
+                                <div class="control">
+                                    <input class="input" type="email" id="edit-email" required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Fecha de nacimiento</label>
+                                <div class="control">
+                                    <input class="input" type="date" id="edit-birthDate">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">País</label>
+                                <div class="control">
+                                    <input class="input" type="text" id="edit-country">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Contraseña</label>
+                                <div class="control">
+                                    <input class="input" type="password" id="edit-password">
+                                </div>
+                            </div>
+
+                            <div class="buttons mt-5">
+                                <button type="submit" class="button is-primary">Guardar Cambios</button>
+                                <a href="perfil.html" class="button is-light">Cancelar</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <script src="../js/api/updateUser.api.js"></script>
+</body>
+</html>
