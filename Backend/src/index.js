@@ -3,9 +3,6 @@ import cors from "cors";
 import { pool } from "./db.js";
 import levelsRouter from "./routes/levels.js";
 
-
-import levelsRouter from "./routes/levels.js";
-
 const app = express();
 app.use(express.json());
 app.use(cors());
