@@ -1,22 +1,22 @@
-.PHONY: db run start stop deps
+.PHONY: install db run-backend run-frontend run-all stop clean
+
+install:
+	cd Backend && npm install
 
 db:
-	docker compose up -d
+	docker compose up -d db
 
-run:
-	npm run dev
+run-backend:
+	cd Backend && npm run dev
 
-start: db run
+run-frontend:
+	npx http-server ./Frontend -p 8080 --cors
+
+run-all:
+	docker compose up --build
 
 stop:
 	docker compose down
 
-deps:
-	npm install
-
-
-
-
-
-
-
+clean:
+	docker compose down -v
