@@ -20,6 +20,21 @@ async function mostrarNiveles() {
             titulo.className = "nivel-titulo";
             titulo.innerHTML = level.title;
 
+            const descripcion = document.createElement("p");
+            descripcion.className = "nivel-descripcion";
+            descripcion.innerHTML = level.sinopsis;
+
+            const btnContainer = document.createElement("div");
+            btnContainer.className = "jugar-btn-container";
+            btnContainer.innerHTML = `<a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>`;
+
+            contentDiv.appendChild(titulo);
+            contentDiv.appendChild(descripcion);
+            contentDiv.appendChild(btnContainer);
+            nivelDiv.appendChild(contentDiv);
+            
+            carrusel.appendChild(nivelDiv);
+
 
         });
         
@@ -28,3 +43,5 @@ async function mostrarNiveles() {
         console.error("Error al cargar niveles:", error);
     }
 }
+
+document.addEventListener("DOMContentLoaded", mostrarNiveles);
