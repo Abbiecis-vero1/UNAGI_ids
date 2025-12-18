@@ -1,28 +1,28 @@
-import { pool } from "../db.js"; // Usamos pool como ella
+import { pool } from "../db.js";
 
 export const levelModel = {
-    // Obtener todos (GET ALL)
+    
     findAll: async () => {
         const result = await pool.query('SELECT * FROM levels ORDER BY numbers ASC');
         return result.rows;
     },
 
-    // Obtener uno (GET ONE)
+    
     findById: async (id) => {
         const result = await pool.query('SELECT * FROM levels WHERE id = $1', [id]);
         return result.rows[0];
     },
 
-    // Insertar (POST)
+    
     create: async (data) => {
         const query = `
             INSERT INTO levels (numbers, title, sinopsis, image_url, level_status)
             VALUES ($1, $2, $3, $4, $5) RETURNING *`;
         const values = [data.numbers,
         data.title,
-        data.sinopsis || null,        // Si no viene, usa null
-        data.image_url || null,       // Si no viene, usa null  
-        data.level_status || 'locked' // Si no viene, usa 'locked'
+        data.sinopsis || null,       
+        data.image_url || null,       
+        data.level_status || 'locked' 
     ];
         const result = await pool.query(query, values);
         return result.rows[0];
