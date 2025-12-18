@@ -23,7 +23,8 @@ export const createCase = ({
     INSERT INTO cases
       (victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to)
     VALUES
-      ($1, $2, $3, $4, $5, $6);
+      ($1, $2, $3, $4, $5, $6)
+      RETURNING *;
   `;
   return pool.query(query, [
     victim,

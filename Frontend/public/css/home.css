@@ -173,7 +173,7 @@ body::before {
   
 }
 .button-start{
-  background-color: #533428;
+    background: linear-gradient(to right, #533428, #684334);
   border: none;
   padding: 15px 25px;
   font-size: 20px;

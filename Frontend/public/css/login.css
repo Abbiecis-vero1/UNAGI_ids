@@ -44,7 +44,7 @@ body {
     max-width: 480px;
     gap: 18px;
     margin: 0 auto;
-    background: #2c2c2c;
+    background: #000000a1;
     padding: 40px 50px;
     border-radius: 7px;
     color: #fff;
@@ -79,7 +79,7 @@ input::placeholder {
 .btn {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(to right, #e50914, #ff3b2f);
+    background: linear-gradient(to right, #533428, #684334);
     border: none;
     border-radius: 8px;
     color: #fff;
@@ -116,6 +116,7 @@ a:hover {
     gap: 4px;
     margin: 0; 
     padding: 0;
+    margin-top: 10px;
 }
 
 .remember input {

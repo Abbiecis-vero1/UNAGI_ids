@@ -1,21 +1,19 @@
 import { Router } from "express";
+import { pool } from "../db.js";
 import {
   getAllCases,
   getCaseById,
+  createCase,
   deleteCaseById,
   updateCaseById
 } from "../models/cases.models.js";
 
 const router = Router();
 
-const app = express();
-app.use(express.json());
-app.use(cors());
-
 //get all
 router.get("/", async (req, res) => {
    try {
-       const result = await getAllCases;
+       const result = await getAllCases();
        res.json(result.rows);
    } catch (err) {
        console.error(err);
@@ -37,7 +35,7 @@ router.get("/:id", async (req, res) => {
 //insert 
 router.post("/", async (req, res) => {
     try {
-        const result = await creatCase(req.body);
+        const result = await createCase(req.body);
          res.status(201).json(result.rows[0]);
     } catch (err) {
         console.error(err);
@@ -73,14 +71,5 @@ router.put("/:id", async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "DB error" });
 }});
-
-app.get("/", (req, res) => {
-  res.json({ message: "Backend funcionando" });
-});
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("Servidor corriendo en http://localhost:" + PORT);
-});
 
 export default router; 
