@@ -90,7 +90,7 @@ body {
 .input-group input:focus,
 .input-group select:focus {
     outline: none;
-    border-color: #e50914;
+    border-color: #533428;
 }
 
 .btn-create {

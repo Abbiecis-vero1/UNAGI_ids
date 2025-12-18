@@ -52,10 +52,5 @@ document.addEventListener("DOMContentLoaded", () => {
             email,
             password
         };
-
-        localStorage.setItem("Nuevo usuario", JSON.stringify(userData));
-
-        alert("Cuenta creada con éxito!");
-        window.location.href = "../pages/login.html"; 
     });
 });

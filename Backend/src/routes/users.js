@@ -29,7 +29,7 @@ router.get("/:id", async (req, res) => {
 /*
 curl --header "Content-Type: application/json" \
     --request POST \
-    --data '{"name":"max", "email":"max@gmail", "password":"123"}' \
+    --data '{"name":"max", "country":"argentina", "birth_date":"2005-11-05", "email":"max@gmail", "password":"123"}' \
     http://localhost:3000/users
 */
 
@@ -40,7 +40,8 @@ router.post("/", async (req, res) => {
         }
         const newUsers = await createUsers(
             req.body.name,
-            //req.body.country,
+            req.body.country,
+            req.body.birth_date,
             req.body.email,
             req.body.password
         );
@@ -58,7 +59,7 @@ curl --header "Content-Type: application/json"
 http://localhost:3000/users/67 */
 router.put("/:id", async (req, res) => {
     try{
-        const user = await updateUser(req.params.id, req.body.name, req.body.email, req.body.password);
+        const user = await updateUser(req.params.id, req.body.name, req.body.country, req.body.birth_date, req.body.email, req.body.password);
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
