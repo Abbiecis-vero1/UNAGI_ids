@@ -3,63 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrusel con Botón Inferior Derecho</title>
+    <title>Academia de Detectives - Niveles</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/niveles.css">   
     <link rel="stylesheet" href="../css/main.css">
 </head>
 <body>
-    <!--NAVBAR-->
     <header>
         <nav class="navbar" role="navigation" aria-label="main navigation">
-                <div class="navbar-brand">
-                    <a class="navbar-item" href="../index.html">
-                        <img src="../img/lofk.png" alt="Logo de la Academia" class="logo">
-                        <h1 class="titulo-logo">Academia de Detectives</h1> 
-                    </a>
-                    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
-                        <span aria-hidden="true"></span>
-                    </a>
+            <div class="navbar-brand">
+                <a class="navbar-item" href="../index.html">
+                    <img src="../img/lofk.png" alt="Logo de la Academia" class="logo">
+                    <h1 class="titulo-logo">Academia de Detectives</h1> 
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarBasicExample" class="navbar-menu">
+                <div class="navbar-start">
+                    <a class="navbar-item has-text-white" href="../index.html">Inicio</a>
+                    <a class="navbar-item has-text-white" href="niveles.html">Niveles</a>
                 </div>
-                <div id="navbarBasicExample" class="navbar-menu">
-                    <div class="navbar-start">
-                    <a class="navbar-item has-text-white" href="../index.html">
-                        Inicio
-                    </a>
-
-                    <a class="navbar-item has-text-white" href="niveles.html">
-                        Niveles
-                    </a>
-
-                </div>
-                    <div class="navbar-end">
-                        <div class="navbar-item">
-                            <div class="buttons">
-                                <a class="button is-link" href="registro.html">
-                                    <strong>Sign up</strong>
-                                </a>
-                                <a class="button is-light" href="login.html">
-                                    Log in
-                                </a>
-                            </div>
+                <div class="navbar-end">
+                    <div class="navbar-item">
+                        <div class="buttons">
+                            <a class="button is-link" href="registro.html"><strong>Sign up</strong></a>
+                            <a class="button is-light" href="login.html">Log in</a>
                         </div>
                     </div>
                 </div>
+            </div>
         </nav>    
     </header>
-<!--NIVEL0-->
-    <br>
+
     <div class="nivel0">
         <h2 class="nivel0-titulo">Nivel 0</h2>
     </div>
-    <br>
-    <br>
-    <!--CARRUSEL NIVELES-->
-    <!--corrijo carrusel para conexión con back-->
-  <div class="carrusel-container">
+
+    <div class="carrusel-container">
         <button class="flecha flecha-izquierda" onclick="moverCarrusel(-1)">&#10094;</button>
         
         <div class="carrusel" id="carrusel"></div>
@@ -71,40 +57,37 @@
             <span class="indicador" onclick="irANivel(1)"></span>
             <span class="indicador" onclick="irANivel(2)"></span>
         </div>
-  </div>
+    </div>
 
-    <!--FOOTER-->
-   <footer class="footer">
+    <footer class="footer">
         <div class="content has-text-centered">
             <div class="columns">
                 <div class="column">
-                    <h4>Seguinos:</h4>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@cami</a><br>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@abbie</a><br>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@max</a>
-                </div>
-                   <img src="../img/lofk.png" class="img-footer" alt="">
-                <div class="column">
-                    <h4>Inspiraciones:</h4>
-                    <p id="p-footer">Criminal Minds</p>
-                    <p id="p-footer">Law and Order: SUV</p>
-                    <p id="p-footer">Mindhunter</p>
-                    <p id="p-footer">Twin Peaks</p>
+                    <h4 class="has-text-white">Seguinos</h4>
+                    <a class="p-footer" href="#">@lu</a><br>
+                    <a class="p-footer" href="#">@cami</a><br>
+                    <a class="p-footer" href="#">@abbie</a><br>
+                    <a class="p-footer" href="#">@max</a>
                 </div>
                 <div class="column is-narrow">
-                    <img src="../img/lofk.png" class="img-footer" alt="">
-                                        
+                    <img src="../img/lofk.png" class="img-footer" alt="Logo">
                 </div>
                 <div class="column">
-                    <h4>Contacto:</h4>
-                    <p id="p-footer">11-2233-4455</p>
-                    <p id="p-footer">Calle Falsa 123</p>
-                    <p>Andate Moretti</p>
+                    <h4 class="has-text-white">Inspiraciones</h4>
+                    <p class="p-footer">Criminal Minds</p>
+                    <p class="p-footer">Law and Order: SUV</p>
+                    <p class="p-footer">Mindhunter</p>
+                    <p class="p-footer">Twin Peaks</p>
+                </div>
+                <div class="column">
+                    <h4 class="has-text-white">Contacto</h4>
+                    <p class="p-footer">11-2233-4455</p>
+                    <p class="p-footer">Calle Falsa 123</p>
                 </div>
             </div>
         </div>
     </footer>
+
     <script src="../js/api/levels.api.js"></script>
     <script src="../js/niveles.js"></script>       
     <script src="../js/main.js"></script>
