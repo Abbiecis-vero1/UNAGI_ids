@@ -9,7 +9,7 @@ async function createUser(event){
 
     const newUser = {
         name: document.getElementById("name").value,
-        country: document.getElementById("email").value,
+        country: document.getElementById("country").value,
         birth_date: document.getElementById("birthDate").value,
         email: document.getElementById("email").value,
         password: document.getElementById("password").value
@@ -23,9 +23,9 @@ async function createUser(event){
             body: JSON.stringify(newUser)
         });
         if (response.ok) {
-            const usuarioCreado = await response.json();
-            localStorage.setItem("usuarioID", usuarioCreado.id);
-            window.location.href = "../pages/profile.html";
+            const userCreate = await response.json();
+            localStorage.setItem("usuarioID", userCreate.id);
+            window.location.href = "../pages/perfil.html";
 
         } else {
             alert("Hubo un error al registrarse.");

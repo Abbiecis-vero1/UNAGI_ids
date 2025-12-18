@@ -1,38 +1,72 @@
-const userBackendURL = 'http://localhost:3000/users'
-console.log("hola");
+const usersBackendURL = 'http://localhost:3000/users';
 
-mostrarPerfil();
-
-async function mostrarPerfil(){
-    try{
-        const idGuardado = localStorage.getItem("usuarioID");
-        if (!idGuardado) {
-            console.error("No hay nadie logueado");
+async function mostrarPerfil() {
+    try {
+        const idSave = localStorage.getItem("usuarioID");
+        if (!idSave) {
+            console.error("No hay ID de usuario en localStorage");
             return;
         }
 
-        const response = await fetch(userBackendURL);
+        const response = await fetch(usersBackendURL);
         const data = await response.json();
-        const table = document.getElementById("perfil");
+        const user = data.find(user => user.id == idSave);
 
-        const usuario = data.find(user => user.id == idGuardado);
-        if (usuario) {
-            table.innerHTML = "";
-            const newPerfil = document.createElement("div");
-            newPerfil.className = "box";
-
-            newPerfil.innerHTML = `
-                <h3>Perfil de Detective</h3>
-                <p><strong>Nombre:</strong> ${usuario.name}</p>
-                <p><strong>Email:</strong> ${usuario.email}</p>
-                <p><strong>País:</strong> ${usuario.country}</p>
-                <p><strong>Fecha Nac:</strong> ${usuario.birth_date.split("T")[0]}</p>
-            `;
-            table.appendChild(newPerfil);
+        if (user) {
+            document.getElementById("name").textContent = user.name;
+            document.getElementById("email").textContent = user.email;
+            document.getElementById("country").textContent = user.country;
+            document.getElementById("birthDate").textContent = user.birth_date.split("T")[0];
+            
+            const btnDelete = document.getElementById("btnDelete");
+            if (btnDelete) {
+                btnDelete.dataset.userId = user.id;
+                btnDelete.onclick = deleteUser; 
+            }
         } else {
-            table.innerHTML = "<p>Usuario no encontrado.</p>";
+            console.error("Usuario no encontrado en la base de datos");
+            document.getElementById("name").textContent = "Usuario no encontrado";
         }
-    } catch(error){
-        console.error("hubo un error cargando usuarios", error);
+
+    } catch (error) {
+        console.error("Error cargando el perfil:", error);
     }
 }
+
+async function deleteUser(){
+    try{
+        const btnDelete = document.getElementById("btnDelete");
+        const idDelete = btnDelete.dataset.userId;
+        if (!idDelete) {
+            alert("Error: No se encontró el ID del usuario a eliminar.");
+            return;
+        }
+        const affirm = confirm("¿Estás seguro de que quieres eliminar tu perfil? Esta acción es irreversible.");
+        if (!affirm) return;
+
+        const response = await fetch(`${usersBackendURL}/${idDelete}`, {
+            method: 'DELETE',
+            headers:{
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if(response.ok){
+            alert("Perfil eliminando correctamente");
+            const IdLog = localStorage.getItem("usuarioID");
+            if (idDelete == IdLog) {
+                localStorage.removeItem("usuarioID");
+                window.location.href = "../../index.html";
+            } else {
+                window.location.href = "lista-usuarios.html"; 
+            }
+        }else{
+            alert("hubo un error al eliminar");
+        }
+            
+    } catch(error){
+        console.error("Error", error);
+    }
+}
+
+mostrarPerfil();

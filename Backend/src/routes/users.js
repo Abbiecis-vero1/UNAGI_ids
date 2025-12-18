@@ -63,7 +63,7 @@ router.put("/:id", async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
-        req,json(user);
+        res.json(user);
     } catch{
         console.log(error);
         res.status(500).json({ error: "Error actualizando usuario" });
@@ -82,6 +82,7 @@ router.delete("/:id", async(req, res) =>{
         if(!user){
             return res.status(404).json({ error: "no se puedo eliminar el personaje id: " + req.params.id});
         }
+        res.sendStatus(204);
     } catch(error){
         console.log(error);
         res.status(500).json({ error: "Error eliminando usuario" });      
