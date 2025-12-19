@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrarse</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"> 
     <link rel="stylesheet" href="../css/registro.css" />
 </head>
 <body>
@@ -24,13 +25,26 @@
 
             <div class="input-group">
                 <label>Pais</label>
-                <input type="text" name="pais" id="country" required />
+                <select name="pais" id="country" required>
+                    <option value="Argentina">Argentina</option>
+                    <option value="Bolivia">Bolivia</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Chile">Chile</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Ecuador">Ecuador</option>
+                    <option value="Paraguay">Paraguay</option>
+                    <option value="Peru">Peru</option>
+                    <option value="Uruguay">Uruguay</option>
+                    <option value="Venezuela">Venezuela</option>
+                </select>
             </div>
 
             <div class="input-group">
                 <label>Fecha de nacimiento</label>
                 <input type="date" name="fecha_nacimiento" id="birthDate" required />
             </div>
+
+
 
             <div class="input-group">
                 <label>Email</label>
