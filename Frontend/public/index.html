@@ -44,13 +44,22 @@
                 </div>
                     <div class="navbar-end">
                         <div class="navbar-item">
-                            <div class="buttons">
+                            <div class="buttons mb-0" id="nav-guest">
                                 <a class="button is-link" href="pages/registro.html">
                                     <strong>Sign up</strong>
                                 </a>
                                 <a class="button is-light" href="pages/login.html">
                                     Log in
                                 </a>
+                            </div>
+                            
+                            <div class="buttons" id="nav-user" style="display: none;">
+                                <a href="pages/perfil.html" class="button is-primary is-light">
+                                    <span id="nav-username">Hola, Usuario</span>
+                                </a>
+                                <button class="button is-danger is-outlined" id="btnLogout">
+                                    Salir
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -200,6 +209,6 @@
 
 <script src="../js/carrusel.js"></script>
 <script src="../js/main.js"></script>
- 
+<script src="./js/navbar.js"></script>
 </body>
 </html>
