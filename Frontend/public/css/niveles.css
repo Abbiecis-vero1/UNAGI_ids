@@ -1,9 +1,14 @@
+/* estilo general */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    --color-navbar: #0f0f0f;
+    --color-link: rgb(155, 125, 94);
 }
+
 /*BODY*/
+
 body {
     font-family: 'Arial', sans-serif;
     background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
@@ -11,7 +16,6 @@ body {
     position: relative;
 }
 
-/* Capa oscura para mejorar legibilidad */
 body::before {
     content: '';
     position: fixed;
@@ -22,7 +26,28 @@ body::before {
     background-color: rgba(0, 0, 0, 0.88);
     z-index: -1;
 }
-/*NIVEL0*/
+
+/* NAVBAR */
+
+.navbar{
+    background-color: var(--color-navbar);
+}
+.button.is-link {
+  background-color: var(--color-link);
+  color: white;
+}
+
+.button.is-link:hover {
+  background-color: var(--color-link);
+  border-color: var(--bulma-primary-hover);
+}
+
+.navbar-item:hover {
+  background-color: var(--color-link);
+}
+
+
+/* NIVEL 0 */
 .nivel0 {
     background: url("../img/pared_caso.png") no-repeat center center;
     background-size: cover;
@@ -52,38 +77,47 @@ body::before {
 .nivel0-titulo {
     font-size: 2.5rem;
     color: white;
-    text-align: center;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
     z-index: 2;
     position: relative;
     font-weight: 600;
-    line-height: 1.125;
 }
-/*CARRUSEL*/
+
+/* CARRUSEL */
 .carrusel-container {
-    width: 90%;
+    width: 100%;
+    max-width: 1200px;
     margin: 50px auto;
     position: relative;
+    padding: 0 60px; /* espacio para las flechas */
 }
 
 .carrusel {
     display: flex;
-    overflow-x: hidden;
+    overflow-x: auto;
     scroll-behavior: smooth;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
     gap: 20px;
-    padding: 10px;
+    padding: 20px 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
+.carrusel::-webkit-scrollbar {
+    display: none;
+}
+
+/* NIVELES INDIVIDUALES */
 .nivel {
-    min-width: 300px;
+    flex: 0 0 auto;
+    width: 300px;
     height: 450px;
     background-size: cover;
     background-position: center;
     position: relative;
     border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    scroll-snap-align: center;
 }
 
 .nivel::before {
@@ -100,14 +134,15 @@ body::before {
 .nivel-content {
     position: relative;
     z-index: 2;
-    padding: 20px;
+    padding: 30px 25px;
     height: 100%;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
 .nivel-titulo {
-    font-size: 2rem;
+    font-size: 1.8rem;
     color: white;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
     margin-bottom: 15px;
@@ -122,11 +157,11 @@ body::before {
     flex: 1;
 }
 
-/* BOTÓN ABAJO A LA DERECHA */
+/* BOTÓN JUGAR */
 .jugar-btn-container {
-    margin-top: auto; /* Empuja el botón hacia abajo */
+    margin-top: auto;
     display: flex;
-    justify-content: flex-end; /* Alinea a la derecha */
+    justify-content: flex-end;
 }
 
 .jugar-btn {
@@ -138,8 +173,7 @@ body::before {
     font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.3s;
-    text-align: center;
+    transition: all 0.3s;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -150,11 +184,12 @@ body::before {
     transform: translateY(-2px);
 }
 
+/* FLECHAS */
 .flecha {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.7);
     color: white;
     border: none;
     width: 50px;
@@ -162,41 +197,38 @@ body::before {
     border-radius: 50%;
     font-size: 1.5rem;
     cursor: pointer;
-    z-index: 10;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.3s;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .flecha:hover {
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: translateY(-50%) scale(1.1);
 }
 
 .flecha-izquierda {
-    left: -25px;
+    left: 0;
 }
 
 .flecha-derecha {
-    right: -25px;
+    right: 0;
 }
 
-.nivel1 {
-    background-image: url("../img/nivel1.png");
-}
+/* IMÁGENES DE FONDO PARA CADA NIVEL */
+.nivel1 { background-image: url('../img/nivel1.png'); }
+.nivel2 { background-image: url('../img/nivel2.png'); }
+.nivel3 { background-image: url('../img/nivel3.png'); }
 
-.nivel2 {
-    background-image: url("../img/nivel2.png");
-}
-
-.nivel3 {
-    background-image: url("../img/nivel3.png");
-}
-
+/* INDICADORES */
 .indicadores {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    margin-top: 30px;
+    gap: 12px;
 }
 
 .indicador {
@@ -204,16 +236,54 @@ body::before {
     height: 12px;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.5);
-    margin: 0 5px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.3s;
 }
 
 .indicador.activo {
     background-color: white;
+    transform: scale(1.2);
 }
 
-/*FOOTER*/
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+    .carrusel-container {
+        padding: 0 40px; /* Menos espacio para flechas en pantalla mas chica */
+    }
+    
+    .flecha {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .nivel {
+        width: 280px;
+        height: 420px;
+    }
+    
+    .nivel-titulo {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carrusel-container {
+        padding: 0 30px;
+    }
+    
+    .flecha {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    .nivel {
+        width: 260px;
+        height: 400px;
+    }
+}
+/* FOOTER */
 .footer{
   background-color: #16191b;
 }

@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrusel con Botón Inferior Derecho</title>
+    <!-- Bulma CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/niveles.css">   
-    <link rel="stylesheet" href="../css/main.css">
+
 </head>
 <body>
+    <!-- NAVBAR -->
     <header>
         <nav class="navbar" role="navigation" aria-label="main navigation">
                 <div class="navbar-brand">
@@ -62,81 +66,105 @@
                 </div>
         </nav>    
     </header>
-<!--NIVEL0-->
-    <br>
+
+    <!-- NIVEL 0 -->
     <div class="nivel0">
         <h2 class="nivel0-titulo">Nivel 0</h2>
     </div>
-    <br>
-    <br>
-    <!--CARRUSEL NIVELES-->
+
+    <!-- CARRUSEL DE NIVELES -->
     <div class="carrusel-container">
-        <button class="flecha flecha-izquierda" onclick="moverCarrusel(-1)">&#10094;</button>
+        <!-- FLECHA IZQUIERDA -->
+        <button class="flecha flecha-izquierda" onclick="moverCarrusel(-1)" aria-label="Nivel anterior">
+            ‹
+        </button>
+        
+        <!-- CARRUSEL -->
         <div class="carrusel" id="carrusel">
+            <!-- NIVEL 1 -->
             <div class="nivel nivel1">
                 <div class="nivel-content">
                     <h3 class="nivel-titulo">Nivel 1</h3>
-                    <p class="nivel-descripcion">Descripción del nivel 1. Explora paisajes naturales y descubre secretos ocultos en los bosques. Aventúrate en un mundo lleno de misterios por resolver.</p>
+                    <p class="nivel-descripcion">
+                        Explora paisajes naturales y descubre secretos ocultos en los bosques. 
+                        Aventúrate en un mundo lleno de misterios por resolver.
+                    </p>
                     <div class="jugar-btn-container">
                         <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
                     </div>
                 </div>
             </div>
+            
+            <!-- NIVEL 2 -->
             <div class="nivel nivel2">
                 <div class="nivel-content">
                     <h3 class="nivel-titulo">Nivel 2</h3>
-                    <p class="nivel-descripcion">Desafía las alturas en las montañas más peligrosas. Supera obstáculos y alcanza la cima. Cada paso te acerca a vistas espectaculares.</p>
+                    <p class="nivel-descripcion">
+                        Desafía las alturas en las montañas más peligrosas. Supera obstáculos y alcanza la cima. 
+                        Cada paso te acerca a vistas espectaculares.
+                    </p>
                     <div class="jugar-btn-container">
                         <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
                     </div>
                 </div>
             </div>
+            
+            <!-- NIVEL 3 -->
             <div class="nivel nivel3">
                 <div class="nivel-content">
                     <h3 class="nivel-titulo">Nivel 3</h3>
-                    <p class="nivel-descripcion">Sumérgete en las profundidades del océano y descubre tesoros submarinos escondidos. La vida marina te espera en cada rincón.</p>
+                    <p class="nivel-descripcion">
+                        Sumérgete en las profundidades del océano y descubre tesoros submarinos escondidos. 
+                        La vida marina te espera en cada rincón.
+                    </p>
                     <div class="jugar-btn-container">
                         <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
                     </div>
                 </div>
             </div>
         </div>
-        <button class="flecha flecha-derecha" onclick="moverCarrusel(1)">&#10095;</button>
         
+        <!-- FLECHA DERECHA -->
+        <button class="flecha flecha-derecha" onclick="moverCarrusel(1)" aria-label="Siguiente nivel">
+            ›
+        </button>
+        
+        <!-- INDICADORES -->
         <div class="indicadores">
             <span class="indicador activo" onclick="irANivel(0)"></span>
             <span class="indicador" onclick="irANivel(1)"></span>
             <span class="indicador" onclick="irANivel(2)"></span>
         </div>
     </div>
-    <!--FOOTER-->
-   <footer class="footer">
+
+    <!-- FOOTER -->
+    <footer class="footer">
         <div class="content has-text-centered">
             <div class="columns">
                 <div class="column">
-                    <h4>Seguinos:</h4>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@cami</a><br>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@abbie</a><br>
-                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@max</a>
+                    <h4 class="has-text-white">Seguinos</h4>
+                    <p class="has-text-white">@lu</p>
+                    <p class="has-text-white">@cami</p>
+                    <p class="has-text-white">@abbie</p>
+                    <p class="has-text-white">@max</p>
                 </div>
-                   <img src="../img/lofk.png" class="img-footer" alt="">
-                <div class="column">
-                    <h4>Inspiraciones:</h4>
-                    <p id="p-footer">Criminal Minds</p>
-                    <p id="p-footer">Law and Order: SUV</p>
-                    <p id="p-footer">Mindhunter</p>
-                    <p id="p-footer">Twin Peaks</p>
-                </div>
+                
                 <div class="column is-narrow">
-                    <img src="../img/lofk.png" class="img-footer" alt="">
-                                        
+                    <img src="../img/lofk.png" class="img-footer" alt="Logo">
                 </div>
+                
                 <div class="column">
-                    <h4>Contacto:</h4>
-                    <p id="p-footer">11-2233-4455</p>
-                    <p id="p-footer">Calle Falsa 123</p>
-                    <p>Andate Moretti</p>
+                    <h4 class="has-text-white">Inspiraciones</h4>
+                    <p class="has-text-white">Criminal Minds</p>
+                    <p class="has-text-white">Law and Order: SUV</p>
+                    <p class="has-text-white">Mindhunter</p>
+                    <p class="has-text-white">Twin Peaks</p>
+                </div>
+                
+                <div class="column">
+                    <h4 class="has-text-white">Contacto</h4>
+                    <p class="has-text-white">11-2233-4455</p>
+                    <p class="has-text-white">Calle Falsa 123</p>
                 </div>
             </div>
         </div>
