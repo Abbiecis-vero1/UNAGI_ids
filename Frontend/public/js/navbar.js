@@ -2,7 +2,9 @@ const navbarBackendURL = 'http://localhost:3000/users';
 
 document.addEventListener("DOMContentLoaded", async () => {
     const idUser = localStorage.getItem("usuarioID");
-    
+    const userRole = localStorage.getItem("userRole");
+
+    const btnAdmin = document.getElementById("btnAdmin");
     const navGuest = document.getElementById("nav-guest");
     const navUser = document.getElementById("nav-user");
     const navName = document.getElementById("nav-username");
@@ -13,6 +15,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         if(navGuest) navGuest.style.display = "none";
         if(navUser) navUser.style.display = "flex"; 
 
+        if (userRole === 'admin'){
+            console.log("hola admin");
+            if(btnAdmin) btnAdmin.style.display = "block";
+        } else {
+           if(btnAdmin) btnAdmin.style.display = "none";
+        }
+        
         try {
             const response = await fetch(`${navbarBackendURL}/${idUser}`);
             if (response.ok) {
@@ -26,11 +35,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
         if(navGuest) navGuest.style.display = "flex";
         if(navUser) navUser.style.display = "none";
+        if(btnAdmin) btnAdmin.style.display = "none";
     }
 
     if (btnLogout) {
         btnLogout.addEventListener("click", () => {
             localStorage.removeItem("usuarioID");
+            localStorage.removeItem("userRole");
             if (window.location.pathname.includes("/pages/")) {
                 window.location.href = "../index.html";
             } else {

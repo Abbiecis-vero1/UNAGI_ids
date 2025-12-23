@@ -25,6 +25,7 @@ async function createUser(event){
         if (response.ok) {
             const userCreate = await response.json();
             localStorage.setItem("usuarioID", userCreate.id);
+            localStorage.setItem("userRole", userCreate.role);
             window.location.href = "../pages/perfil.html";
 
         } else {

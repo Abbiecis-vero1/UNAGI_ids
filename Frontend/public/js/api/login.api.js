@@ -22,6 +22,7 @@ btnLogin.addEventListener("click", async (e) => {
         if(validUser){
             console.log("login exitoso:", validUser.name);
             localStorage.setItem("usuarioID", validUser.id);
+            localStorage.setItem("userRole", validUser.role);
             window.location.href = "../../index.html";
         }else{
             alert("Usuario/Email o contraseña incorrectos.");
