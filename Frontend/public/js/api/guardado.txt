@@ -1,0 +1,37 @@
+const userBackendURL = 'http://localhost:3000/users'
+console.log("hola");
+
+mostrarTodo();
+
+async function mostrarTodo(){
+    try{
+        const response = await fetch(userBackendURL);
+        const data = await response.json();
+        const table = document.getElementById("perfil");
+
+        data.forEach(users => {
+            const newPerfil = document.createElement("div");
+            newPerfil.className = "box";
+            const newName = document.createElement("p");
+            newName.innerHTML = users.name;
+            newPerfil.appendChild(newName);
+
+            const newEmail = document.createElement("p");
+            newEmail.innerHTML = users.email;
+            newPerfil.appendChild(newEmail);
+
+            const newDate = document.createElement("p");
+            newDate.innerHTML = users.birth_date;
+            newPerfil.appendChild(newDate);
+
+            const newPassword = document.createElement("p");
+            newPassword.innerHTML = users.password;
+            newPerfil.appendChild(newPassword);
+
+            table.appendChild(newPerfil);
+        });
+        console.log(data)
+    } catch(error){
+        console.error("hubo un error cargando usuarios", error);
+    }
+}
