@@ -10,7 +10,7 @@ run-backend:
 	cd Backend && npm run dev
 
 run-frontend:
-	npx http-server ./Frontend/public -p 8080 --cors
+	npx http-server ./frontend -p 8080 --cors
 
 run-all:
 	docker compose up --build
