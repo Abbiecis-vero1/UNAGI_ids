@@ -1,21 +1,12 @@
 import express from "express";
 import cors from "cors";
 import { pool } from "./db.js";
-
+import usersRoutes from "./routes/users.js";
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-
-app.get("/users", async (req, res) => {
-    try {
-        const result = await pool.query("SELECT * FROM users");
-        res.json(result.rows);
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: "DB error" });
-    }
-});
+app.use("/users", usersRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "Backend funcionando" });
