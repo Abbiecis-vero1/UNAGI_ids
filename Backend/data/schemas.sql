@@ -36,7 +36,7 @@ CREATE TABLE cases (
    cause_of_death VARCHAR(100) NOT NULL,
    peculiar_element VARCHAR(100) NOT NULL,
    time_of_death_from TIME NOT NULL,
-   time_of_death_to TIME NOT NULL,
+   time_of_death_to TIME NOT NULL
 );
 
 CREATE TABLE suspects(
@@ -54,7 +54,7 @@ CREATE TABLE game_drag(
     case_id INT REFERENCES cases(id) ON DELETE CASCADE,
     description VARCHAR(250) NOT NULL,
     correct_category VARCHAR(50) NOT NULL
-)
+);
 
 CREATE TABLE interrogations (
     id SERIAL PRIMARY KEY,
