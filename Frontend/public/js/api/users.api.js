@@ -52,40 +52,70 @@ async function mostrarPerfil() {
         console.error("Error cargando el perfil:", error);
     }
 }
-
-async function mostrarTodo(){
-    try{
+async function mostrarTodo() {
+    try {
         const response = await fetch(usersBackendURL);
         const data = await response.json();
         const table = document.getElementById("users-table");
+        
+        table.innerHTML = "";
 
-        data.forEach(users => {
-            const newPerfil = document.createElement("tr");
-            const newName = document.createElement("td");
-            newName.innerHTML = users.name;
-            newPerfil.appendChild(newName);
+        data.forEach(user => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${user.id}</td>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.country}</td>
+                <td>${user.birth_date ? user.birth_date.split("T")[0] : '-'}</td>
+                <td>${user.role || 'User'}</td>
+                
+                <td>
+                    <button class="button is-warning is-small" onclick="editUser(${user.id})">
+                        Editar
+                    </button>
+                </td>
 
-            const newEmail = document.createElement("td");
-            newEmail.innerHTML = users.email;
-            newPerfil.appendChild(newEmail);
+                <td>
+                    <button class="button is-danger is-small" onclick="prepararBorrado(this)" data-user-id="${user.id}">
+                        Borrar
+                    </button>
+                </td>
+            `;
 
-            const newCountry = document.createElement("td");
-            newCountry.innerHTML = users.country;
-            newPerfil.appendChild(newCountry);
-            
-            const newDate = document.createElement("td");
-            newDate.innerHTML = users.birth_date.split("T")[0];
-            newPerfil.appendChild(newDate);
-
-            const newRole = document.createElement("td");
-            newRole.innerHTML = users.role;
-            newPerfil.appendChild(newRole);
-
-            table.appendChild(newPerfil);
+            table.appendChild(row);
         });
-        console.log(data)
-    } catch(error){
-        console.error("hubo un error cargando usuarios", error);
+
+    } catch (error) {
+        console.error("Hubo un error cargando usuarios", error);
+    }
+}
+
+function editUser(id) {
+    localStorage.setItem("usuarioID", id);
+    window.location.href = "../editar_perfil.html"; 
+}
+
+async function prepararBorrado(button) {
+    const id = button.dataset.userId;
+    const affirm = confirm(`¿Estás seguro de eliminar al usuario con ID ${id}?`);
+
+    if (affirm) {
+        try {
+            const response = await fetch(`${usersBackendURL}/${id}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            if (response.ok) {
+                alert("Usuario eliminado correctamente");
+                mostrarTodo(); // Recargamos la tabla sin recargar la página
+            } else {
+                alert("Error al eliminar el usuario");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+        }
     }
 }
 
