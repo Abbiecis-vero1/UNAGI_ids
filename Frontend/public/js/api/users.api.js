@@ -1,5 +1,17 @@
 const usersBackendURL = 'http://localhost:3000/users';
 
+document.addEventListener("DOMContentLoaded", () => {
+    // Si existe el elemento "name", estamos en el perfil -> cargar perfil
+    if (document.getElementById("name")) {
+        mostrarPerfil();
+    }
+
+    // Si existe la tabla "users-table", estamos en la lista -> cargar todos
+    if (document.getElementById("users-table")) {
+        mostrarTodo();
+    }
+});
+
 async function mostrarPerfil() {
     try {
         const idSave = localStorage.getItem("usuarioID");
@@ -41,6 +53,42 @@ async function mostrarPerfil() {
     }
 }
 
+async function mostrarTodo(){
+    try{
+        const response = await fetch(usersBackendURL);
+        const data = await response.json();
+        const table = document.getElementById("users-table");
+
+        data.forEach(users => {
+            const newPerfil = document.createElement("tr");
+            const newName = document.createElement("td");
+            newName.innerHTML = users.name;
+            newPerfil.appendChild(newName);
+
+            const newEmail = document.createElement("td");
+            newEmail.innerHTML = users.email;
+            newPerfil.appendChild(newEmail);
+
+            const newCountry = document.createElement("td");
+            newCountry.innerHTML = users.country;
+            newPerfil.appendChild(newCountry);
+            
+            const newDate = document.createElement("td");
+            newDate.innerHTML = users.birth_date.split("T")[0];
+            newPerfil.appendChild(newDate);
+
+            const newRole = document.createElement("td");
+            newRole.innerHTML = users.role;
+            newPerfil.appendChild(newRole);
+
+            table.appendChild(newPerfil);
+        });
+        console.log(data)
+    } catch(error){
+        console.error("hubo un error cargando usuarios", error);
+    }
+}
+
 async function deleteUser(){
     try{
         const btnDelete = document.getElementById("btnDelete");
@@ -76,5 +124,3 @@ async function deleteUser(){
         console.error("Error", error);
     }
 }
-
-mostrarPerfil();

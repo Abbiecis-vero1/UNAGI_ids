@@ -45,35 +45,28 @@
     <p class="menu-label">Admin</p>
     <ul class="menu-list">
       <li><a>Configuración</a></li>
-      <li><a>Salir</a></li>
+      <li><a href="../../index.html">Salir</a></li>
     </ul>
   </aside>
 
   <!-- CONTENIDO -->
   <main class="section has-background-white-ter">
     <h1 class="title">Panel Principal</h1>
-        <table class="table is-fullwidth">
-    <thead>
-        <tr>
-        <th>Nombre</th>
-        <th>Email</th>
-        <th>Pais</th>
-        <th>Fecha Nac</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th>max</th>
-            <td>maxalvarez@gmail.com</td>
-            <td>Argentina</td>
-            <td>13-10-2004</td>
-        </tr>
-        
-    </tbody>
+    <table class="table is-fullwidth">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Pais</th>
+                <th>Fecha Nac</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody id="users-table">  
+        </tbody>
     </table>
-    
   </main>
-
+  <script src="../../js/api/users.api.js"></script>
   <script>
     const burger = document.getElementById('nav-burger');
     const sidebar = document.getElementById('sidebar');
