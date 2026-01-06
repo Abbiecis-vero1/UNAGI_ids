@@ -1,25 +1,49 @@
 const userBackendURL = 'http://localhost:3000/users';
 
+function obtenerIdObjetivo() {
+    const idEdit = localStorage.getItem("userEditID");
+    
+    if (idEdit) {
+        return idEdit;
+    } else {
+        return localStorage.getItem("usuarioID");
+    }
+}
+
 async function cargarData() {
-    const idUser = localStorage.getItem("usuarioID");
-    if (!idUser) {
+    const idTarget = obtenerIdObjetivo();
+    const idLogged = localStorage.getItem("usuarioID");
+
+    if (!idTarget || !idLogged) {
         window.location.href = "../../index.html";
         return;
     }
     try{
-        const response = await fetch(`${userBackendURL}/${idUser}`);
-        const user = await response.json();
+        const [responseTarget, responseLogged] = await Promise.all([
+            fetch(`${userBackendURL}/${idTarget}`),
+            fetch(`${userBackendURL}/${idLogged}`)
+        ]);
 
-        document.getElementById("edit-name").value = user.name;
-        document.getElementById("edit-email").value = user.email;
-        document.getElementById("edit-country").value = user.country;
-        if (user.birth_date) {
-            document.getElementById("edit-birthDate").value = user.birth_date.split("T")[0];
+        const userTarget = await responseTarget.json();
+        const userLogged = await responseLogged.json();
+
+        document.getElementById("edit-name").value = userTarget.name;
+        document.getElementById("edit-email").value = userTarget.email;
+        document.getElementById("edit-country").value = userTarget.country;
+        if (userTarget.birth_date) {
+            document.getElementById("edit-birthDate").value = userTarget.birth_date.split("T")[0];
         } else {
             document.getElementById("edit-birthDate").value = "";
         }
-        document.getElementById("edit-password").value = user.password;
+        document.getElementById("edit-password").value = userTarget.password;
 
+        if(userLogged.role === 'admin'){
+            const roleContainer = document.getElementById("role-container");
+            const roleSelect = document.getElementById("edit-role");
+
+            roleContainer.style.display = "block";
+            roleSelect.value = userTarget.role;
+        }
     } catch(error){
         console.log("error cargando datos:", error);
     }
@@ -29,8 +53,9 @@ const formEdit = document.getElementById("form-edit");
 
 formEdit.addEventListener("submit", async (e) => {
     e.preventDefault();
-
-    const idUser = localStorage.getItem("usuarioID");
+    const idUser = obtenerIdObjetivo();
+    const roleContainer = document.getElementById("role-container");
+    const isRoleVisible = roleContainer.style.display !== "none";
 
     try{
         const dataUpdate = {
@@ -41,6 +66,14 @@ formEdit.addEventListener("submit", async (e) => {
             password: document.getElementById("edit-password").value
         };
 
+        if(isRoleVisible){
+            dataUpdate.role = document.getElementById("edit-role").value;
+        }else{
+            const oldData = await fetch(`${userBackendURL}/${idUser}`).then(r => r.json());
+            dataUpdate.role = oldData.role;
+        }
+        console.log("Datos que se van a enviar:", dataUpdate);
+        
         const response = await fetch(`${userBackendURL}/${idUser}`,{
             method: 'PUT',
             headers: {
@@ -50,7 +83,12 @@ formEdit.addEventListener("submit", async (e) => {
         });
         if(response.ok){
             alert("Datos actualizados correctamente!");
-            window.location.href = "perfil.html";
+            if (localStorage.getItem("userEditID")) {
+                localStorage.removeItem("userEditID");
+                window.location.href = "admin/admin.html";
+            } else {
+                window.location.href = "perfil.html";
+            }
         }else{
             alert("Error al actualizar datos");
         }

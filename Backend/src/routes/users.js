@@ -59,12 +59,19 @@ curl --header "Content-Type: application/json"
 http://localhost:3000/users/67 */
 router.put("/:id", async (req, res) => {
     try{
-        const user = await updateUser(req.params.id, req.body.name, req.body.country, req.body.birth_date, req.body.email, req.body.password);
+        const user = await updateUser(
+            req.params.id, 
+            req.body.name, 
+            req.body.country, 
+            req.body.birth_date, 
+            req.body.email, 
+            req.body.password, 
+            req.body.role);
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
         res.json(user);
-    } catch{
+    } catch(error){
         console.log(error);
         res.status(500).json({ error: "Error actualizando usuario" });
     }

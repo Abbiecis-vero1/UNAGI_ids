@@ -37,11 +37,12 @@ export async function createUsers(
     }
 }
 
-export async function updateUser(id, name, country, birth_date, email, password) {
+export async function updateUser(id, name, country, birth_date, email, password, role) {
     try {
+        const roleSure = role !== undefined ? role : null;
         const result = await pool.query(
-            "UPDATE users SET name = $1, country=$2, birth_date=$3, email = $4, password = $5 WHERE id = $6 RETURNING *",
-            [name, country, birth_date, email, password, id]
+            "UPDATE users SET name = $1, country=$2, birth_date=$3, email = $4, password = $5, role = COALESCE($6, role) WHERE id = $7 RETURNING *",
+            [name, country, birth_date, email, password, roleSure, id]
         );
         return result.rows[0];
     } catch (error) {

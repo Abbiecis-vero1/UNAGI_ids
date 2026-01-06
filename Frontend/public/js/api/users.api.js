@@ -1,6 +1,18 @@
 const usersBackendURL = 'http://localhost:3000/users';
 
-async function mostrarPerfil() {
+document.addEventListener("DOMContentLoaded", () => {
+    // Si existe el elemento "name", estamos en el perfil -> cargar perfil
+    if (document.getElementById("name")) {
+        viewOneUser();
+    }
+
+    // Si existe la tabla "users-table", estamos en la lista -> cargar todos
+    if (document.getElementById("users-table")) {
+        viewAllUsers();
+    }
+});
+
+async function viewOneUser() {
     try {
         const idSave = localStorage.getItem("usuarioID");
         if (!idSave) {
@@ -40,6 +52,72 @@ async function mostrarPerfil() {
         console.error("Error cargando el perfil:", error);
     }
 }
+async function viewAllUsers() {
+    try {
+        const response = await fetch(usersBackendURL);
+        const data = await response.json();
+        const table = document.getElementById("users-table");
+        
+        table.innerHTML = "";
+
+        data.forEach(user => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${user.id}</td>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.country}</td>
+                <td>${user.birth_date ? user.birth_date.split("T")[0] : '-'}</td>
+                <td>${user.role || 'User'}</td>
+                
+                <td>
+                    <button class="button is-warning is-small" onclick="editUser(${user.id})">
+                        Editar
+                    </button>
+                </td>
+
+                <td>
+                    <button class="button is-danger is-small" onclick="prepararBorrado(this)" data-user-id="${user.id}">
+                        Borrar
+                    </button>
+                </td>
+            `;
+
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Hubo un error cargando usuarios", error);
+    }
+}
+
+function editUser(id) {
+    localStorage.setItem("userEditID", id);
+    window.location.href = "../editar_perfil.html"; 
+}
+
+async function prepararBorrado(button) {
+    const id = button.dataset.userId;
+    const affirm = confirm(`¿Estás seguro de eliminar al usuario con ID ${id}?`);
+
+    if (affirm) {
+        try {
+            const response = await fetch(`${usersBackendURL}/${id}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            if (response.ok) {
+                alert("Usuario eliminado correctamente");
+                viewAllUsers();
+            } else {
+                alert("Error al eliminar el usuario");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+        }
+    }
+}
 
 async function deleteUser(){
     try{
@@ -76,5 +154,3 @@ async function deleteUser(){
         console.error("Error", error);
     }
 }
-
-mostrarPerfil();

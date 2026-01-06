@@ -1,58 +1,81 @@
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
+/* Altura del navbar de Bulma */
+:root {
+  --navbar-height: 3.25rem;
 }
 
-.admin-container {
-  display: flex;
-  height: 100vh;
-}
-
-.sidebar {
-  width: 220px;
-  background: #1e1e2f;
-  color: white;
-  padding: 20px;
-}
-
-.sidebar h2 {
-  margin-bottom: 20px;
-}
-
-.sidebar ul {
-  list-style: none;
-  padding: 0;
-}
-
-.sidebar li {
-  padding: 10px;
-  cursor: pointer;
-}
-
-.sidebar li:hover {
-  background: #333;
-}
-
-.content {
-  flex: 1;
-  padding: 20px;
-}
-
-.section {
+/* Overlay */
+#overlay {
   display: none;
 }
 
-.section.active {
-  display: block;
+/* =========================
+   MOBILE / TABLET
+========================= */
+@media (max-width: 1023px) {
+
+  #sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: -260px;
+    width: 260px;
+    height: calc(100vh - var(--navbar-height));
+    background: white;
+    transition: left 0.3s ease;
+    z-index: 40;
+    border-right: 1px solid #dbdbdb;
+  }
+
+  #sidebar.is-active {
+    left: 0;
+  }
+
+  #overlay {
+    display: none;
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 35;
+  }
+
+  #overlay.is-active {
+    display: block;
+  }
+
+  main {
+    padding-top: calc(var(--navbar-height) + 1rem);
+  }
 }
 
-.cards {
-  display: flex;
-  gap: 20px;
-}
+/* =========================
+   DESKTOP
+========================= */
+@media (min-width: 1024px) {
 
-.card {
-  background: #f2f2f2;
-  padding: 20px;
-  border-radius: 6px;
+  #sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    border-right: 1px solid #eee;
+    overflow-y: auto;
+  }
+
+  main {
+    margin-left: 260px;
+    padding-top: calc(var(--navbar-height) + 1rem);
+  }
+
+  /* Burger oculto en desktop */
+  .navbar-burger {
+    display: none;
+  }
+
+  /* Overlay nunca visible */
+  #overlay {
+    display: none !important;
+  }
 }

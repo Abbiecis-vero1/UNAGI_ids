@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"> 
+    <link rel="stylesheet" href="../css/bulma.css">
     <link rel="stylesheet" href="../css/main.css">
     <title>Registrarse</title>
     <link rel="stylesheet" href="../css/registro.css" />
@@ -95,6 +96,18 @@
                                 <label class="label">País</label>
                                 <div class="control">
                                     <input class="input" type="text" id="edit-country">
+                                </div>
+                            </div>
+
+                            <div class="field" id="role-container" style="display: none;">
+                                <label class="label">Rol</label>
+                                <div class="control">
+                                    <div class="select">
+                                        <select id="edit-role">
+                                            <option value="user">Usuario</option>
+                                            <option value="admin">Administrador</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
 
