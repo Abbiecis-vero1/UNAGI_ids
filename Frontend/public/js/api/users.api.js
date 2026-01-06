@@ -3,16 +3,16 @@ const usersBackendURL = 'http://localhost:3000/users';
 document.addEventListener("DOMContentLoaded", () => {
     // Si existe el elemento "name", estamos en el perfil -> cargar perfil
     if (document.getElementById("name")) {
-        mostrarPerfil();
+        viewOneUser();
     }
 
     // Si existe la tabla "users-table", estamos en la lista -> cargar todos
     if (document.getElementById("users-table")) {
-        mostrarTodo();
+        viewAllUsers();
     }
 });
 
-async function mostrarPerfil() {
+async function viewOneUser() {
     try {
         const idSave = localStorage.getItem("usuarioID");
         if (!idSave) {
@@ -52,7 +52,7 @@ async function mostrarPerfil() {
         console.error("Error cargando el perfil:", error);
     }
 }
-async function mostrarTodo() {
+async function viewAllUsers() {
     try {
         const response = await fetch(usersBackendURL);
         const data = await response.json();
@@ -92,7 +92,7 @@ async function mostrarTodo() {
 }
 
 function editUser(id) {
-    localStorage.setItem("usuarioID", id);
+    localStorage.setItem("userEditID", id);
     window.location.href = "../editar_perfil.html"; 
 }
 
@@ -109,7 +109,7 @@ async function prepararBorrado(button) {
 
             if (response.ok) {
                 alert("Usuario eliminado correctamente");
-                mostrarTodo(); // Recargamos la tabla sin recargar la página
+                viewAllUsers();
             } else {
                 alert("Error al eliminar el usuario");
             }
