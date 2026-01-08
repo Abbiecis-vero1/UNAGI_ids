@@ -62,17 +62,16 @@
                 </div>
         </nav>    
     </header>
-    <section class="section">
-        <div class="container">
-            <h1 class="title">Mi Perfil</h1>
-        </div>
-    </section>
+
     <section class="section">
     <div class="container">
+        <h1 class="title has-text-white has-text-centered mb-6">Expediente del Agente</h1>
         <div class="columns is-centered">
             <div class="column is-half-desktop is-8-tablet is-full-mobile">
                 <div class="box p-0">   
-                    <H1 class="title is-4 mb-0 pl-5 pt-5">Información personal</H1>
+                    <div class="p-5 border-bottom" style="border-bottom: 1px solid #30363d;">
+                            <h1 class="title is-5 has-text-white mb-0">Información Personal</h1>
+                        </div>
                     <article class="media p-5 m-0">
                         <figure class="media-left">
                             <span class="icon is-medium has-text-grey">
@@ -128,12 +127,12 @@
                             </div>
                         </div>
                     </article>
-                    <div class="buttons media is-centered mt-5 pb-3">
+                    <div class="buttons media is-centered pb-3">
                         <button class="button is-info" type="button" id="btnEdit">
                             <span>Editar</span>
                         </button>
                         
-                        <button class="button is-danger is-outlined" type="button" id="btnDelete">
+                        <button class="button is-danger" type="button" id="btnDelete">
                             <span>Eliminar cuenta</span>
                         </button>
                     </div>
@@ -143,7 +142,6 @@
     </div>
     </section>
     <script src="../js/api/users.api.js"></script>
-    <script src="../js/main.js"></script>
     <script src="../js/navbar.js"></script>
 </body>
 </html>

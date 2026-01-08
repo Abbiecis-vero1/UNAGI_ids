@@ -2,3 +2,88 @@
     box-shadow: none;
     border: 0.2px solid #373737;
 }
+/* ===== TEMA OSCURO GENERAL ===== */
+body {
+    background-color: #0f172a; /* azul oscuro */
+    color: #e5e7eb;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: #020617;
+    border-bottom: 1px solid #1e293b;
+}
+
+.navbar-item,
+.navbar-link {
+    color: #e5e7eb !important;
+}
+
+.navbar-item:hover {
+    background-color: #1e293b !important;
+}
+
+/* ===== TITULOS ===== */
+.title {
+    color: #f8fafc;
+}
+
+.subtitle {
+    color: #94a3b8 !important;
+}
+
+/* ===== CONTENEDOR PERFIL ===== */
+.box {
+    background-color: #020617;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border: 1px solid #1e293b;
+}
+
+/* ===== SEPARADOR VISUAL ===== */
+.box article:not(:last-child) {
+    border-bottom: 1px solid #1e293b;
+}
+
+/* ===== ICONOS ===== */
+.icon {
+    background-color: #1e293b;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+/* ===== TEXTOS ===== */
+.content p.title {
+    color: #f1f5f9;
+}
+
+.content p.subtitle {
+    color: #cbd5f5;
+}
+
+/* ===== BOTONES ===== */
+.button.is-info {
+    background-color: #2563eb;
+    border: none;
+}
+
+.button.is-info:hover {
+    background-color: #1d4ed8;
+}
+
+.button.is-danger.is-outlined {
+    color: #f87171;
+    border-color: #f87171;
+}
+
+.button.is-danger.is-outlined:hover {
+    background-color: #7f1d1d;
+    color: #fff;
+}
+
+/* ===== AJUSTES RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .box {
+        margin: 0 10px;
+    }
+}

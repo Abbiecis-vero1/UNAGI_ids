@@ -71,7 +71,7 @@ async function viewAllUsers() {
                 <td>${user.role || 'User'}</td>
                 
                 <td>
-                    <button class="button is-warning is-small" onclick="editUser(${user.id})">
+                    <button class="button is-info is-small" onclick="editUser(${user.id})">
                         Editar
                     </button>
                 </td>

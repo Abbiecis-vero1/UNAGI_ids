@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Niveles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+
+  <nav class="navbar is-fixed-top has-shadow" role="navigation">
+    <div class="navbar-brand">
+      <a id="nav-burger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+      <a class="navbar-item has-text-weight-bold">PANEL DE CONTROL</a>
+    </div>
+  </nav>
+
+  <div id="overlay"></div>
+
+  <aside id="sidebar" class="menu has-background-white p-4">
+    <p class="menu-label">Admin</p>
+    <ul class="menu-list">
+      <li><a href="admin.html">General</a></li>
+      <li><a href="admin-users.html">Usuarios</a></li>
+      <li><a href="admin-nivel.html" class="is-active">Niveles</a></li>
+      <li><a href="../../index.html">Salir</a></li>
+    </ul>
+  </aside>
+
+  <main class="section has-background-white-ter">
+    <h1 class="title mt-4 is-4">Panel de control de niveles</h1>
+    <div class="table-container">
+        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nro. Nivel</th>
+                <th>Titulo</th>
+                <th>Url</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="leves-table">
+            <tr>
+                <td>1</td>
+                <td>1</td>
+                <td>El asesino del tren</td>
+                <td>https//:img/Fondo.png</td>
+                
+                <td>
+                    <button class="button is-info is-small">
+                        Editar
+                    </button>
+                </td>
+
+                <td>
+                    <button class="button is-danger is-small" onclick="prepararBorrado(this)" data-user-id="${user.id}">
+                        Borrar
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+  </main>
+
+  <script>
+    const burger = document.getElementById('nav-burger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    function toggleMenu() {
+      burger.classList.toggle('is-active');
+      sidebar.classList.toggle('is-active');
+      overlay.classList.toggle('is-active');
+    }
+    burger.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+  </script>
+</body>
+</html>
