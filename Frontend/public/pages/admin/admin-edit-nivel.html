@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="../../css/admin.css">
 
   <style>
-      /* Estilos específicos para esta página */
       .tab-content { display: none; }
       .tab-content.is-active { display: block; animation: fadeIn 0.3s; }
       
@@ -52,7 +51,7 @@
 
   <main class="section has-background-white-ter">
     
-    <div class="level mb-5">
+    <div class="level mb-5 mt-5">
         <div class="level-left">
             <div class="level-item">
                 <a href="admin-nivel.html" class="button is-white mr-3">
@@ -208,13 +207,13 @@
                 <tbody>
                     <tr>
                         <td>Mancha extraña en la alfombra</td>
-                        <td><span class="tag is-info">Evidencia</span></td>
-                        <td class="has-text-right"><button class="delete"></button></td>
+                        <td>Evidencia</td>
+                        <td class="has-text-right"><button class="delete has-background-danger"></button></td>
                     </tr>
                     <tr>
                         <td>Ticket de lavandería antiguo</td>
-                        <td><span class="tag is-light">Irrelevante</span></td>
-                        <td class="has-text-right"><button class="delete"></button></td>
+                        <td>Irrelevante</td>
+                        <td class="has-text-right"><button class="delete has-background-danger"></button></td>
                     </tr>
                     <tr>
                         <td>
@@ -243,35 +242,18 @@
   </main>
 
   <script src="../../js/api/users.api.js"></script>
+  <script src="../../js/admin.js"></script>
   <script>
-    // --- LÓGICA DEL NAVBAR/SIDEBAR (Igual que en las otras páginas) ---
-    const burger = document.getElementById('nav-burger');
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-
-    function toggleMenu() {
-      burger.classList.toggle('is-active');
-      sidebar.classList.toggle('is-active');
-      overlay.classList.toggle('is-active');
-    }
-
-    burger.addEventListener('click', toggleMenu);
-    overlay.addEventListener('click', toggleMenu);
-
-    // --- LÓGICA DE LAS PESTAÑAS (TABS) ---
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');
 
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            // 1. Quitar activo de todos
             tabs.forEach(t => t.classList.remove('is-active'));
             tabContents.forEach(tc => tc.classList.remove('is-active'));
 
-            // 2. Activar el clickeado
             tab.classList.add('is-active');
             
-            // 3. Mostrar el contenido
             const target = tab.dataset.tab;
             document.getElementById(target).classList.add('is-active');
         });
