@@ -27,26 +27,6 @@ body::before {
     z-index: -1;
 }
 
-/* NAVBAR */
-
-.navbar{
-    background-color: var(--color-navbar);
-}
-.button.is-link {
-  background-color: var(--color-link);
-  color: white;
-}
-
-.button.is-link:hover {
-  background-color: var(--color-link);
-  border-color: var(--bulma-primary-hover);
-}
-
-.navbar-item:hover {
-  background-color: var(--color-link);
-}
-
-
 /* NIVEL 0 */
 .nivel0 {
     background: url("../img/pared_caso.png") no-repeat center center;

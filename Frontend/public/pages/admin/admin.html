@@ -9,7 +9,6 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
   >
- <!-- <link rel="stylesheet" href="../../css/bulma.css">-->
   <link rel="stylesheet" href="../../css/admin.css">
 </head>
 <body>
@@ -36,15 +35,11 @@
   <div id="overlay"></div>
 
   <aside id="sidebar" class="menu has-background-white p-4">
-    <p class="menu-label">General</p>
-    <ul class="menu-list">
-      <li><a>Usuarios</a></li>
-      <li><a>Niveles</a></li>
-    </ul>
-
     <p class="menu-label">Admin</p>
     <ul class="menu-list">
-      <li><a>Configuración</a></li>
+      <li><a href="admin.html" class="is-active">General</a></li>
+      <li><a href="admin-users.html">Usuarios</a></li>
+      <li><a href="admin-nivel.html">Niveles</a></li>
       <li><a href="../../index.html">Salir</a></li>
     </ul>
   </aside>
@@ -52,38 +47,12 @@
   <!-- CONTENIDO -->
   <main class="section has-background-white-ter">
     <h1 class="title">Panel Principal</h1>
-    <table class="table is-striped is-narrow is-hoverable is-fullwidth">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Email</th>
-                <th>Pais</th>
-                <th>Fecha Nac</th>
-                <th>Rol</th>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody id="users-table">  
-        </tbody>
-    </table>
+    <h3>Usuarios Registrados:</h3>
+    <p>50 usuarios registrados</p>
+    <h3>Niveles creados:</h3>
+    <p>3 niveles en linea</p>
   </main>
   <script src="../../js/api/users.api.js"></script>
-  <script>
-    const burger = document.getElementById('nav-burger');
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-
-    function toggleMenu() {
-      burger.classList.toggle('is-active');
-      sidebar.classList.toggle('is-active');
-      overlay.classList.toggle('is-active');
-    }
-
-    burger.addEventListener('click', toggleMenu);
-    overlay.addEventListener('click', toggleMenu);
-  </script>
-
+  <script src="../../js/admin.js"></script>
 </body>
 </html>

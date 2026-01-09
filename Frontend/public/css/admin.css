@@ -3,6 +3,10 @@
   --navbar-height: 3.25rem;
 }
 
+#nav-burger{
+  margin-left: 0;
+}
+
 /* Overlay */
 #overlay {
   display: none;
