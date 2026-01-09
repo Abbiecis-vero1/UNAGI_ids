@@ -93,7 +93,7 @@
     <div class="container is-fluid has-background-white p-5" style="border-radius: 0 0 6px 6px; box-shadow: 0 0.5em 1em -0.125em rgba(10,10,10,.1);">
         
         <div id="tab-portada" class="tab-content is-active">
-            <h2 class="title is-4 pb-2 mb-0">Información visual</h2>
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
             <div class="columns">
                 <div class="column">
                     <div class="field">
@@ -190,53 +190,7 @@
         <div id="tab-sospechosos" class="tab-content">
             <div class="level mb-4">
                 <div class="level-left"><h2 class="title is-5">Lista de Sospechosos</h2></div>
-                <div class="level-right">
-                    <button class="button is-link is-small">
-                        <span class="icon"><i class="fas fa-plus"></i></span>
-                        <span>Agregar Nuevo</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="box box-culprit p-4 mb-4">
-                <article class="media">
-                    <div class="media-content">
-                        <div class="content">
-                            <p>
-                                <strong>Victoria Blackwood</strong> <small>(Esposa)</small> 
-                                <span class="tag is-danger ml-2">CULPABLE</span>
-                                <br>
-                                <em>Motivo:</em> Heredar fortuna.
-                            </p>
-                            <div class="tags">
-                                <span class="tag is-white" style="border: 1px solid #ddd;">❌ "Leía en mi cuarto"</span>
-                                <span class="tag is-dark">✅ "Cámaras pasillo 22:15"</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="media-right">
-                        <button class="button is-small is-info is-light"><i class="fas fa-pen"></i></button>
-                        <button class="button is-small is-danger is-light"><i class="fas fa-trash"></i></button>
-                    </div>
-                </article>
-            </div>
-
-            <div class="box box-suspect p-4 mb-4">
-                <article class="media">
-                    <div class="media-content">
-                        <div class="content">
-                            <p>
-                                <strong>Alfredo Pennyworth</strong> <small>(Mayordomo)</small>
-                                <span class="tag is-success ml-2">INOCENTE</span>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="media-right">
-                        <button class="button is-small is-info is-light"><i class="fas fa-pen"></i></button>
-                        <button class="button is-small is-danger is-light"><i class="fas fa-trash"></i></button>
-                    </div>
-                </article>
-            </div>
+            </div>            
         </div>
 
         <div id="tab-evidencias" class="tab-content">
@@ -246,7 +200,7 @@
             <table class="table is-fullwidth is-hoverable is-striped">
                 <thead>
                     <tr>
-                        <th>Descripción del Objeto</th>
+                        <th>Evidencia encontrada</th>
                         <th>Clasificación</th>
                         <th class="has-text-right">Acción</th>
                     </tr>
@@ -262,15 +216,15 @@
                         <td><span class="tag is-light">Irrelevante</span></td>
                         <td class="has-text-right"><button class="delete"></button></td>
                     </tr>
-                    <tr class="has-background-white-ter" style="border-top: 2px solid #dbdbdb;">
+                    <tr>
                         <td>
-                            <input class="input is-small" type="text" placeholder="Escribe el nombre del objeto...">
+                            <input class="input is-small" type="text" placeholder="Escribe la evidencia...">
                         </td>
                         <td>
                             <div class="select is-small is-fullwidth">
                                 <select>
-                                    <option>Evidencia</option>
-                                    <option>Irrelevante</option>
+                                    <option>Método</option>
+                                    <option>Oportunidad</option>
                                     <option>Motivo</option>
                                 </select>
                             </div>
