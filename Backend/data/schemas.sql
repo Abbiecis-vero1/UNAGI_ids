@@ -37,6 +37,7 @@ CREATE TABLE cases (
    peculiar_element VARCHAR(100) NOT NULL,
    time_of_death_from TIME NOT NULL,
    time_of_death_to TIME NOT NULL
+   CONSTRAINT uq_level_case UNIQUE(level_id)
 );
 
 CREATE TABLE suspects(
