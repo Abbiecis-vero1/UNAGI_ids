@@ -199,22 +199,14 @@
             <table class="table is-fullwidth is-hoverable is-striped">
                 <thead>
                     <tr>
+                        <th>Caso id</th>
+                        <th>Id</th>
                         <th>Evidencia encontrada</th>
                         <th>Clasificación</th>
                         <th class="has-text-right">Acción</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>Mancha extraña en la alfombra</td>
-                        <td>Evidencia</td>
-                        <td class="has-text-right"><button class="delete has-background-danger"></button></td>
-                    </tr>
-                    <tr>
-                        <td>Ticket de lavandería antiguo</td>
-                        <td>Irrelevante</td>
-                        <td class="has-text-right"><button class="delete has-background-danger"></button></td>
-                    </tr>
+                <tbody id="table-dragdrop">
                     <tr>
                         <td>
                             <input class="input is-small" type="text" placeholder="Escribe la evidencia...">
@@ -242,6 +234,7 @@
   </main>
 
   <script src="../../js/api/users.api.js"></script>
+  <script src="../../js/api/gameDragDrop.api.js"></script>
   <script src="../../js/admin.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
