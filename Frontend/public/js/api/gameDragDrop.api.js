@@ -5,6 +5,7 @@ async function viewItemsDrag() {
     try{
         const container = document.getElementById("list-items");
         if (!container) return;
+        
         const response = await fetch(itemsDragBackendURL);
         const data = await response.json();
         container.innerHTML = '';
@@ -52,38 +53,11 @@ async function viewItemsDragAdmin(){
                 <td>${item.id}</td>
                 <td>${item.description}</td>
                 <td>${item.correct_category}</td>
-                <td class="has-text-right"><button class="delete has-background-danger" onclick="deleteItemDrag(${item.id})"></button></td>
+                <td class="has-text-right"><button class="delete has-background-danger" type="button" onclick="deleteItemDrag(${item.id})"></button></td>
             `;
 
             table.appendChild(row);
         });
-
-        const inputRow = document.createElement("tr");
-        
-        inputRow.innerHTML = `
-            <td>1</td> <td><span class="is-light">Nuevo</span></td> <td>
-                <input id="new-desc" class="input is-small" type="text" placeholder="Escribe la evidencia...">
-            </td>
-            
-            <td>
-                <div class="select is-small is-fullwidth">
-                    <select id="new-cat">
-                        <option value="Método">Método</option>
-                        <option value="Oportunidad">Oportunidad</option>
-                        <option value="Motivo">Motivo</option>
-                    </select>
-                </div>
-            </td>
-            
-            <td class="has-text-right">
-                <button class="button is-small is-success" onclick="crearItemDrag()">
-                    <span class="icon is-small"><i class="fas fa-plus"></i></span>
-                </button>
-            </td>
-        `;
-
-        table.appendChild(inputRow);
-
     } catch (error) {
         console.error("Hubo un error cargando usuarios", error);
     }
@@ -107,11 +81,46 @@ async function deleteItemDrag(id) {
     }
 }
 
+async function createItemDrag(event){
+    event.preventDefault(); 
+
+    const newItem = {
+        case_id: 1,
+        description: document.getElementById("description").value,
+        correct_category: document.getElementById("correct_category").value,
+    };
+    try{
+        const response = await fetch('http://localhost:3000/game-drag', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newItem)
+        });
+        if (response.ok) {
+            viewItemsDragAdmin();
+
+        } else {
+            alert("Hubo un error al insertar el item.");
+        }
+    } catch(error){
+        console.error("Error:", error);
+        alert("Error de conexion");
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+
     if (document.getElementById("list-items")) {
         viewItemsDrag();
     } 
+    
     else if (document.getElementById("table-dragdrop")) {
         viewItemsDragAdmin();
+        const form = document.getElementById("form-create-items");
+
+        if (form) {
+            form.addEventListener("submit", createItemDrag);
+        }
     }
 });
