@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers} from "../models/usuario.model.js";
+import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers} from "../models/users.model.js";
 
 const router = Router();
 
@@ -94,5 +94,6 @@ router.delete("/:id", async(req, res) =>{
         console.log(error);
         res.status(500).json({ error: "Error eliminando usuario" });      
     }
-})
+});
+
 export default router;
