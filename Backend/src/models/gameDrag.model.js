@@ -25,3 +25,16 @@ export async function createDragItem(
         throw error; 
     }
 }
+
+export async function deleteDragItem(id) {
+    try {
+        const result = await pool.query('DELETE FROM game_drag WHERE id = $1', [id]);
+        if(result.rowCount === 0){
+            return undefined;
+        }
+        return id;
+    } catch (error) {
+        console.error("Error en DB:", error);
+        throw error; 
+    }
+}
