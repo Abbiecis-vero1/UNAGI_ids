@@ -52,7 +52,7 @@ async function viewItemsDragAdmin(){
                 <td>${item.id}</td>
                 <td>${item.description}</td>
                 <td>${item.correct_category}</td>
-                <td class="has-text-right"><button class="delete has-background-danger"></button></td>
+                <td class="has-text-right"><button class="delete has-background-danger" onclick="deleteItemDrag(${item.id})"></button></td>
             `;
 
             table.appendChild(row);
@@ -60,7 +60,6 @@ async function viewItemsDragAdmin(){
 
         const inputRow = document.createElement("tr");
         
-        // Nota: Agregué columnas extra (Case ID y ID) para que coincida con la cabecera
         inputRow.innerHTML = `
             <td>1</td> <td><span class="is-light">Nuevo</span></td> <td>
                 <input id="new-desc" class="input is-small" type="text" placeholder="Escribe la evidencia...">
@@ -90,15 +89,29 @@ async function viewItemsDragAdmin(){
     }
 }
 
+async function deleteItemDrag(id) {
+    if(!confirm("¿Seguro que quieres borrar esta evidencia?")) return;
+
+    try {
+        const response = await fetch(`http://localhost:3000/game-drag/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            viewItemsDragAdmin();
+        } else {
+            alert("Error al borrar");
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    // Verificamos qué elemento existe en el HTML actual y corremos la función adecuada
-    
     if (document.getElementById("list-items")) {
-        // Estamos en el JUEGO
         viewItemsDrag();
     } 
     else if (document.getElementById("table-dragdrop")) {
-        // Estamos en el ADMIN
         viewItemsDragAdmin();
     }
 });
