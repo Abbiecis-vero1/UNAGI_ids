@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Editar Nivel</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+
+  <style>
+      .tab-content { display: none; }
+      .tab-content.is-active { display: block; animation: fadeIn 0.3s; }
+      
+      .box-suspect { border-left: 4px solid #3273dc; background-color: #f5f5f5; }
+      .box-culprit { border-left: 4px solid #f14668; background-color: #feecf0; }
+
+      @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(5px); }
+          to { opacity: 1; transform: translateY(0); }
+      }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar is-fixed-top has-shadow" role="navigation">
+    <div class="navbar-brand">
+      <a id="nav-burger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+      <a class="navbar-item has-text-weight-bold" href="admin-dashboard.html">
+        PANEL DE CONTROL
+      </a>
+    </div>
+  </nav>
+
+  <div id="overlay"></div>
+
+    <aside id="sidebar" class="menu has-background-white p-4">
+        <p class="menu-label">Admin</p>
+        <ul class="menu-list">
+            <li><a href="admin.html">General</a></li>
+            <li><a href="admin-users.html">Usuarios</a></li>
+            <li><a href="admin-nivel.html" class="is-active">Niveles</a></li>
+            <li><a href="../../index.html">Salir</a></li>
+        </ul>
+    </aside>
+
+  <main class="section has-background-white-ter">
+    
+    <div class="level mb-5 mt-5">
+        <div class="level-left">
+            <div class="level-item">
+                <a href="admin-nivel.html" class="button is-white mr-3">
+                    <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                </a>
+                <div>
+                    <h1 class="title is-4 mb-0">Editando Nivel #1</h1>
+                </div>
+            </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <button id="btn-guardar-nivel" class="button is-primary is-medium">
+                    <span class="icon"><i class="fas fa-save"></i></span>
+                    <span>Guardar Cambios</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs is-boxed has-background-white mb-0">
+        <ul>
+            <li class="is-active" data-tab="tab-portada">
+                <a><span class="icon"><i class="fas fa-image"></i></span> <span>Nivel</span></a>
+            </li>
+            <li data-tab="tab-caso">
+                <a><span class="icon"><i class="fas fa-book-dead"></i></span> <span>Caso</span></a>
+            </li>
+            <li data-tab="tab-sospechosos">
+                <a><span class="icon"><i class="fas fa-users"></i></span> <span>Sospechosos</span></a>
+            </li>
+            <li data-tab="tab-evidencias">
+                <a><span class="icon"><i class="fas fa-search"></i></span> <span>Juego uno</span></a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container is-fluid has-background-white p-5" style="border-radius: 0 0 6px 6px; box-shadow: 0 0.5em 1em -0.125em rgba(10,10,10,.1);">
+        
+        <div id="tab-portada" class="tab-content is-active">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
+            <div class="columns">
+                <div class="column">
+                    <div class="field">
+                        <label class="label">Título del Nivel</label>
+                        <div class="control">
+                            <input class="input" type="text" id="title">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Sinopsis</label>
+                        <div class="control">
+                            <textarea class="textarea" rows="4" id="sinopsis">Un magnate ha sido encontrado sin vida...</textarea>
+                        </div>
+                    </div>
+                    <input type="hidden" id="numbers" value="1">
+                    <input type="hidden" id="level_status" value="available">
+                    <div class="field">
+                        <button class="button is-fullwidth is-info is-outlined is-small">
+                        <span class="icon"><i class="fas fa-upload"></i></span>
+                        <span>Subir Imagen</span>
+                        <input type="hidden" id="image_url" value="/img/nivel1.png">
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-caso" class="tab-content">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Configuración del Crimen</h2>
+            <div class="columns mt-4">
+                <div class="column">
+                    <div class="field">
+                        <label class="label">Víctima</label>
+                        <p class="control has-icons-left">
+                            <input class="input" type="text" placeholder="Sr. Arturo Blackwood">
+                            <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label class="label">Escena</label>
+                        <p class="control has-icons-left">
+                            <input class="input" type="text" placeholder="Estudio Privado">
+                            <span class="icon is-small is-left"><i class="fas fa-map-marker-alt"></i></span>
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label class="label">Elemento peculiar</label>
+                        <p class="control has-icons-left">
+                            <input class="input" type="text">
+                            <span class="icon is-small is-left"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        </p>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Causa de Muerte</label>
+                        <p class="control has-icons-left">
+                            <input class="input" type="text" placeholder="Envenenamiento">
+                            <span class="icon is-small is-left"><i class="fa-solid fa-skull"></i></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="column">         
+                    <div class="field">
+                        <label class="label">Código Keypad (Puzzle)</label>
+                        <div class="field has-addons">
+                            <p class="control">
+                                <a class="button is-static">PIN</a>
+                            </p>
+                            <p class="control is-expanded">
+                                <input class="input is-primary has-text-weight-bold" type="text" placeholder="1234" style="letter-spacing: 3px;">
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Hora del crimen</label>
+                        <p class="control is-expanded has-icons-left">
+                            <input class="input" type="time" value="22:00">
+                        </p>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">no se</label>
+                        <p class="control is-expanded has-icons-left">
+                            <input class="input" type="time" value="23:30">
+                        </p>
+                    </div>
+                    <div class="field" style="margin-top: 44px;">
+                        <button class="button is-primary is-fullwidth">
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-sospechosos" class="tab-content">
+            <div class="level mb-4">
+                <div class="level-left"><h2 class="title is-5">Lista de Sospechosos</h2></div>
+            </div>            
+        </div>
+
+        <div id="tab-evidencias" class="tab-content">
+            <h2 class="title is-5 pb-2">Objetos del Escenario</h2>
+            <p class="subtitle is-6 mb-4 has-text-grey">Arrastrar y Soltar: Configura la clasificación correcta.</p>
+
+            <table class="table is-fullwidth is-hoverable is-striped">
+                <thead>
+                    <tr>
+                        <th>Evidencia encontrada</th>
+                        <th>Clasificación</th>
+                        <th class="has-text-right">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mancha extraña en la alfombra</td>
+                        <td>Evidencia</td>
+                        <td class="has-text-right"><button class="delete has-background-danger"></button></td>
+                    </tr>
+                    <tr>
+                        <td>Ticket de lavandería antiguo</td>
+                        <td>Irrelevante</td>
+                        <td class="has-text-right"><button class="delete has-background-danger"></button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input class="input is-small" type="text" placeholder="Escribe la evidencia...">
+                        </td>
+                        <td>
+                            <div class="select is-small is-fullwidth">
+                                <select>
+                                    <option>Método</option>
+                                    <option>Oportunidad</option>
+                                    <option>Motivo</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td class="has-text-right">
+                            <button class="button is-small is-success">
+                                <span class="icon is-small"><i class="fas fa-plus"></i></span>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+  </main>
+
+  <script src="../../js/api/users.api.js"></script>
+  <script src="../../js/admin.js"></script>
+  <script src="../../js/api/add-level.js"></script>
+  <script>
+    const tabs = document.querySelectorAll('.tabs li');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('is-active'));
+            tabContents.forEach(tc => tc.classList.remove('is-active'));
+
+            tab.classList.add('is-active');
+            
+            const target = tab.dataset.tab;
+            document.getElementById(target).classList.add('is-active');
+        });
+    });
+  </script>
+
+</body>
+</html>

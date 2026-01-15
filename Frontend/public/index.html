@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Academia de Detectives</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="../css/bulma.css">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/home.css">
     <link rel="stylesheet" href="./css/main.css">
@@ -47,6 +48,18 @@
                                 <a class="button is-light" href="pages/login.html">
                                     Log in
                                 </a>
+                            </div>
+                            
+                            <div class="buttons" id="nav-user" style="display: none;">
+                                <a href="pages/admin/admin.html" id="btnAdmin" class="button is-primary is-light">
+                                    <span  >Panel admin</span>
+                                </a>
+                                <a href="pages/perfil.html" class="button is-primary is-light">
+                                    <span id="nav-username"></span>
+                                </a>
+                                <button class="button is-danger is-outlined" id="btnLogout">
+                                    Salir
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -192,9 +205,6 @@
             </div>
         </div>
     </footer>
-
-
-<script src="../js/carrusel.js"></script>
 <script src="../js/main.js"></script>
  
 </body>

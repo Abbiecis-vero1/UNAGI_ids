@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout con Navbar</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+  >
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+  <nav class="navbar is-fixed-top has-shadow" role="navigation">
+    <div class="navbar-brand">
+
+      <a id="nav-burger" role="button"
+         class="navbar-burger"
+         aria-label="menu"
+         aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </a>
+
+      <a class="navbar-item has-text-weight-bold">
+        PANEL DE CONTROL
+      </a>
+    </div>
+
+
+  </nav>
+
+  <div id="overlay"></div>
+
+  <aside id="sidebar" class="menu has-background-white p-4">
+    <p class="menu-label">Admin</p>
+    <ul class="menu-list">
+      <li><a href="admin.html">General</a></li>
+      <li><a class="is-active" href="admin-users.html">Usuarios</a></li>
+      <li><a href="admin-nivel.html">Niveles</a></li>
+      <li><a href="../../index.html">Salir</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="section has-background-white-ter">
+    <h1 class="title mt-4 is-4">Panel de control de usuarios</h1>
+    <div class="table-container">
+      <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Pais</th>
+                <th>Fecha Nac</th>
+                <th>Rol</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="users-table">  
+        </tbody>
+    </table>
+    </div>
+  </main>
+  <script src="../../js/admin.js"></script>
+  <script src="../../js/api/users.api.js"></script>
+
+</body>
+</html>
