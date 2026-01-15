@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Editar Sospechoso</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+
+    <style>
+        .image-preview {
+            width: 100%;
+            max-width: 250px;
+            height: 250px;
+            border: 2px dashed #dbdbdb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            background-color: #fafafa;
+        }
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar is-fixed-top has-shadow">
+        <div class="navbar-brand">
+            <a class="navbar-item has-text-weight-bold" href="admin-dashboard.html">PANEL DE CONTROL</a>
+        </div>
+    </nav>
+
+    <div id="overlay"></div>
+
+    <aside id="sidebar" class="menu has-background-white p-4">
+        <p class="menu-label">Admin</p>
+        <ul class="menu-list">
+            <li><a href="admin.html">General</a></li>
+            <li><a href="admin-users.html">Usuarios</a></li>
+            <li><a href="admin-nivel.html">Niveles</a></li>
+            <li><a href="admin-sospechosos.html" class="is-active">Sospechosos</a></li>
+            <li><a href="../../index.html">Salir</a></li>
+        </ul>
+    </aside>
+
+    <main class="section has-background-white-ter">
+        <div class="level mb-5 mt-5">
+            <div class="level-left">
+                <div class="level-item">
+                    <a href="admin-sospechosos.html" class="button is-white mr-3">
+                        <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                    </a>
+                    <h1 class="title is-4 mb-0">Editar Perfil: <span class="has-text-primary" id="display-nombre">Juan Pérez</span></h1>
+                </div>
+            </div>
+            <div class="level-right">
+                <button class="button is-link" onclick="guardarCambios()">
+                    <span class="icon"><i class="fas fa-save"></i></span>
+                    <span>Guardar Sospechoso</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="columns">
+            <div class="column is-4">
+                <div class="box">
+                    <label class="label">Fotografía del Sospechoso</label>
+                    <div class="image-preview" id="preview-container">
+                        <i class="fas fa-user-secret fa-4x has-text-grey-lighter"></i>
+                    </div>
+                    <div class="file is-small is-fullwidth has-name is-centered">
+                        <label class="file-label">
+                            <input class="file-input" type="file" name="resume" onchange="previewImage(event)">
+                            <span class="file-cta">
+                                <span class="file-icon"><i class="fas fa-upload"></i></span>
+                                <span class="file-label">Cambiar Foto…</span>
+                            </span>
+                        </label>
+                    </div>
+                    <p class="help is-centered has-text-centered mt-2">Formatos aceptados: JPG, PNG. Tamaño recomendado: 500x500px.</p>
+                </div>
+            </div>
+
+            <div class="column is-8">
+                <div class="box">
+                    <div class="columns is-multiline">
+                        <div class="column is-6">
+                            <div class="field">
+                                <label class="label">Nombre Completo</label>
+                                <div class="control">
+                                    <input class="input" type="text" id="edit-nombre" value="Juan Pérez">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-6">
+                            <div class="field">
+                                <label class="label">Ocupación / Rol</label>
+                                <div class="control">
+                                    <input class="input" type="text" id="edit-rol" placeholder="Ej: Mayordomo">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-12">
+                            <div class="field">
+                                <label class="label">Biografía y Coartada</label>
+                                <div class="control">
+                                    <textarea class="textarea" id="edit-bio" rows="6" placeholder="Describe la historia del sospechoso y dónde estaba durante el crimen..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-12">
+                            <div class="field">
+                                <label class="label">¿Es el Culpable?</label>
+                                <div class="control">
+                                    <label class="radio">
+                                        <input type="radio" name="culpable" value="no" checked> Inocente
+                                    </label>
+                                    <label class="radio">
+                                        <input type="radio" name="culpable" value="si"> Culpable
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3 class="title is-5">Notas Internas</h3>
+                    <div class="field">
+                        <div class="control">
+                            <textarea class="textarea is-small has-background-warning-light" placeholder="Notas que solo el administrador puede ver..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/api/users.api.js"></script>
+    <script>
+        // Función para previsualizar la imagen cargada
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('preview-container');
+                output.innerHTML = `<img src="${reader.result}" />`;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function guardarCambios() {
+            const nombre = document.getElementById('edit-nombre').value;
+            // Aquí llamarías a tu API
+            alert("Los datos de " + nombre + " se han actualizado correctamente.");
+            window.location.href = "admin-sospechosos.html";
+        }
+
+        // Actualizar el título en tiempo real mientras escribes
+        document.getElementById('edit-nombre').addEventListener('input', (e) => {
+            document.getElementById('display-nombre').innerText = e.target.value || "Nuevo Sospechoso";
+        });
+    </script>
+</body>
+</html>

@@ -13,7 +13,7 @@ export async function getAllSuspects() {
 
 export async function getOneSuspect(id) {
     try {
-        const result = await pool.query('SELECT * FROM suspect WHERE id = $1', [id]);
+        const result = await pool.query('SELECT * FROM suspects WHERE id = $1 LIMIT 1', [id]);
         return result.rows[0];
     } catch (error) {
         console.error("Error en DB:", error);

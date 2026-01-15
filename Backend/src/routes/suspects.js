@@ -44,14 +44,21 @@ router.post("/", async (req, res) => {
     }
 });
 
+/*
+curl --header "Content-Type: application/json"     
+  --request PUT     
+  --data '{"name_suspect":"Lucia","relacion":"amiga","motivo":"pelea","evidencia":"huellas"}' \
+  http://localhost:3000/suspects/2
+*/
+
 router.put("/:id", async (req, res) => {
     try{
         const suspect = await updateSuspect(req.params.id, req.body.name_suspect, req.body.relacion, req.body.motivo, req.body.evidencia);
         if (!suspect) {
             return res.status(404).json({ message: "Sospechoso no encontrado" });
         }
-        req,json(suspect);
-    } catch{
+        res.json(suspect);
+    } catch(error){
         console.log(error);
         res.status(500).json({ error: "Error actualizando sospechoso" });
     }
@@ -64,6 +71,7 @@ router.delete("/:id", async(req, res) =>{
         if(!suspect){
             return res.status(404).json({ error: "no se puedo eliminar el sospechoso id: " + req.params.id});
         }
+        res.json({ message: "Sospechoso eliminado", id: suspect });
     } catch(error){
         console.log(error);
         res.status(500).json({ error: "Error eliminando sospechoso" });      
