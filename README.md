@@ -1,16 +1,115 @@
-# Proyecto Web
-# Como correr el Backend?
-```
-make run-backend
-```
-Cabe aclarar que se deben crear las tablas en postgres para poder acceder de forma correcta desde el frontend.
+# UNAGI_ids
 
-# Como correr el Frontend?
+Proyecto full stack con **PostgreSQL**, **Backend en Node.js** y **Frontend estático**.
+
+El proyecto está preparado para ejecutarse de dos maneras:
+
+* **Modo desarrollo (recomendado)**: base de datos en Docker, backend y frontend en local.
+* **Modo Docker completo**: todo corriendo en contenedores.
+
+---
+
+## 📋 Requisitos previos
+
+Asegurarse de tener instalado:
+
+* Node.js >= 18
+* npm
+* Docker
+* Docker Compose
+* make
+
+---
+
+## ⚙️ Variables de entorno
+
+El backend requiere un archivo `.env` dentro de la carpeta `Backend/`.
+
+Crear el archivo a partir del ejemplo:
+
 ```
-make run-frontend
+Backend/.env.example → Backend/.env
 ```
 
-# Como correr todo el proyecto?
+Ejemplo de configuración para **desarrollo local**:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=unagi
 ```
-make run-all
+
+En modo Docker, el backend utiliza el hostname db definido en docker-compose.yml.
+
+---
+
+## 🚀 Instalación
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/Abbiecis-vero1/UNAGI_ids.git
+cd UNAGI_ids
 ```
+
+Instalar dependencias del backend:
+
+```bash
+make install
+```
+
+---
+
+## ▶️ Ejecución del proyecto
+
+### 🧪 Desarrollo (recomendado)
+
+En este modo:
+
+* 🐘 Base de datos corre en Docker
+* 🧠 Backend corre en local (Node.js, hot reload)
+* 🎨 Frontend corre en local
+
+```bash
+make dev
+```
+
+Servicios disponibles:
+
+* Backend → [http://localhost:3000](http://localhost:3000)
+* Frontend → [http://localhost:8080](http://localhost:8080)
+
+> ⚠️ Requiere tener **Docker** y **Node.js** instalados.
+
+---
+
+### 🐳 Todo con Docker
+
+Ejecuta base de datos, backend y frontend completamente en contenedores.
+
+```bash
+make docker
+```
+
+Servicios disponibles:
+
+* Backend → [http://localhost:3000](http://localhost:3000)
+* Frontend → [http://localhost:8080](http://localhost:8080)
+
+> Útil para pruebas de integración o para simular un entorno similar a producción.
+
+---
+
+## 🧰 Comandos útiles (Makefile)
+
+* `make install` → instala dependencias del backend
+* `make dev` → DB en Docker + backend y frontend en local
+* `make db` → levanta la base de datos PostgreSQL
+* `make backend` → ejecuta el backend local
+* `make frontend` → ejecuta el frontend local
+* `make run-docker` → levanta servicios definidos en docker-compose
+* `make stop` → detiene los contenedores
+
+---
