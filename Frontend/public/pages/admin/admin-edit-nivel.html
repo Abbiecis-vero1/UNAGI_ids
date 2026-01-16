@@ -99,6 +99,7 @@
                         <label class="label">Título del Nivel</label>
                         <div class="control">
                             <input class="input" type="text" id="title">
+                            <input type="hidden" id="image_url" value="/img/nivel1.png"> 
                         </div>
                     </div>
                     <div class="field">
@@ -113,7 +114,7 @@
                         <button class="button is-fullwidth is-info is-outlined is-small">
                         <span class="icon"><i class="fas fa-upload"></i></span>
                         <span>Subir Imagen</span>
-                        <input type="hidden" id="image_url" value="/img/nivel1.png">
+                        
                     </button>
                     </div>
                 </div>
@@ -246,7 +247,7 @@
 
   <script src="../../js/api/users.api.js"></script>
   <script src="../../js/admin.js"></script>
-  <script src="../../js/api/add-level.js"></script>
+  <script src="../../js/api/edit-level.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');

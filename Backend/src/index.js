@@ -4,9 +4,10 @@ import { pool } from "./db.js";
 import levelsRouter from "./routes/levels.js";
 
 const app = express();
+app.use(cors()); 
 app.use(express.json());
 app.use("/api/levels", levelsRouter);
-app.use(cors()); 
+
 
 app.get("/users", async (req, res) => {
     try {
