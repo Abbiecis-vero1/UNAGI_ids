@@ -10,7 +10,7 @@ backend: install
 	cd Backend && npm run dev
 
 frontend:
-	npx http-server ./Frontend -p 8080 --cors
+	npx http-server ./Frontend/public -p 8080 --cors
 
 dev: db backend frontend
 
