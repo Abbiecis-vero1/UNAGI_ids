@@ -72,8 +72,17 @@ En este modo:
 * 🧠 Backend corre en local (Node.js, hot reload)
 * 🎨 Frontend corre en local
 
+1. Levantar la base de datos:
 ```bash
-make dev
+make db
+```
+2. Levantar el backend:
+```bash
+make backend
+```
+3. En otra terminal, levantar el frontend:
+```bash
+make frontend
 ```
 
 Servicios disponibles:
@@ -97,8 +106,6 @@ Servicios disponibles:
 
 * Backend → [http://localhost:3000](http://localhost:3000)
 * Frontend → [http://localhost:8080](http://localhost:8080)
-
-> Útil para pruebas de integración o para simular un entorno similar a producción.
 
 ---
 
