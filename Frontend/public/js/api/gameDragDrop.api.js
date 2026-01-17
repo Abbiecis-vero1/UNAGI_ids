@@ -66,30 +66,60 @@ function initDropZones() {
     });
 }
 
-function verificarRespuestas() {
-    const zonas = document.querySelectorAll(".zona-categoria");
+function allEvidencePlaced() {
+    const totalItems = document.querySelectorAll(".opcion-evidencia").length;
+    const placedItems = document.querySelectorAll(".zona-categoria .opcion-evidencia").length;
 
-    let correctas = 0;
+    return totalItems > 0 && totalItems === placedItems;
+}
+
+function viewAlert(texto, tipo = "warning") {
+    const msg = document.getElementById("game-message");
+
+    msg.className = `notification is-${tipo}`;
+    msg.innerText = texto;
+    msg.classList.remove("is-hidden");
+
+    setTimeout(() => {
+        msg.classList.add("is-hidden");
+    }, 3000);
+}
+
+
+function checkAnswers() {
+    let tryCompleted = false;
+
+    if(tryCompleted) return;
+    
+    if(!allEvidencePlaced()){
+        viewAlert("Debes ubicar todas las opciones");
+        return;
+    }
+
+    const zones = document.querySelectorAll(".zona-categoria");
+
+    let correct = 0;
     let total = 0;
 
-    zonas.forEach(zona => {
-        const categoria = zona.dataset.category;
+    zones.forEach(zona => {
+        const category = zona.dataset.category;
         const items = zona.querySelectorAll(".opcion-evidencia");
 
         items.forEach(item => {
             total++;
-            if (item.dataset.correctCategory === categoria) {
+            if (item.dataset.correctCategory === category) {
                 item.classList.add("correcto");
                 item.classList.remove("incorrecto");
-                correctas++;
+                correct++;
             } else {
                 item.classList.add("incorrecto");
                 item.classList.remove("correcto");
             }
         });
     });
-
-    alert(`Resultado: ${correctas} de ${total} correctas`);
+    tryCompleted = true;
+    document.getElementById("btn-verify").disabled = true;
+    viewAlert(`Resultado: ${correct} de ${total} correctas`);
 }
 
 
@@ -172,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
         initDropZones();
          document
             .getElementById("btn-verify")
-            .addEventListener("click", verificarRespuestas);
+            .addEventListener("click", checkAnswers);
     } 
     
     else if (document.getElementById("table-dragdrop")) {
