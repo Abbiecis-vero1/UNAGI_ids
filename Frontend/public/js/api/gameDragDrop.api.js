@@ -37,6 +37,62 @@ async function viewItemsDrag() {
     
 }
 
+function initDropZones() {
+    const zones = document.querySelectorAll(".zona-categoria");
+
+    zones.forEach(zone => {
+
+        zone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            zone.classList.add("is-over");
+        });
+
+        zone.addEventListener("dragleave", () => {
+            zone.classList.remove("is-over");
+        });
+
+        zone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            zone.classList.remove("is-over");
+
+            const itemId = e.dataTransfer.getData("text/plain");
+            const item = document.querySelector(`[data-id='${itemId}']`);
+
+            if (!item) return;
+
+            zone.appendChild(item);
+            item.classList.add("item-colocado");
+        });
+    });
+}
+
+function verificarRespuestas() {
+    const zonas = document.querySelectorAll(".zona-categoria");
+
+    let correctas = 0;
+    let total = 0;
+
+    zonas.forEach(zona => {
+        const categoria = zona.dataset.category;
+        const items = zona.querySelectorAll(".opcion-evidencia");
+
+        items.forEach(item => {
+            total++;
+            if (item.dataset.correctCategory === categoria) {
+                item.classList.add("correcto");
+                item.classList.remove("incorrecto");
+                correctas++;
+            } else {
+                item.classList.add("incorrecto");
+                item.classList.remove("correcto");
+            }
+        });
+    });
+
+    alert(`Resultado: ${correctas} de ${total} correctas`);
+}
+
+
 async function viewItemsDragAdmin(){
     try {
         const table = document.getElementById("table-dragdrop");
@@ -113,6 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (document.getElementById("list-items")) {
         viewItemsDrag();
+        initDropZones();
+         document
+            .getElementById("btn-verify")
+            .addEventListener("click", verificarRespuestas);
     } 
     
     else if (document.getElementById("table-dragdrop")) {
