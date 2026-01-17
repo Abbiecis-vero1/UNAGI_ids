@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers} from "../models/usuario.model.js";
+import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers} from "../models/users.model.js";
 
 const router = Router();
 
@@ -15,11 +15,11 @@ router.get("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
     try {
-        const users = await getOneUsers(req.params.id);
+        const user = await getOneUsers(req.params.id);
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
-        res.json(users);
+        res.json(user);
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Error obteniendo usuario" });
@@ -29,7 +29,7 @@ router.get("/:id", async (req, res) => {
 /*
 curl --header "Content-Type: application/json" \
     --request POST \
-    --data '{"name":"max", "email":"max@gmail", "password":"123"}' \
+    --data '{"name":"max", "country":"argentina", "birth_date":"2005-11-05", "email":"max@gmail", "password":"123"}' \
     http://localhost:3000/users
 */
 
@@ -40,7 +40,8 @@ router.post("/", async (req, res) => {
         }
         const newUsers = await createUsers(
             req.body.name,
-            //req.body.country,
+            req.body.country,
+            req.body.birth_date,
             req.body.email,
             req.body.password
         );
@@ -58,12 +59,19 @@ curl --header "Content-Type: application/json"
 http://localhost:3000/users/67 */
 router.put("/:id", async (req, res) => {
     try{
-        const user = await updateUser(req.params.id, req.body.name, req.body.email, req.body.password);
+        const user = await updateUser(
+            req.params.id, 
+            req.body.name, 
+            req.body.country, 
+            req.body.birth_date, 
+            req.body.email, 
+            req.body.password, 
+            req.body.role);
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
-        req,json(user);
-    } catch{
+        res.json(user);
+    } catch(error){
         console.log(error);
         res.status(500).json({ error: "Error actualizando usuario" });
     }
@@ -81,9 +89,11 @@ router.delete("/:id", async(req, res) =>{
         if(!user){
             return res.status(404).json({ error: "no se puedo eliminar el personaje id: " + req.params.id});
         }
+        res.sendStatus(204);
     } catch(error){
         console.log(error);
         res.status(500).json({ error: "Error eliminando usuario" });      
     }
-})
+});
+
 export default router;

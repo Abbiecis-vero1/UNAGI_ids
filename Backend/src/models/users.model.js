@@ -22,11 +22,13 @@ export async function getOneUsers(id) {
 
 export async function createUsers(
     name,
+    country,
+    birth_date,
     email,
     password) {
     try {
-        const result = await pool.query('INSERT INTO users ( name, email, password) VALUES ($1, $2, $3) RETURNING *', 
-        [name, email, password]
+        const result = await pool.query('INSERT INTO users (name, country, birth_date, email, password)  VALUES ($1, $2, $3, $4, $5) RETURNING *', 
+        [name, country, birth_date, email, password]
         );
         return result.rows[0];
     } catch (error) {
@@ -35,11 +37,12 @@ export async function createUsers(
     }
 }
 
-export async function updateUser(id, name, email, password) {
+export async function updateUser(id, name, country, birth_date, email, password, role) {
     try {
+        const roleSure = role !== undefined ? role : null;
         const result = await pool.query(
-            "UPDATE users SET name = $1, email = $2, password = $3 WHERE id = $4 RETURNING *",
-            [name, email, password, id]
+            "UPDATE users SET name = $1, country=$2, birth_date=$3, email = $4, password = $5, role = COALESCE($6, role) WHERE id = $7 RETURNING *",
+            [name, country, birth_date, email, password, roleSure, id]
         );
         return result.rows[0];
     } catch (error) {
