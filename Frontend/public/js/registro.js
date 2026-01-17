@@ -6,9 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault(); 
 
         const fullName = form.querySelector("input[name='fullname']")?.value;
-        const country = form.querySelector("select[name='pais']")?.value;
+        const country = form.querySelector("input[name='pais']")?.value;
         const birthDate = form.querySelector("input[name='fecha_nacimiento']")?.value;
-        const email = form.querySelector("[type='email']")?.value;
+        const email = form.querySelector("input[type='email']")?.value;
         const password = form.querySelector("input[name='password']")?.value;
         const confirmPassword = form.querySelector("input[name='confirmPassword']")?.value;
 
@@ -52,5 +52,10 @@ document.addEventListener("DOMContentLoaded", () => {
             email,
             password
         };
+
+        localStorage.setItem("Nuevo usuario", JSON.stringify(userData));
+
+        alert("Cuenta creada con éxito!");
+        window.location.href = "../pages/login.html"; 
     });
 });
