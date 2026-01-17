@@ -1,6 +1,5 @@
 const userBackendURL = 'http://localhost:3000/users';
 const form = document.getElementById("form-register");
-console.log("hola");
 form.addEventListener("submit", createUser);
 
 async function createUser(event){
