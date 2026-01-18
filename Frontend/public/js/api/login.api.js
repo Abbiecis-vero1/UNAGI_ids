@@ -1,7 +1,7 @@
 const usersBackendURL = 'http://localhost:3000/users';
-const btnLogin = document.getElementById("btnLogin");
+const btnLogin = document.getElementById("loginForm");
 
-btnLogin.addEventListener("click", async (e) => {
+btnLogin.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const userInput = document.getElementById("user").value.trim();
