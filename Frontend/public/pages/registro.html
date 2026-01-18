@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrarse</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"> 
     <link rel="stylesheet" href="../css/registro.css" />
 </head>
 <body>
-
+    
     <div class="background"></div>
     <div class="overlay"></div>
 
@@ -15,46 +16,59 @@
     <div class="register-box">
         <h2>Crear cuenta — Academia de Detectives</h2>
 
-        <form>
+        <form id="form-register">
 
             <div class="input-group">
                 <label>Nombre completo</label>
-                <input type="text" name="fullname" required>
+                <input type="text" name="fullname" id="name" required>
             </div>
 
             <div class="input-group">
                 <label>Pais</label>
-                <input type="text" name="pais" required />
+                <select name="pais" id="country" required>
+                    <option value="Argentina">Argentina</option>
+                    <option value="Bolivia">Bolivia</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Chile">Chile</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Ecuador">Ecuador</option>
+                    <option value="Paraguay">Paraguay</option>
+                    <option value="Peru">Peru</option>
+                    <option value="Uruguay">Uruguay</option>
+                    <option value="Venezuela">Venezuela</option>
+                </select>
             </div>
 
             <div class="input-group">
                 <label>Fecha de nacimiento</label>
-                <input type="date" name="fecha_nacimiento" required />
+                <input type="date" name="fecha_nacimiento" id="birthDate" required />
             </div>
+
+
 
             <div class="input-group">
                 <label>Email</label>
-                <input type="email" name="email" required>
+                <input type="email" name="email" id="email" required>
             </div>
 
             <div class="input-group">
                 <label>Contraseña (mín. 6 caracteres)</label>
-                <input type="password" name="password" minlength="6" required>
+                <input type="password" name="password" minlength="6" id="password" required>
             </div>
 
             <div class="input-group">
                 <label>Repetir contraseña</label>
-                <input type="password" name="confirmPassword" required>
+                <input type="password" name="confirmPassword" id="confirmPassword" required>
             </div>
 
-            <button class="btn-create">Crear cuenta</button>
+            <button class="btn-create" type="submit">Crear cuenta</button>
 
             <p class="login-link">
                 ¿Ya tenés cuenta? <a href="../pages/login.html">Iniciar sesión</a>
             </p>
 
         </form>
-        <script src="../js/registro.js"></script>
+        <script src="../js/api/singup.api.js"></script>
     </div>
 </div>
 </body>
