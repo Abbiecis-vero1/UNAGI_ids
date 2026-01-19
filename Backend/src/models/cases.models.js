@@ -12,6 +12,8 @@ export const getCaseById = (id) => {
 };
 
 export const createCase = ({
+  level_id, 
+  puzzle_code, 
   victim,
   scene,
   cause_of_death,
@@ -19,7 +21,7 @@ export const createCase = ({
   time_of_death_from,
   time_of_death_to
 }) => {
-  if (!victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
+  if (!level_id || !puzzle_code || !victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
     throw new Error("Todos los campos son obligatorios");
   }
   if (time_of_death_from > time_of_death_to) {
@@ -27,12 +29,14 @@ export const createCase = ({
   }
   const query = `
     INSERT INTO cases
-      (victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to)
+      (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to)
     VALUES
-      ($1, $2, $3, $4, $5, $6)
+      ($1, $2, $3, $4, $5, $6, $7, $8)
       RETURNING *;
   `;
   return pool.query(query, [
+    level_id, 
+    puzzle_code, 
     victim,
     scene,
     cause_of_death,
@@ -52,6 +56,8 @@ export const deleteCaseById = (id) => {
 export const updateCaseById = (
   id,
   {
+    level_id, 
+    puzzle_code, 
     victim,
     scene,
     cause_of_death,
@@ -60,7 +66,7 @@ export const updateCaseById = (
     time_of_death_to
   }
 ) => {
-    if (!victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
+    if (!level_id || !puzzle_code || !victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
     throw new Error("Todos los campos son obligatorios");
   }
     if (time_of_death_from > time_of_death_to) {
@@ -69,17 +75,21 @@ export const updateCaseById = (
   const query = `
     UPDATE cases
     SET
-      victim = $1,
-      scene = $2,
-      cause_of_death = $3,
-      peculiar_element = $4,
-      time_of_death_from = $5,
-      time_of_death_to = $6
-    WHERE id = $7
+      level_id = $1,
+      puzzle_code = $2,
+      victim = $3,
+      scene = $4,
+      cause_of_death = $5,
+      peculiar_element = $6,
+      time_of_death_from = $7,
+      time_of_death_to = $8,
+    WHERE id = $9
     RETURNING *;
   `;
 
   return pool.query(query, [
+    level_id,
+    puzzle_code,
     victim,
     scene,
     cause_of_death,

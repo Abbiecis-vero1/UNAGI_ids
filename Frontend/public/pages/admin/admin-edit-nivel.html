@@ -124,21 +124,21 @@
                     <div class="field">
                         <label class="label">Víctima</label>
                         <p class="control has-icons-left">
-                            <input class="input" type="text" placeholder="Sr. Arturo Blackwood">
+                            <input class="input" id="case-victim" type="text">
                             <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
                         </p>
                     </div>
                     <div class="field">
                         <label class="label">Escena</label>
                         <p class="control has-icons-left">
-                            <input class="input" type="text" placeholder="Estudio Privado">
+                            <input class="input" id="case-scene" type="text">
                             <span class="icon is-small is-left"><i class="fas fa-map-marker-alt"></i></span>
                         </p>
                     </div>
                     <div class="field">
                         <label class="label">Elemento peculiar</label>
                         <p class="control has-icons-left">
-                            <input class="input" type="text">
+                            <input class="input" id="case-peculiar" type="text">
                             <span class="icon is-small is-left"><i class="fa-solid fa-magnifying-glass"></i></span>
                         </p>
                     </div>
@@ -146,7 +146,7 @@
                     <div class="field">
                         <label class="label">Causa de Muerte</label>
                         <p class="control has-icons-left">
-                            <input class="input" type="text" placeholder="Envenenamiento">
+                            <input class="input" id="case-cause" type="text">
                             <span class="icon is-small is-left"><i class="fa-solid fa-skull"></i></span>
                         </p>
                     </div>
@@ -159,26 +159,25 @@
                                 <a class="button is-static">PIN</a>
                             </p>
                             <p class="control is-expanded">
-                                <input class="input is-primary has-text-weight-bold" type="text" placeholder="1234" style="letter-spacing: 3px;">
+                                <input class="input is-primary has-text-weight-bold" id="case-puzzle-code" type="text" style="letter-spacing: 3px;">
                             </p>
                         </div>
                     </div>
 
                     <div class="field">
-                        <label class="label">Hora del crimen</label>
+                        <label class="label">Hora del crimen-desde</label>
                         <p class="control is-expanded has-icons-left">
-                            <input class="input" type="time" value="22:00">
+                            <input class="input" id="case-time-from" type="time" value="22:00">
                         </p>
                     </div>
 
                     <div class="field">
-                        <label class="label">no se</label>
+                        <label class="label">Hora del crimen-hasta</label>
                         <p class="control is-expanded has-icons-left">
-                            <input class="input" type="time" value="23:30">
+                            <input class="input" id="case-time-to"type="time" value="23:30">
                         </p>
                     </div>
-                    <div class="field" style="margin-top: 44px;">
-                        <button class="button is-primary is-fullwidth">
+c                        <button id="save-case" class="button is-primary is-fullwidth">
                             Guardar
                         </button>
                     </div>
@@ -243,6 +242,7 @@
 
   <script src="../../js/api/users.api.js"></script>
   <script src="../../js/admin.js"></script>
+  <script src="../../js/adminCases.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');
