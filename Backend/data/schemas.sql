@@ -1,12 +1,99 @@
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+    birth_date DATE NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) DEFAULT 'user',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (name, email, password) 
-VALUES 
-    ('Max', 'max@test.com', 'secreto123'),
-    ('Admin', 'admin@unagi.com', 'adminpass');
+CREATE TABLE levels(
+    id SERIAL PRIMARY KEY,
+    number INT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    sinopsis TEXT,
+    image_url VARCHAR(250)
+);
+
+CREATE TABLE user_levels (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    level_id INT NOT NULL,
+    current_status VARCHAR(20) DEFAULT 'available',
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_level FOREIGN KEY (level_id) REFERENCES levels(id) ON DELETE CASCADE,
+    CONSTRAINT uq_user_level UNIQUE(user_id, level_id)
+);
+
+CREATE TABLE cases (
+   id SERIAL PRIMARY KEY,
+   level_id INT REFERENCES levels(id) ON DELETE CASCADE,
+   puzzle_code VARCHAR (10) NOT NULL,
+   victim VARCHAR(100) NOT NULL,
+   scene VARCHAR(100) NOT NULL,
+   cause_of_death VARCHAR(100) NOT NULL,
+   peculiar_element VARCHAR(100) NOT NULL,
+   time_of_death_from TIME NOT NULL,
+   time_of_death_to TIME NOT NULL
+   CONSTRAINT uq_level_case UNIQUE(level_id)
+);
+
+CREATE TABLE suspects(
+    id SERIAL PRIMARY KEY,
+    case_id INT REFERENCES cases(id) ON DELETE CASCADE,
+    name VARCHAR(100) NOT NULL,
+    relation VARCHAR(150),      
+    motive TEXT,
+    evidence_text TEXT,
+    is_culprit BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE game_drag(
+    id SERIAL PRIMARY key,
+    case_id INT REFERENCES cases(id) ON DELETE CASCADE,
+    description VARCHAR(250) NOT NULL,
+    correct_category VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE interrogations (
+    id SERIAL PRIMARY KEY,
+    suspect_id INT REFERENCES suspects(id) ON DELETE CASCADE,
+    statement_text TEXT NOT NULL,
+    correct_contradiction TEXT NOT NULL,
+    wrong_option_1 TEXT NOT NULL,
+    wrong_option_2 TEXT NOT NULL 
+);
+
+INSERT INTO users (name, country, birth_date, email, password, role) VALUES 
+('Admin', 'Argentina', '1995-12-09', 'admin@unagi.com', 'admin1234', 'admin'),
+('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');
+
+INSERT INTO levels (number, title, sinopsis, image_url) VALUES 
+(1, 'Sombras en la Mansión', 'Un magnate ha sido encontrado sin vida en su estudio privado. Nadie entró, nadie salió.', '/assets/levels/mansion_level.jpg');
+
+-- Asumimos que el admin es ID 1 y el nivel es ID 1
+INSERT INTO user_levels (user_id, level_id, current_status) VALUES 
+(1, 1, 'in_progress');
+
+INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to) VALUES 
+(1, '9542', 'Sr. Arturo Blackwood', 'Estudio Privado', 'Envenenamiento con Cianuro', 'Una copa de vino rota', '22:00:00', '23:30:00');
+
+-- Asumimos que el caso anterior tiene ID 1
+INSERT INTO suspects (case_id, name, relation, motive, evidence_text, is_culprit) VALUES 
+(1, 'Victoria Blackwood', 'Esposa', 'Heredar la fortuna familiar y deudas de juego', 'Recibo de compra de veneno en su bolso', TRUE),
+(1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
+
+INSERT INTO game_drag (case_id, description, correct_category) VALUES 
+(1, 'Mancha extraña en la alfombra', 'Evidencia'),
+(1, 'Carta de amor antigua', 'Irrelevante'),
+(1, 'Botella de vino abierta', 'Evidencia'),
+(1, 'Ticket de lavandería', 'Irrelevante');
+
+-- Interrogatorio para Victoria (ID 1 en suspects)
+INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2) VALUES 
+(1, 'Yo estuve en mi habitación leyendo toda la noche, nunca bajé al estudio.', 'Las cámaras de seguridad te muestran en el pasillo a las 22:15.', 'El mayordomo dice que te vio.', 'Tu libro estaba en la sala de estar.'),
+
+-- Interrogatorio para Alfredo (ID 2 en suspects)
+(2, 'Señor, yo solo entré para limpiar la alfombra, el Sr. Blackwood ya estaba dormido.', 'El informe forense dice que murió antes de que usted entrara.', 'Nadie limpia alfombras a medianoche.', 'La alfombra no estaba sucia.');

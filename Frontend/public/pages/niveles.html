@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Bulma CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-    
-    <!-- Font Awesome para íconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/niveles.css">   
 
 </head>
@@ -40,13 +38,25 @@
                 </div>
                     <div class="navbar-end">
                         <div class="navbar-item">
-                            <div class="buttons">
+                            <div class="buttons mb-0" id="nav-guest">
                                 <a class="button is-link" href="registro.html">
                                     <strong>Sign up</strong>
                                 </a>
                                 <a class="button is-light" href="login.html">
                                     Log in
                                 </a>
+                            </div>
+                            
+                            <div class="buttons" id="nav-user" style="display: none;">
+                                <a href="admin/admin.html" id="btnAdmin" class="button is-primary is-light">
+                                    <span  >Panel admin</span>
+                                </a>
+                                <a href="perfil.html" class="button is-primary is-light">
+                                    <span id="nav-username"></span>
+                                </a>
+                                <button class="button is-danger is-outlined" id="btnLogout">
+                                    Salir
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -123,19 +133,6 @@
             <span class="indicador" onclick="irANivel(2)"></span>
         </div>
     </div>
-<<<<<<< HEAD:Frontend/pages/niveles.html
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="content has-text-centered">
-            <div class="columns">
-                <div class="column">
-                    <h4 class="has-text-white">Seguinos</h4>
-                    <p class="has-text-white">@lu</p>
-                    <p class="has-text-white">@cami</p>
-                    <p class="has-text-white">@abbie</p>
-                    <p class="has-text-white">@max</p>
-=======
     <!--FOOTER-->
    <footer class="footer">
         <div class="content has-text-centered">
@@ -154,7 +151,6 @@
                     <p id="p-footer">Law and Order: SUV</p>
                     <p id="p-footer">Mindhunter</p>
                     <p id="p-footer">Twin Peaks</p>
->>>>>>> beda22188d4bf73a640a0f756dbef641e39c8a53:Frontend/public/pages/niveles.html
                 </div>
                 
                 <div class="column is-narrow">
@@ -177,13 +173,7 @@
             </div>
         </div>
     </footer>
-<<<<<<< HEAD:Frontend/pages/niveles.html
-
-    <!-- JAVASCRIPT -->
     <script src="../js/niveles.js"></script>
-=======
-    <script src="../js/niveles.js"></script>       
-    <script src="../js/main.js"></script>
->>>>>>> beda22188d4bf73a640a0f756dbef641e39c8a53:Frontend/public/pages/niveles.html
+    <script src="../js/navbar.js"></script>          
 </body>
 </html>

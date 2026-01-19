@@ -10,7 +10,6 @@
 /*BODY*/
 
 body {
-    font-family: 'Arial', sans-serif;
     background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
     min-height: 100vh;
     position: relative;
@@ -26,26 +25,6 @@ body::before {
     background-color: rgba(0, 0, 0, 0.88);
     z-index: -1;
 }
-
-/* NAVBAR */
-
-.navbar{
-    background-color: var(--color-navbar);
-}
-.button.is-link {
-  background-color: var(--color-link);
-  color: white;
-}
-
-.button.is-link:hover {
-  background-color: var(--color-link);
-  border-color: var(--bulma-primary-hover);
-}
-
-.navbar-item:hover {
-  background-color: var(--color-link);
-}
-
 
 /* NIVEL 0 */
 .nivel0 {

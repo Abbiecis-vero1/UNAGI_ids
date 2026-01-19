@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout con Navbar</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+  <nav class="navbar is-fixed-top has-shadow" role="navigation">
+    <div class="navbar-brand">
+
+      <a id="nav-burger" role="button"
+         class="navbar-burger"
+         aria-label="menu"
+         aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </a>
+
+      <a class="navbar-item has-text-weight-bold">
+        PANEL DE CONTROL
+      </a>
+    </div>
+
+
+  </nav>
+
+  <div id="overlay"></div>
+
+  <aside id="sidebar" class="menu p-4">
+    <p class="menu-label">Admin</p>
+    <ul class="menu-list">
+      <li><a href="admin.html" class="is-active">General</a></li>
+      <li><a href="admin-users.html">Usuarios</a></li>
+      <li><a href="admin-nivel.html">Niveles</a></li>
+      <li><a href="../../index.html">Salir</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="section">
+    <h1 class="title">Panel Principal</h1>
+    <h3>Usuarios Registrados:</h3>
+    <p>50 usuarios registrados</p>
+    <h3>Niveles creados:</h3>
+    <p>3 niveles en linea</p>
+  </main>
+  <script src="../../js/api/users.api.js"></script>
+  <script src="../../js/admin.js"></script>
+</body>
+</html>
