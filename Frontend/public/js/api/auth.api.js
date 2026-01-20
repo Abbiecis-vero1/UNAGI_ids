@@ -15,25 +15,61 @@ async function createUser(form){
     form.addEventListener("submit", async (event) => {
         event.preventDefault(); 
         console.log("Iniciando registro...");
-    
-        const newUser = {
-            name: document.getElementById("name").value,
-            country: document.getElementById("country").value,
-            birth_date: document.getElementById("birthDate").value,
-            email: document.getElementById("email").value,
-            password: document.getElementById("password").value
-        };
+        const name = document.getElementById("name").value.trim();
+        const country = document.getElementById("country").value;
+        const birthDate = document.getElementById("birthDate").value;
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword")?.value;
+
+        //------------VALIDACIONES----------
+
+        if(!name || !country || !birthDate || !email || !password){
+            alert("Complete todos los campos.");
+            return;
+        }
+
+        if(password !== confirmPassword){
+            alert("las contraseñas no coinciden.");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("La contraseña es muy corta (mínimo 6 caracteres).");
+            return;
+        }
+
+        const birth = new Date(birthDate);
+        const today = new Date();
+        let edad = today.getFullYear() - birth.getFullYear();
+        const mes = today.getMonth() - birth.getMonth();
+        if (mes < 0 || (mes === 0 && today.getDate() < birth.getDate())) {
+            edad--;
+        }
+
+        if (edad < 13) {
+            alert("Debes tener al menos 13 años.");
+            return;
+        }
 
         try{
-            const checkResponse = await fetch(`${usersBackendURL}?email=${encodeURIComponent(newUser.email)}`);
+            const checkResponse = await fetch(`${usersBackendURL}?email=${encodeURIComponent(email)}`);
             const checkData = await checkResponse.json();
             
-            const userExists = checkData.find(user => user.email === newUser.email);
+            const userExists = checkData.find(user => user.email === email);
 
             if (userExists) {
                 alert("El correo electrónico ya está registrado.");
                 return;
             }
+
+            const newUser = {
+                name: name,
+                country: country,
+                birth_date: birthDate,
+                email: email,
+                password: password,
+            };
 
             const response = await fetch(usersBackendURL, {
                 method: "POST",
