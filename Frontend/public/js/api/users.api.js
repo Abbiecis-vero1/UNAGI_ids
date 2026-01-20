@@ -47,7 +47,7 @@ async function viewOneUser() {
             if (btnEdit) {
                 btnEdit.onclick = function() {
                     localStorage.removeItem("userEditID");
-                    window.location.href = "../pages/editar_perfil.html";
+                    window.location.href = "../pages/edit-profile.html";
                 };
             }
 
@@ -140,7 +140,7 @@ async function viewAllUsers() {
 
 function editUser(id) {
     localStorage.setItem("userEditID", id);
-    window.location.href = "../editar_perfil.html"; 
+    window.location.href = "../edit-profile.html"; 
 }
 
 async function deleteUserByAdmin(button) {
@@ -248,9 +248,9 @@ async function handleEditSubmit(e) {
 
             if (localStorage.getItem("userEditID")) {
                 localStorage.removeItem("userEditID");
-                window.location.href = "admin/admin-users.html"; 
+                window.location.href = "admin/users-panel.html"; 
             } else {
-                window.location.href = "perfil.html";
+                window.location.href = "profile.html";
             }
         } else {
             alert("Error al actualizar datos");

@@ -46,7 +46,7 @@ async function createUser(form){
             alert("La fecha de nacimiento no puede ser en el futuro.");
             return;
         }
-        
+
         let edad = today.getFullYear() - birth.getFullYear();
         const mes = today.getMonth() - birth.getMonth();
         if (mes < 0 || (mes === 0 && today.getDate() < birth.getDate())) {
@@ -89,7 +89,7 @@ async function createUser(form){
                 const userCreate = await response.json();
                 localStorage.setItem("usuarioID", userCreate.id);
                 localStorage.setItem("userRole", userCreate.role);
-                window.location.href = "../pages/perfil.html";
+                window.location.href = "../pages/profile.html";
 
             } else {
                 alert("Hubo un error al registrarse.");
