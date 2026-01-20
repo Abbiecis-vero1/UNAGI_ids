@@ -41,6 +41,12 @@ async function createUser(form){
 
         const birth = new Date(birthDate);
         const today = new Date();
+
+        if (birth > today) {
+            alert("La fecha de nacimiento no puede ser en el futuro.");
+            return;
+        }
+        
         let edad = today.getFullYear() - birth.getFullYear();
         const mes = today.getMonth() - birth.getMonth();
         if (mes < 0 || (mes === 0 && today.getDate() < birth.getDate())) {
