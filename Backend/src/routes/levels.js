@@ -6,7 +6,7 @@ const router = express.Router();
 // Endpoint: GET /api/levels
 router.get("/", async (req, res) => {
     try {
-        const levels = await levelModel.findAll();
+        const levels = await levelModel.getAll();
         res.json(levels);
     } catch (err) {
         res.status(500).json({ error: "Error al obtener niveles" });
@@ -29,6 +29,7 @@ router.post("/", async (req, res) => {
         const newLevel = await levelModel.create(req.body);
         res.status(201).json(newLevel);
     } catch (err) {
+        console.error("Error detallado al crear nivel:", err);
         res.status(500).json({ error: "Error al crear nivel" });
     }
 });
@@ -40,7 +41,10 @@ router.put("/:id", async (req, res) => {
         if (!updated) return res.status(404).json({ message: "No existe ese nivel" });
         res.json(updated);
     } catch (err) {
-        res.status(500).json({ error: "Error al actualizar" });
+        res.status(500).json({ 
+            error: "Error al actualizar",
+            details: err.message        
+        });
     }
 });
 

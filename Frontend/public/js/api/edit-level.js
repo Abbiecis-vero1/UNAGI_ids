@@ -2,6 +2,29 @@ const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id') || 1; 
 const levelsBackendURL = 'http://localhost:3000/api/levels';
 
+
+async function cargarDatosDelNivel() {
+    try {
+        const response = await fetch(`${levelsBackendURL}/${levelId}`);
+        if (response.ok) {
+            const nivel = await response.json();
+            
+            
+            document.getElementById('title').value = nivel.title || '';
+            document.getElementById('numbers').value = nivel.numbers || 0;
+            document.getElementById('sinopsis').value = nivel.sinopsis || '';
+            document.getElementById('image_url').value = nivel.image_url || '';
+            document.getElementById('level_status').value = nivel.level_status || 'activo';
+        }
+    } catch (error) {
+        console.error('Error al obtener datos del nivel:', error);
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', cargarDatosDelNivel);
+
+
 document.getElementById('btn-guardar-nivel').addEventListener('click', async () => {
     const nuevoNivel = {
         title: document.getElementById('title').value,
@@ -20,6 +43,7 @@ document.getElementById('btn-guardar-nivel').addEventListener('click', async () 
 
         if (response.ok) {
             alert('¡Nivel actualizado!');
+            
             window.location.href = '../niveles.html';
         } else {
             alert('Error al actualizar');
