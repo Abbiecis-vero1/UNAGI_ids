@@ -262,16 +262,3 @@ body::before {
         height: 400px;
     }
 }
-/* FOOTER */
-.footer{
-  background-color: #16191b;
-}
-.img-footer {
-    max-height: 80px; 
-    width: auto;      
-    object-fit: contain; 
-}
-#p-footer{
-  color: #ffffff;
-  margin-bottom: 3px;
-}

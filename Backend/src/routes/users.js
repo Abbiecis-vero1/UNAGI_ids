@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers, getUserByEmail} from "../models/users.model.js";
+import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers, getUserByEmail} from "../models/user.model.js";
 
 const router = Router();
 
