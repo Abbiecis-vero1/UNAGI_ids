@@ -3,8 +3,8 @@ import { pool } from "../db.js";
 
 export async function getDragItemsByCaseId(id) {
     try {
-        const result = await pool.query('SELECT * FROM game_drag WHERE id = $1', [id]);
-        return result.rows[0];
+        const result = await pool.query('SELECT * FROM game_drag WHERE case_id = $1', [id]);
+        return result.rows;
     } catch (error) {
         console.error("Error en DB:", error);
         throw error; 

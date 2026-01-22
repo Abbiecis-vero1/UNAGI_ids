@@ -1,4 +1,3 @@
-/* Altura del navbar de Bulma */
 :root {
   --navbar-height: 3.25rem;
 }
@@ -7,14 +6,11 @@
   margin-left: 0;
 }
 
-/* Overlay */
 #overlay {
   display: none;
 }
 
-/* =========================
-   MOBILE / TABLET
-========================= */
+
 @media (max-width: 1023px) {
 
   #sidebar {
@@ -23,10 +19,9 @@
     left: -260px;
     width: 260px;
     height: calc(100vh - var(--navbar-height));
-    background: white;
     transition: left 0.3s ease;
     z-index: 40;
-    border-right: 1px solid #dbdbdb;
+    border-right: 1px solid #000000;
   }
 
   #sidebar.is-active {
@@ -64,7 +59,7 @@
     left: 0;
     bottom: 0;
     width: 260px;
-    border-right: 1px solid #eee;
+    border-right: 1px solid var(--bulma-border);
     overflow-y: auto;
   }
 
