@@ -3,7 +3,7 @@ import { getAllSuspects, getOneSuspect, createSuspect, updateSuspect, deleteSusp
 
 const router = Router();
 
-router.get("/", async (req, res) => {
+router.get("/case/:case_id", async (req, res) => {
     try {
         const suspect = await getAllSuspects();
         res.json(suspect);
@@ -26,16 +26,20 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-router.post("/", async (req, res) => {
+router.post("/case/:case_id", async (req, res) => {
     try {
+        const { name_suspect, relacion, relation, motivo, motive, evidencia, evidence_text, case_id, is_culprit } = req.body;
+
         if(!req.body.name_suspect || !req.body.relacion || !req.body.motivo || !req.body.evidencia){
             return res.status(400).json({ error: "Campos vacíos"});
         }
         const newSuspect = await createSuspect(
-            req.body.name_suspect,
-            req.body.relacion,
-            req.body.motivo,
-            req.body.evidencia
+            req.params.case_id, 
+            req.body.name_suspect, 
+            req.body.relation, 
+            req.body.motive, 
+            req.body.evidence_text, 
+            req.body.is_culprit
         );
         res.json(newSuspect);
     } catch (error){
@@ -53,7 +57,10 @@ curl --header "Content-Type: application/json"
 
 router.put("/:id", async (req, res) => {
     try{
-        const suspect = await updateSuspect(req.params.id, req.body.name_suspect, req.body.relacion, req.body.motivo, req.body.evidencia);
+        const { id } = req.params;
+        const { case_id, name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
+
+        const suspect = await updateSuspect(id, case_id, name_suspect, relation, motive, evidence_text, is_culprit);
         if (!suspect) {
             return res.status(404).json({ message: "Sospechoso no encontrado" });
         }
@@ -67,7 +74,7 @@ router.put("/:id", async (req, res) => {
 
 router.delete("/:id", async(req, res) =>{
     try{
-        const suspect = await deleteSuspect(req.params.id);
+        const suspect = await deleteSuspect(id);
         if(!suspect){
             return res.status(404).json({ error: "no se puedo eliminar el sospechoso id: " + req.params.id});
         }

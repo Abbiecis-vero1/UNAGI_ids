@@ -22,13 +22,16 @@ export async function getOneSuspect(id) {
 }
 
 export async function createSuspect(
+    case_id,
     name_suspect,
-    relacion,
-    motivo,
-    evidencia) {
+    relation,      
+    motive,
+    evidence_text,
+    is_culprit
+    ) {
     try {
-        const result = await pool.query('INSERT INTO suspects ( name_suspect, relacion, motivo, evidencia) VALUES ($1, $2, $3, $4) RETURNING *', 
-        [name_suspect, relacion, motivo, evidencia]
+        const result = await pool.query('INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *', 
+        [case_id, name_suspect, relation, motive, evidence_text, is_culprit]
         );
         return result.rows[0];
     } catch (error) {
@@ -37,11 +40,11 @@ export async function createSuspect(
     }
 }
 
-export async function updateSuspect(id, name_suspect, relacion, motivo, evidencia) {
+export async function updateSuspect(id, case_id, name_suspect, relation, motive, evidence_text, is_culprit) {
     try {
         const result = await pool.query(
-            "UPDATE suspects SET name_suspect = $1, relacion = $2, motivo = $3, evidencia = $4 WHERE id = $5 RETURNING *",
-            [name_suspect, relacion, motivo, evidencia, id]
+            "UPDATE suspects SET case_id=$1, name_suspect = $2, relation = $3, motive = $4, evidence_text = $5, is_culprit = $6 WHERE id = $7 RETURNING *",
+            [case_id, name_suspect, relation, motive, evidence_text, is_culprit, id]
         );
         return result.rows[0];
     } catch (error) {
