@@ -7,16 +7,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="../../css/admin.css">
-    <style>
-        #form-container {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-        }
-        .is-active-form {
-            max-height: 800px !important; /* Altura suficiente para el form */
-        }
-    </style>
+    <link rel="stylesheet" href="../../css/suspects.css">
+
 </head>
 <body>
     <nav class="navbar is-fixed-top has-shadow">
@@ -117,26 +109,8 @@
         </main>
     </div>
 
-    <script>
-        function toggleNuevo() {
-            const container = document.getElementById('form-container');
-            container.classList.toggle('is-active-form');
-            if(!container.classList.contains('is-active-form')) {
-                document.getElementById('form-title').innerText = "Agregar Nuevo Sospechoso";
-            }
-        }
+    <script src="../../js/admin-suspects.js"></script>
+    <script src="../../js/api/suspects.js"></script>
 
-        function prepararEdicion(nombre) {
-            document.getElementById('form-title').innerText = "Editando: " + nombre;
-            document.getElementById('input-nombre').value = nombre;
-            document.getElementById('form-container').classList.add('is-active-form');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function guardar() {
-            alert("Guardado correctamente");
-            toggleNuevo();
-        }
-    </script>
 </body>
 </html>
