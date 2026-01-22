@@ -1,6 +1,6 @@
 import { pool } from "../db.js";
 
-export async function getAllSuspects() {
+export async function getAllSuspectsByCase() {
     try {
         const result = await pool.query("SELECT * FROM suspects");
         return result.rows;

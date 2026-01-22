@@ -1,4 +1,4 @@
-const suspectsBackendURL = 'http://localhost:3000/suspects';
+const suspectsBackendURL = 'http://localhost:3000/suspects/case/1';
 
 
 async function viewAllSuspects() {
@@ -11,6 +11,7 @@ async function viewAllSuspects() {
 
         data.forEach(suspect => {
             const row = document.createElement("tr");
+            const is_culpritText = suspect.is_culprit ? "Sí" : "No";
             row.innerHTML = `
                 <td>${suspect.id}</td>
                 <td>${suspect.case_id}</td>
@@ -18,7 +19,7 @@ async function viewAllSuspects() {
                 <td>${suspect.relation}</td>
                 <td>${suspect.motive}</td>
                 <td>${suspect.evidence_text}</td>
-                <td>${suspect.is_culprit}</td>
+                <td>${is_culpritText}</td>
                 
                 <td>
                     <button class="button is-info is-small" onclick="editSuspect(${suspect.id})">

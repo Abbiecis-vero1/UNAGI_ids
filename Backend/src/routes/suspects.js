@@ -1,11 +1,11 @@
 import { json, Router } from "express";
-import { getAllSuspects, getOneSuspect, createSuspect, updateSuspect, deleteSuspect} from "../models/suspects.models.js";
+import { getAllSuspectsByCase, getOneSuspect, createSuspect, updateSuspect, deleteSuspect} from "../models/suspects.models.js";
 
 const router = Router();
 
 router.get("/case/:case_id", async (req, res) => {
     try {
-        const suspect = await getAllSuspects();
+        const suspect = await getAllSuspectsByCase(req.params.case_id);
         res.json(suspect);
     } catch (error) {
         console.error(error);
@@ -28,32 +28,30 @@ router.get("/:id", async (req, res) => {
 
 router.post("/case/:case_id", async (req, res) => {
     try {
-        const { name_suspect, relacion, relation, motivo, motive, evidencia, evidence_text, case_id, is_culprit } = req.body;
+        const { case_id } = req.params;
+        const { name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
 
-        if(!req.body.name_suspect || !req.body.relacion || !req.body.motivo || !req.body.evidencia){
-            return res.status(400).json({ error: "Campos vacíos"});
+        if(!name_suspect || !relation || !motive || !evidence_text){
+            return res.status(400).json({ error: "Faltan campos obligatorios de texto"});
         }
-        const newSuspect = await createSuspect(
-            req.params.case_id, 
-            req.body.name_suspect, 
-            req.body.relation, 
-            req.body.motive, 
-            req.body.evidence_text, 
-            req.body.is_culprit
-        );
+
+        const newSuspect = await createSuspect(case_id, {
+            name: name_suspect, 
+            relation,
+            motive,
+            evidence_text,
+            is_culprit
+        });
+
         res.json(newSuspect);
+
     } catch (error){
         console.log(error);
         res.status(500).json({ error: "Error creando sospechoso" });
     }
 });
 
-/*
-curl --header "Content-Type: application/json"     
-  --request PUT     
-  --data '{"name_suspect":"Lucia","relacion":"amiga","motivo":"pelea","evidencia":"huellas"}' \
-  http://localhost:3000/suspects/2
-*/
+
 
 router.put("/:id", async (req, res) => {
     try{

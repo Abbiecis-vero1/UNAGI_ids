@@ -6,10 +6,6 @@ import suspectsRoutes from "./routes/suspects.js";
 import usersRoutes from "./routes/users.js";
 import gameDragRoutes from "./routes/gameDrag.js"
 
-console.log("--- TEST DE VARIABLES ---");
-console.log("DB_USER:", process.env.DB_USER);
-console.log("DB_PASSWORD existe?:", process.env.DB_PASSWORD ? "Sí" : "No");
-console.log("-------------------------");
 
 const app = express();
 app.use(express.json());
