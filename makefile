@@ -6,14 +6,19 @@ install:
 db:
 	docker compose up -d db
 
-run-backend:
+backend: install
 	cd Backend && npm run dev
 
-run-frontend:
+frontend:
 	npx http-server ./Frontend/public -p 8080 --cors
 
-run-all:
+dev: db backend frontend
+
+run-docker:
 	docker compose up --build
 
 stop:
 	docker compose down
+
+clean:
+	docker compose down -v

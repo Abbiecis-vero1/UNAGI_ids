@@ -14,7 +14,7 @@
     <header>
         <nav class="navbar" role="navigation" aria-label="main navigation">
                 <div class="navbar-brand">
-                    <a class="navbar-item" href="index.html">
+                    <a class="navbar-item" href="../index.html">
                         <img src="../img/lofk.png" alt="Logo de la Academia" class="logo">
                         <h1 class="titulo-logo">Academia de Detectives</h1> 
                     </a>
@@ -35,10 +35,6 @@
                         Niveles
                     </a>
 
-                    <a class="navbar-item has-text-white" href="perfil.html">
-                        Perfil
-                    </a>
-
                 </div>
                     <div class="navbar-end">
                         <div class="navbar-item">
@@ -52,7 +48,7 @@
                             </div>
                             
                             <div class="buttons" id="nav-user" style="display: none;">
-                                <a href="admin.html" id="btnAdmin" class="button is-primary is-light">
+                                <a href="admin/admin.html" id="btnAdmin" class="button is-primary is-light">
                                     <span  >Panel admin</span>
                                 </a>
                                 <a href="perfil.html" class="button is-primary is-light">
@@ -137,17 +133,24 @@
             <span class="indicador" onclick="irANivel(2)"></span>
         </div>
     </div>
-
-    <!-- FOOTER -->
-    <footer class="footer">
+    <!--FOOTER-->
+   <footer class="footer">
         <div class="content has-text-centered">
             <div class="columns">
                 <div class="column">
-                    <h4 class="has-text-white">Seguinos</h4>
-                    <p class="has-text-white">@lu</p>
-                    <p class="has-text-white">@cami</p>
-                    <p class="has-text-white">@abbie</p>
-                    <p class="has-text-white">@max</p>
+                    <h4>Seguinos:</h4>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@cami</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@abbie</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@max</a>
+                </div>
+                   <img src="../img/lofk.png" class="img-footer" alt="">
+                <div class="column">
+                    <h4>Inspiraciones:</h4>
+                    <p id="p-footer">Criminal Minds</p>
+                    <p id="p-footer">Law and Order: SUV</p>
+                    <p id="p-footer">Mindhunter</p>
+                    <p id="p-footer">Twin Peaks</p>
                 </div>
                 
                 <div class="column is-narrow">
@@ -170,10 +173,7 @@
             </div>
         </div>
     </footer>
-
-    <!-- JAVASCRIPT -->
     <script src="../js/niveles.js"></script>
-    <script src="../js/navbar.js"></script>     
-    <script src="../js/main.js"></script>
+    <script src="../js/navbar.js"></script>          
 </body>
 </html>

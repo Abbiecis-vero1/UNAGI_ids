@@ -36,7 +36,7 @@ CREATE TABLE cases (
    cause_of_death VARCHAR(100) NOT NULL,
    peculiar_element VARCHAR(100) NOT NULL,
    time_of_death_from TIME NOT NULL,
-   time_of_death_to TIME NOT NULL
+   time_of_death_to TIME NOT NULL,
    CONSTRAINT uq_level_case UNIQUE(level_id)
 );
 

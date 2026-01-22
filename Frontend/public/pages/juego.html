@@ -13,7 +13,7 @@
     <header>
         <nav class="navbar" role="navigation" aria-label="main navigation">
                 <div class="navbar-brand">
-                    <a class="navbar-item" href="index.html">
+                    <a class="navbar-item" href="../index.html">
                         <img src="../img/lofk.png" alt="Logo de la Academia" class="logo">
                         <h1 class="titulo-logo">Academia de Detectives</h1> 
                     </a>
@@ -34,10 +34,6 @@
                         Niveles
                     </a>
 
-                    <a class="navbar-item has-text-white" href="perfil.html">
-                        Perfil
-                    </a>
-
                 </div>
                     <div class="navbar-end">
                         <div class="navbar-item">
@@ -51,7 +47,7 @@
                             </div>
                             
                             <div class="buttons" id="nav-user" style="display: none;">
-                                <a href="admin.html" id="btnAdmin" class="button is-primary is-light">
+                                <a href="admin/admin.html" id="btnAdmin" class="button is-primary is-light">
                                     <span  >Panel admin</span>
                                 </a>
                                 <a href="perfil.html" class="button is-primary is-light">
@@ -124,34 +120,25 @@
                 
                 <h2 class="title is-4 mb-1">Análisis de Evidencias</h2>
                 <p class="has-text-white mb-5">Arrastra cada evidencia a la categoría correcta...</p> 
-                <div class="columns is-variable">
+                <div id="cont-items" class="columns is-variable">
                     <div class="column is-half">
-                        <div class="cont-juego p-4"> 
-                            <div class="opcion-evidencia p-2 mb-3">
-                                Huellas de Sofía en la vitrina
-                            </div>
-                            <div class="opcion-evidencia p-2 mb-3">
-                                Café envenenado con ricina
-                            </div>
-                            <div class="opcion-evidencia p-2 mb-3">
-                                Mensajes amenazantes de Carlos
-                            </div>
+                        <div class="cont-juego p-4" id="list-items"> 
                         </div>
                     </div>
 
                     <div class="column is-half">
                         <div class="cont-juego p-4">   
-                            <div class="zona-categoria p-4 mb-3">
+                            <div class="zona-categoria p-4 mb-3" data-category="Motivo">
                                 <h5 class="has-text-weight-bold title--h5">MOTIVO</h5>
                                 <p class="is-size-7 has-text-grey-light">Razones para cometer el crimen</p>
                             </div>
 
-                            <div class="zona-categoria p-4 mb-3">
+                            <div class="zona-categoria p-4 mb-3" data-category="Método">
                                 <h5 class="has-text-weight-bold title--h5">MÉTODO</h5>
                                 <p class="is-size-7 has-text-grey-light">Cómo se cometió el crimen</p>
                             </div>
 
-                            <div class="zona-categoria p-4 mb-3">
+                            <div class="zona-categoria p-4 mb-3" data-category="Oportunidad">
                                 <h5 class="has-text-weight-bold title--h5">OPORTUNIDAD</h5>
                                 <p class="is-size-7 has-text-grey-light">Posibilidad de cometer el crimen</p>
                             </div>
@@ -159,8 +146,9 @@
                         </div>
                     </div>
                 </div>
+                <div id="game-message" class="notification is-hidden mb-3"></div>
                 <div class="buttons mt-2">
-                    <button class="button is-success">Verificar Clasificación</button>
+                    <button class="button is-success" id="btn-verify">Verificar Clasificación</button>
                 </div>
             </div>
         </div>
@@ -305,8 +293,7 @@
             </div>
         </div>
     </footer>
-    
-    <script src="../js/main.js"></script>
     <script src="../js/navbar.js"></script>
+    <script src="../js/api/gameDragDrop.api.js"></script>
 </body>
 </html>
