@@ -1,5 +1,5 @@
 import { json, Router } from "express";
-import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers} from "../models/usuario.model.js";
+import { getAllUsers, getOneUsers, createUsers, updateUser, deleteUsers, getUserByEmail} from "../models/user.model.js";
 
 const router = Router();
 
@@ -35,17 +35,48 @@ curl --header "Content-Type: application/json" \
 
 router.post("/", async (req, res) => {
     try {
-        if(!req.body.name || !req.body.email || !req.body.password){
-            return res.status(400).json({ error: "campos vacios"});
+        const { name, country, birth_date, email, password } = req.body;
+
+        if(!name || !country || !birth_date || !email || !password){
+            return res.status(400).json({ error: "Faltan campos obligatorios"});
         }
+
+        if (password.length < 6) {
+            return res.status(400).json({ error: "La contraseña debe tener al menos 6 caracteres" });
+        }
+
+        const birth = new Date(birth_date);
+        const today = new Date();
+
+        if (birth > today) {
+            return res.status(400).json({ error: "La fecha de nacimiento no puede ser en el futuro."});
+        }
+
+        let age = today.getFullYear() - birth.getFullYear();
+        const month = today.getMonth() - birth.getMonth();
+
+        if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) {
+            age--;
+        }
+
+        if (age < 13) {
+            return res.status(400).json({ error: "Debes tener al menos 13 años para registrarte" });
+        }
+
+        const userExists = await getUserByEmail(email);
+        
+        if (userExists) {
+            return res.status(409).json({ error: "El correo electrónico ya está registrado" }); // 409 = Conflict
+        }
+
         const newUsers = await createUsers(
-            req.body.name,
-            req.body.country,
-            req.body.birth_date,
-            req.body.email,
-            req.body.password
+            name,
+            country,
+            birth_date,
+            email,
+            password
         );
-        res.json(newUsers);
+        res.status(201).json(newUsers);
     } catch (error){
         console.log(error);
         res.status(500).json({ error: "Error creando usuario" });
@@ -53,20 +84,55 @@ router.post("/", async (req, res) => {
 });
 
 /*
-curl --header "Content-Type: application/json"     
---request PUT     
---data '{"name":"Max Corregido", "email":"max@nuevo.com", "password":"789"}'     
-http://localhost:3000/users/67 */
+curl --header "Content-Type: application/json" \   
+--request PUT \
+--data '{"name":"Max Corregido", "country":"Argentina", "birth_date":"2005-10-10", "email":"max@nuevo.com", "password":"789"}' \  
+http://localhost:3000/users/5 */
 router.put("/:id", async (req, res) => {
     try{
+        const { name, country, birth_date, email, password, role } = req.body;
+
+        if(!name || !country || !birth_date || !email || !password){
+            return res.status(400).json({ error: "Faltan campos obligatorios"});
+        }
+
+        if (password.length < 6) {
+            return res.status(400).json({ error: "La contraseña debe tener al menos 6 caracteres" });
+        }
+
+        const birth = new Date(birth_date);
+        const today = new Date();
+
+        if (birth > today) {
+            return res.status(400).json({ error: "La fecha de nacimiento no puede ser en el futuro."});
+        }
+
+        let age = today.getFullYear() - birth.getFullYear();
+        const month = today.getMonth() - birth.getMonth();
+
+        if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) {
+            age--;
+        }
+
+        if (age < 13) {
+            return res.status(400).json({ error: "Debes tener al menos 13 años para registrarte" });
+        }
+
+        const userExists = await getUserByEmail(email);
+        
+        if (userExists && userExists.id != req.params.id) {
+            return res.status(409).json({ error: "El correo electrónico ya está registrado" }); // 409 = Conflict
+        }
+
         const user = await updateUser(
             req.params.id, 
-            req.body.name, 
-            req.body.country, 
-            req.body.birth_date, 
-            req.body.email, 
-            req.body.password, 
-            req.body.role);
+            name, 
+            country, 
+            birth_date, 
+            email, 
+            password, 
+            role);
+
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
@@ -94,5 +160,6 @@ router.delete("/:id", async(req, res) =>{
         console.log(error);
         res.status(500).json({ error: "Error eliminando usuario" });      
     }
-})
+});
+
 export default router;

@@ -41,7 +41,7 @@ async function mostrarNiveles() {
                 <h3 class="nivel-titulo">${level.title}</h3>
                 <p class="nivel-descripcion">${level.sinopsis}</p>
                 <div class="jugar-btn-container">
-                    <a class="fas fa-play jugar-btn" href="./juego.html?id=${level.id}"> JUGAR</a>
+                    <a class="fas fa-play jugar-btn" href="./game.html?id=${level.id}"> JUGAR</a>
                 </div>
             `;
 

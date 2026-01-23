@@ -1,18 +1,11 @@
--- 1. LIMPIEZA
-DROP TABLE IF EXISTS interrogations CASCADE;
-DROP TABLE IF EXISTS game_drag CASCADE;
-DROP TABLE IF EXISTS suspects CASCADE;
-DROP TABLE IF EXISTS cases CASCADE;
-DROP TABLE IF EXISTS user_levels CASCADE; 
-DROP TABLE IF EXISTS levels CASCADE; 
-DROP TABLE IF EXISTS users CASCADE;
-
--- 2. CREACIÓN DE TABLAS
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+    birth_date DATE NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) DEFAULT 'user',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -44,7 +37,8 @@ CREATE TABLE cases (
    cause_of_death VARCHAR(100) NOT NULL,
    peculiar_element VARCHAR(100) NOT NULL,
    time_of_death_from TIME NOT NULL,
-   time_of_death_to TIME NOT NULL
+   time_of_death_to TIME NOT NULL,
+   CONSTRAINT uq_level_case UNIQUE(level_id)
 );
 
 CREATE TABLE suspects(
@@ -73,27 +67,34 @@ CREATE TABLE interrogations (
     wrong_option_2 TEXT NOT NULL 
 );
 
--- 3. INSERCIÓN DE DATOS
-INSERT INTO users (name, email, password) VALUES 
-('Admin', 'admin@unagi.com', 'admin1234'),
-('Jugador', 'player@test.com', 'user1234');
+INSERT INTO users (name, country, birth_date, email, password, role) VALUES 
+('Admin', 'Argentina', '1995-12-09', 'admin@unagi.com', 'admin1234', 'admin'),
+('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');
 
-INSERT INTO levels (numbers, title, sinopsis, image_url, level_status) VALUES
-(0, 'Introducción Academia', 'Bienvenido', '/img/pared_caso.png', 'available'),
-(1, 'Sombras en la Mansión', 'Un magnate ha sido encontrado sin vida.', '/img/nivel1.png', 'available'),
-(2, 'Bosque Sombrío', 'Alguien desapareció entre los árboles.', '/img/nivel2.png', 'available'),
-(3, 'Aguas Profundas', 'Sumergete en el misterio.', '/img/nivel3.png', 'available');
+INSERT INTO levels (numbers, title, sinopsis, image_url) VALUES 
+(1, 'Sombras en la Mansión', 'Un magnate ha sido encontrado sin vida en su estudio privado. Nadie entró, nadie salió.', '/assets/levels/mansion_level.jpg');
+
+-- Asumimos que el admin es ID 1 y el nivel es ID 1
+INSERT INTO user_levels (user_id, level_id, current_status) VALUES 
+(1, 1, 'in_progress');
 
 INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to) VALUES 
-(2, '9542', 'Sr. Arturo Blackwood', 'Estudio Privado', 'Envenenamiento', 'Copa rota', '22:00:00', '23:30:00');
+(1, '9542', 'Sr. Arturo Blackwood', 'Estudio Privado', 'Envenenamiento con Cianuro', 'Una copa de vino rota', '22:00:00', '23:30:00');
 
+-- Asumimos que el caso anterior tiene ID 1
 INSERT INTO suspects (case_id, name, relation, motive, evidence_text, is_culprit) VALUES 
-(1, 'Victoria Blackwood', 'Esposa', 'Heredar fortuna', 'Veneno en bolso', TRUE),
-(1, 'Alfredo', 'Mayordomo', 'Venganza', 'Huellas', FALSE);
+(1, 'Victoria Blackwood', 'Esposa', 'Heredar la fortuna familiar y deudas de juego', 'Recibo de compra de veneno en su bolso', TRUE),
+(1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
 
 INSERT INTO game_drag (case_id, description, correct_category) VALUES 
-(1, 'Mancha en alfombra', 'Evidencia'),
-(1, 'Ticket lavandería', 'Irrelevante');
+(1, 'Mancha extraña en la alfombra', 'Evidencia'),
+(1, 'Carta de amor antigua', 'Irrelevante'),
+(1, 'Botella de vino abierta', 'Evidencia'),
+(1, 'Ticket de lavandería', 'Irrelevante');
 
+-- Interrogatorio para Victoria (ID 1 en suspects)
 INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2) VALUES 
-(1, 'Nunca bajé al estudio.', 'Las cámaras te grabaron.', 'Alfredo te vio.', 'Tu libro estaba ahí.');
+(1, 'Yo estuve en mi habitación leyendo toda la noche, nunca bajé al estudio.', 'Las cámaras de seguridad te muestran en el pasillo a las 22:15.', 'El mayordomo dice que te vio.', 'Tu libro estaba en la sala de estar.'),
+
+-- Interrogatorio para Alfredo (ID 2 en suspects)
+(2, 'Señor, yo solo entré para limpiar la alfombra, el Sr. Blackwood ya estaba dormido.', 'El informe forense dice que murió antes de que usted entrara.', 'Nadie limpia alfombras a medianoche.', 'La alfombra no estaba sucia.');

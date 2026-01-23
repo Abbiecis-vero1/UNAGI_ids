@@ -18,13 +18,14 @@
   color: white;
 }
 
-.button.is-link:hover {
-  background-color: var(--color-link);
+.button.is-link:hover, .button.is-light:hover {
+  background-color: #533428;
   border-color: var(--bulma-primary-hover);
+  color: #ffffff;
 }
 
 .navbar-item:hover {
-  background-color: var(--color-link);
+  background-color: none;
 }
 
 .a{

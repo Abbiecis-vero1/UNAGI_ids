@@ -34,7 +34,7 @@ btnGuardar.addEventListener('click', async (e) => {
 
         if (response.ok) {
             alert('¡Nivel de la Academia creado con éxito!');
-            window.location.href = '../niveles.html'; // Regresamos al listado
+            window.location.href = '../levels.html'; // Regresamos al listado
         } else {
             const errorData = await response.json();
             alert('Error al crear: ' + (errorData.error || 'Verifica los datos'));

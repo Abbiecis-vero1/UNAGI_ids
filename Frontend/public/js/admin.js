@@ -37,7 +37,7 @@ async function cargarNivelesEnPanel() {
                 <td>${nivel.title}</td>
                 <td class="is-size-7">${nivel.image_url || 'Sin imagen'}</td>
                 <td>
-                    <a href="admin-edit-nivel.html?id=${nivel.id}" class="button is-info is-small">
+                    <a href="edit-level.html?id=${nivel.id}" class="button is-info is-small">
                         editar
                     </a>
                 </td>

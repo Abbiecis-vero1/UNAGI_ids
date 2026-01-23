@@ -1,5 +1,5 @@
 services:
-  #SERVICIO DB
+
   db:
     image: postgres:17
     environment:
@@ -12,7 +12,6 @@ services:
     ports:
       - "5432:5432"
 
-  #SERVICIO BACKEND
   backend:
     build: ./Backend
     ports:
@@ -22,7 +21,6 @@ services:
     depends_on:
       - db
 
-  #SERVICIO FRONT
   frontend:
     image: node:22-alpine
     working_dir: /app
