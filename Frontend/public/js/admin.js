@@ -2,34 +2,40 @@ const burger = document.getElementById('nav-burger');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
-// Lógica del menú
+// Lógica del menú (agregamos chequeo para evitar errores si no existen)
 function toggleMenu() {
-    burger.classList.toggle('is-active');
-    sidebar.classList.toggle('is-active');
-    overlay.classList.toggle('is-active');
+    if (burger && sidebar && overlay) {
+        burger.classList.toggle('is-active');
+        sidebar.classList.toggle('is-active');
+        overlay.classList.toggle('is-active');
+    }
 }
 
-burger.addEventListener('click', toggleMenu);
-overlay.addEventListener('click', toggleMenu);
+if (burger) burger.addEventListener('click', toggleMenu);
+if (overlay) overlay.addEventListener('click', toggleMenu);
 
 // --- LÓGICA PARA CARGAR NIVELES ---
-const levelsBackendURL = 'http://localhost:3000/api/levels';
+// Usamos var para evitar el error de "already declared"
+var levelsBackendURL = 'http://localhost:3000/api/levels';
 
 async function cargarNivelesEnPanel() {
     try {
         const response = await fetch(levelsBackendURL);
         const niveles = await response.json();
-        const tabla = document.getElementById('leves-table');
+        const tabla = document.getElementById('levels-table');
         
-        tabla.innerHTML = ""; // Limpiamos la tabla
+        if (!tabla) return; // Si no hay tabla en esta página, no hacemos nada
 
-        niveles.forEach(nivel => {
+        tabla.innerHTML = ""; 
+
+        // IMPORTANTE: Agregamos (nivel, index) para que 'index' funcione
+        niveles.forEach((nivel, index) => {
             const fila = document.createElement('tr');
             fila.innerHTML = `
                 <td>${nivel.id}</td>
-                <td>${nivel.numbers || index + 1}</td>
+                <td>${nivel.numbers || (index + 1)}</td>
                 <td>${nivel.title}</td>
-                <td class="is-size-7">${nivel.image_url}</td>
+                <td class="is-size-7">${nivel.image_url || 'Sin imagen'}</td>
                 <td>
                     <a href="admin-edit-nivel.html?id=${nivel.id}" class="button is-info is-small">
                         editar
@@ -58,7 +64,7 @@ window.eliminarNivel = async function(id) {
 
             if (response.ok) {
                 alert("Nivel eliminado correctamente");
-                cargarNivelesEnPanel(); // Recargamos la lista
+                cargarNivelesEnPanel(); 
             } else {
                 alert("Error al eliminar");
             }
@@ -68,5 +74,4 @@ window.eliminarNivel = async function(id) {
     }
 }
 
-// Ejecutar al cargar la página
 document.addEventListener('DOMContentLoaded', cargarNivelesEnPanel);

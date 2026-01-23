@@ -1,5 +1,5 @@
 // 1. URL de la API (la misma que usaste antes)
-const levelsBackendURL = 'http://localhost:3000/api/levels';
+var levelsBackendURL = 'http://localhost:3000/api/levels';
 
 // 2. Escuchar el click del botón
 const btnGuardar = document.getElementById('btn-guardar-nivel');

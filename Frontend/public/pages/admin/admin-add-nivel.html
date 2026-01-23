@@ -92,34 +92,38 @@
     <div class="container is-fluid has-background-white p-5" style="border-radius: 0 0 6px 6px; box-shadow: 0 0.5em 1em -0.125em rgba(10,10,10,.1);">
         
         <div id="tab-portada" class="tab-content is-active">
-            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
-            <div class="columns">
-                <div class="column">
-                    <div class="field">
-                        <label class="label">Título del Nivel</label>
-                        <div class="control">
-                            <input class="input" type="text" id="title">
-                            <input type="hidden" id="image_url" > 
-                        </div>
-                    </div>
-                    <div class="field">
-                        <label class="label">Sinopsis</label>
-                        <div class="control">
-                            <textarea class="textarea" rows="4" id="sinopsis">Un magnate ha sido encontrado sin vida...</textarea>
-                        </div>
-                    </div>
-                    <input type="hidden" id="numbers" value="1">
-                    <input type="hidden" id="level_status" >
-                    <div class="field">
-                        <button class="button is-fullwidth is-info is-outlined is-small">
-                        <span class="icon"><i class="fas fa-upload"></i></span>
-                        <span>Subir Imagen</span>
-                        
-                    </button>
-                    </div>
+    <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
+    <div class="columns">
+        <div class="column">
+            <div class="field">
+                <label class="label">Título del Nivel</label>
+                <div class="control">
+                    <input class="input" type="text" id="title">
                 </div>
             </div>
-        </div>
+
+            <div class="field">
+                <label class="label">Sinopsis</label>
+                <div class="control">
+                    <textarea class="textarea" rows="4" id="sinopsis"></textarea>
+                </div>
+            </div>
+
+            <input type="hidden" id="numbers" value="1">
+            <input type="hidden" id="level_status" value="available">
+            
+            <div class="field">
+                <label class="label">Ruta de la Imagen</label>
+                <div class="control">
+                    <input class="input" type="text" id="image_url" placeholder="Escribe la ruta o pega un link">
+                </div>
+                <p class="help">Si la imagen está en tu carpeta local, usa: img/nombre.png</p>
+            </div>
+
+                     
+            </div>
+    </div>
+</div>
 
         <div id="tab-caso" class="tab-content">
             <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Configuración del Crimen</h2>
@@ -246,7 +250,6 @@
   </main>
 
   <script src="../../js/api/users.api.js"></script>
-  <script src="../../js/admin.js"></script>
   <script src="../../js/api/add-level.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');

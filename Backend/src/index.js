@@ -13,10 +13,14 @@ app.get("/users", async (req, res) => {
     try {
         const result = await pool.query("SELECT * FROM users");
         res.json(result.rows);
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: "DB error" });
-    }
+    } catch (error) {
+   console.error("ERROR REAL /api/levels:", error);
+   res.status(500).json({ 
+      error: "Error al obtener niveles",
+      detail: error.message 
+   });
+}
+
 });
 
 app.get("/", (req, res) => {

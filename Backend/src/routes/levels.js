@@ -6,11 +6,17 @@ const router = express.Router();
 // Endpoint: GET /api/levels
 router.get("/", async (req, res) => {
     try {
-        const levels = await levelModel.getAll();
+        const levels = await levelModel.findAll();
         res.json(levels);
-    } catch (err) {
-        res.status(500).json({ error: "Error al obtener niveles" });
-    }
+    }  catch (error) {
+  console.error("ERROR REAL /api/levels:", error);
+  res.status(500).json({
+    error: "Error al obtener niveles",
+    detail: error.message,
+    stack: error.stack
+  });
+}
+
 });
 
 // Endpoint: GET /api/levels/:id
