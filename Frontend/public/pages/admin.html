@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagina Admin</title>
+    <link rel="stylesheet" href="" />
+</head>
+<body>
+    <h1>Pagina - Admin</h1>
+    <h2>Lista de casos</h2>
+
+    <div id="cases-list"></div>
+
+    <div class="case-item">
+      <p>Maria Lopez - Parque - Asfixia</p>
+      <button class="delete-btn">Borrar</button>
+      <button class="edit-btn">Editar</button>
+    </div>
+
+    <div class="case-item">
+      <p>Maria Lopez - Parque - Asfixia</p>
+      <button class="delete-btn">Borrar</button>
+      <button class="edit-btn">Editar</button>
+    </div>
+
+    <div class="case-item">
+      <p>Maria Lopez - Parque - Asfixia</p>
+      <button class="delete-btn">Borrar</button>
+      <button class="edit-btn">Editar</button>
+    </div>
+
+    <h2>Agregar casos</h2>
+
+    <form id="add-case-form">
+    <input name="victim" placeholder="Victim" required />
+    <input name="scene" placeholder="Scene" required />
+    <input name="cause_of_death" placeholder="Cause of death" required />
+    <input name="peculiar_element" placeholder="Peculiar element" required />
+    <input type="time" name="time_of_death_from" required />
+    <input type="time" name="time_of_death_to" required />
+    <button type="submit">Agregar Caso</button>
+  </form>
+
+  <script src="js/adminCases.js"></script>
+</body>
+</html>
