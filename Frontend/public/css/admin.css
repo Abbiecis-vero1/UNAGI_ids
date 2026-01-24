@@ -10,7 +10,9 @@
   display: none;
 }
 
-
+#sidebar{
+  background-color: var(--bulma-scheme-main);
+}
 @media (max-width: 1023px) {
 
   #sidebar {
