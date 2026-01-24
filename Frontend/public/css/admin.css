@@ -1,3 +1,4 @@
+/* Altura del navbar de Bulma */
 :root {
   --navbar-height: 3.25rem;
 }
@@ -6,6 +7,7 @@
   margin-left: 0;
 }
 
+/* Overlay */
 #overlay {
   display: none;
 }
@@ -19,6 +21,7 @@
     left: -260px;
     width: 260px;
     height: calc(100vh - var(--navbar-height));
+    background: white;
     transition: left 0.3s ease;
     z-index: 40;
     border-right: 1px solid #000000;

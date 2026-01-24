@@ -11,10 +11,11 @@ CREATE TABLE users (
 
 CREATE TABLE levels(
     id SERIAL PRIMARY KEY,
-    number INT NOT NULL,
+    numbers INT NOT NULL,
     title VARCHAR(150) NOT NULL,
     sinopsis TEXT,
-    image_url VARCHAR(250)
+    image_url VARCHAR(250),
+    level_status VARCHAR(40) DEFAULT 'available'
 );
 
 CREATE TABLE user_levels (
@@ -30,7 +31,7 @@ CREATE TABLE user_levels (
 CREATE TABLE cases (
    id SERIAL PRIMARY KEY,
    level_id INT REFERENCES levels(id) ON DELETE CASCADE,
-   puzzle_code VARCHAR (10) NOT NULL,
+   puzzle_code VARCHAR(10) NOT NULL,
    victim VARCHAR(100) NOT NULL,
    scene VARCHAR(100) NOT NULL,
    cause_of_death VARCHAR(100) NOT NULL,
@@ -43,7 +44,7 @@ CREATE TABLE cases (
 CREATE TABLE suspects(
     id SERIAL PRIMARY KEY,
     case_id INT REFERENCES cases(id) ON DELETE CASCADE,
-    name VARCHAR(100) NOT NULL,
+    name_suspect VARCHAR(100) NOT NULL,
     relation VARCHAR(150),      
     motive TEXT,
     evidence_text TEXT,
@@ -70,7 +71,7 @@ INSERT INTO users (name, country, birth_date, email, password, role) VALUES
 ('Admin', 'Argentina', '1995-12-09', 'admin@unagi.com', 'admin1234', 'admin'),
 ('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');
 
-INSERT INTO levels (number, title, sinopsis, image_url) VALUES 
+INSERT INTO levels (numbers, title, sinopsis, image_url) VALUES 
 (1, 'Sombras en la Mansión', 'Un magnate ha sido encontrado sin vida en su estudio privado. Nadie entró, nadie salió.', '/assets/levels/mansion_level.jpg');
 
 -- Asumimos que el admin es ID 1 y el nivel es ID 1
@@ -78,10 +79,12 @@ INSERT INTO user_levels (user_id, level_id, current_status) VALUES
 (1, 1, 'in_progress');
 
 INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to) VALUES 
-(1, '9542', 'Sr. Arturo Blackwood', 'Estudio Privado', 'Envenenamiento con Cianuro', 'Una copa de vino rota', '22:00:00', '23:30:00');
+ (1, '9542', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30'),
+ (2, '3719', 'María Eugenia Torres, 38 años, chef reconocida', 'Cocina de un restaurante de alta gama', 'Intoxicación por monóxido de carbono', 'El sistema de ventilación fue manipulado recientemente', '19:00', '20:00'),
+ (3, '2056', 'Roberto Salinas, 61 años, ingeniero civil jubilado', 'Casa quinta en las afueras de la ciudad', 'Traumatismo craneal', 'Reloj detenido exactamente a la hora del golpe', '23:30', '00:30');
 
 -- Asumimos que el caso anterior tiene ID 1
-INSERT INTO suspects (case_id, name, relation, motive, evidence_text, is_culprit) VALUES 
+INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) VALUES 
 (1, 'Victoria Blackwood', 'Esposa', 'Heredar la fortuna familiar y deudas de juego', 'Recibo de compra de veneno en su bolso', TRUE),
 (1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
 
