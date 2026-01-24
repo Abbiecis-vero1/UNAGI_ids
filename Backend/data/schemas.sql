@@ -79,9 +79,7 @@ INSERT INTO user_levels (user_id, level_id, current_status) VALUES
 (1, 1, 'in_progress');
 
 INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to) VALUES 
- (1, '9542', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30'),
- (2, '3719', 'María Eugenia Torres, 38 años, chef reconocida', 'Cocina de un restaurante de alta gama', 'Intoxicación por monóxido de carbono', 'El sistema de ventilación fue manipulado recientemente', '19:00', '20:00'),
- (3, '2056', 'Roberto Salinas, 61 años, ingeniero civil jubilado', 'Casa quinta en las afueras de la ciudad', 'Traumatismo craneal', 'Reloj detenido exactamente a la hora del golpe', '23:30', '00:30');
+ (1, '9542', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30');
 
 -- Asumimos que el caso anterior tiene ID 1
 INSERT INTO suspects (case_id, name, relation, motive, evidence_text, is_culprit) VALUES 

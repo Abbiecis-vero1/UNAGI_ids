@@ -16,7 +16,7 @@ if (overlay) overlay.addEventListener('click', toggleMenu);
 
 // --- LÓGICA PARA CARGAR NIVELES ---
 // Usamos var para evitar el error de "already declared"
-var levelsBackendURL = 'http://localhost:3000/api/levels';
+var levelsBackendURL = 'http://localhost:3000/levels';
 
 async function cargarNivelesEnPanel() {
     try {

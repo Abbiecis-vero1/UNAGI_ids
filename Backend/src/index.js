@@ -10,7 +10,7 @@ const app = express();
 
 app.use(cors()); 
 app.use(express.json());
-app.use("/api/levels", levelsRouter);
+app.use("/levels", levelsRouter);
 app.use("/users", usersRoutes);
 app.use("/cases", casesRoutes);
 app.use("/game-drag", gameDragRoutes);
