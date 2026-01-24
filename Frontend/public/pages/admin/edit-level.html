@@ -54,40 +54,67 @@
                     <span class="icon"><i class="fas fa-arrow-left"></i></span>
                 </a>
                 <div>
-                    <h1 class="title is-4 mb-0">Editando Nivel #1</h1>
+                    <h1 class="title is-4 mb-0">Editando Nivel </h1>
                 </div>
+            </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <button id="btn-guardar-nivel" class="button is-primary is-medium">
+                    <span class="icon"><i class="fas fa-save"></i></span>
+                    <span>Guardar Cambios</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <div class="container is-fluid p-5" style="border-radius: 6px; border: 1px solid var(--bulma-border);">
+    <div class="tabs is-boxed mb-0">
+        <ul>
+            <li class="is-active" data-tab="tab-portada">
+                <a><span class="icon"><i class="fas fa-image"></i></span> <span>Nivel</span></a>
+            </li>
+            
+        </ul>
+    </div>
+
+    <div class="container is-fluid p-5" style="border-radius: 0 0 6px 6px; border: 1px solid var(--bulma-border);">
         
-        <div id="tab-portada" class="tab-content is-active">
-            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid var(--bulma-border);">Información visual</h2>
-            <div class="columns">
-                <div class="column">
-                    <div class="field">
-                        <label class="label">Título del Nivel</label>
-                        <div class="control">
-                            <input class="input" type="text" placeholder="Ej: El misterio del magnate">
-                        </div>
-                    </div>
-                    <div class="field">
-                        <label class="label">Sinopsis</label>
-                        <div class="control">
-                            <input class="input" type="text" placeholder="Ej: un magnate ha sido encontrado sin vida">
-                        </div>
-                    </div>
-                    <div class="field">
-                        <button class="button is-fullwidth is-info is-outlined is-small">
-                            <span class="icon"><i class="fas fa-upload"></i></span>
-                            <span>Subir Imagen de Portada</span>
-                        </button>
-                    </div>
-                    <div class="field mt-5">
-                        <button class="button is-success is-fullwidth">
-                            <span class="icon"><i class="fas fa-save"></i></span>
-                            <span>Guardar Cambios del Nivel</span>
+    <div id="tab-portada" class="tab-content is-active">
+    <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
+    <div class="columns">
+        <div class="column">
+            <div class="field">
+                <label class="label">Título del Nivel</label>
+                <div class="control">
+                    <input class="input" type="text" id="title">
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Sinopsis</label>
+                <div class="control">
+                    <textarea class="textarea" rows="4" id="sinopsis"></textarea>
+                </div>
+            </div>
+
+            <input type="hidden" id="numbers" value="1">
+            <input type="hidden" id="level_status" value="available">
+            
+            <div class="field">
+                <label class="label">Ruta de la Imagen</label>
+                <div class="control">
+                    <input class="input" type="text" id="image_url" placeholder="Escribe la ruta o pega un link">
+                </div>
+                <p class="help">Si la imagen está en tu carpeta local, usa: img/nombre.png</p>
+            </div>
+
+                     
+            </div>
+    </div>
+</div>
+                <div class="field" style="margin-top: 44px;">
+                        <button class="button is-primary is-fullwidth">
+                            Guardar
                         </button>
                     </div>
                 </div>
@@ -100,7 +127,7 @@
   <script src="../../js/api/users.api.js"></script>
   <script src="../../js/api/gameDragDrop.api.js"></script>
   <script src="../../js/admin.js"></script>
-  <script src="../../js/adminCases.js"></script>
+  <script src="../../js/api/edit-level.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');

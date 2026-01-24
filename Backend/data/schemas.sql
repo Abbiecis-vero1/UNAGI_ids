@@ -11,10 +11,11 @@ CREATE TABLE users (
 
 CREATE TABLE levels(
     id SERIAL PRIMARY KEY,
-    number INT NOT NULL,
+    numbers INT NOT NULL,
     title VARCHAR(150) NOT NULL,
     sinopsis TEXT,
-    image_url VARCHAR(250)
+    image_url VARCHAR(250),
+    level_status VARCHAR(40) DEFAULT 'available'
 );
 
 CREATE TABLE user_levels (
@@ -70,7 +71,7 @@ INSERT INTO users (name, country, birth_date, email, password, role) VALUES
 ('Admin', 'Argentina', '1995-12-09', 'admin@unagi.com', 'admin1234', 'admin'),
 ('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');
 
-INSERT INTO levels (number, title, sinopsis, image_url) VALUES 
+INSERT INTO levels (numbers, title, sinopsis, image_url) VALUES 
 (1, 'Sombras en la Mansión', 'Un magnate ha sido encontrado sin vida en su estudio privado. Nadie entró, nadie salió.', '/assets/levels/mansion_level.jpg');
 
 -- Asumimos que el admin es ID 1 y el nivel es ID 1
@@ -99,4 +100,3 @@ INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, w
 
 -- Interrogatorio para Alfredo (ID 2 en suspects)
 (2, 'Señor, yo solo entré para limpiar la alfombra, el Sr. Blackwood ya estaba dormido.', 'El informe forense dice que murió antes de que usted entrara.', 'Nadie limpia alfombras a medianoche.', 'La alfombra no estaba sucia.');
-

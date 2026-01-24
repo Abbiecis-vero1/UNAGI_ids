@@ -1,12 +1,16 @@
 import express from "express";
 import cors from "cors";
+import { pool } from "./db.js";
+import levelsRouter from "./routes/levels.js";
 import usersRoutes from "./routes/users.js";
 import casesRoutes from "./routes/cases.js";
 import gameDragRoutes from "./routes/gameDrag.js"
-const app = express();
-app.use(express.json());
-app.use(cors());
 
+const app = express();
+
+app.use(cors()); 
+app.use(express.json());
+app.use("/api/levels", levelsRouter);
 app.use("/users", usersRoutes);
 app.use("/cases", casesRoutes);
 app.use("/game-drag", gameDragRoutes);
