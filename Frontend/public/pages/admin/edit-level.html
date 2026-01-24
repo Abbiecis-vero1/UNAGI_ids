@@ -123,27 +123,28 @@
 
         <div id="tab-sospechosos" class="tab-content"> 
             <h2 class="title is-5">Lista de Sospechosos</h2>
-            <div class="table-container">
-                <table class="table is-striped is-narrow is-hoverable is-fullwidth">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>ID Caso</th>
-                                <th>Nombre</th>
-                                <th>Relación</th>
-                                <th>Motivo</th>
-                                <th>Evidencia</th>
-                                <th>Culpable</th>
-                                <th></th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="suspects-table">  
-                        </tbody>
-                </table>  
+            <div class="mb-3">
+                <button class="button is-success is-small" onclick="window.location.href='admin-add-suspect.html'">
+                    + Agregar Sospechoso
+                </button>
             </div>
+            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID Caso</th>
+                        <th>Nombre</th>
+                        <th>Relación</th>
+                        <th>Motivo</th>
+                        <th>Evidencia</th>
+                        <th>Culpable</th>
+                        <th>Editar</th>
+                        <th>Borrar</th>
+                    </tr>
+                </thead>
+                <tbody id="suspects-table"></tbody>
+            </table>        
         </div>
-
 
         <div id="tab-evidencias" class="tab-content">
             <h2 class="title is-5 pb-2">Objetos del Escenario</h2>

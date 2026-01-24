@@ -50,97 +50,75 @@
             <li><a href="../../index.html">Salir</a></li>
         </ul>
     </aside>
-
-    <main class="section has-background-white-ter">
+    
+    <main class="section">
         <div class="level mb-5 mt-5">
             <div class="level-left">
                 <div class="level-item">
-                    <a href="admin-sospechosos.html" class="button is-white mr-3">
+                    <a href="edit-level.html" class="button mr-3">
                         <span class="icon"><i class="fas fa-arrow-left"></i></span>
                     </a>
-                    <h1 class="title is-4 mb-0">Editar Perfil: <span class="has-text-primary" id="display-nombre">Juan Pérez</span></h1>
+                    <h1 class="title is-4 mb-0">Editar Sospechoso</h1>
                 </div>
             </div>
             <div class="level-right">
-                <button class="button is-link" onclick="guardarCambios()">
+                <button class="button is-primary" onclick="document.getElementById('form-edit-suspect').submit()">
                     <span class="icon"><i class="fas fa-save"></i></span>
-                    <span>Guardar Sospechoso</span>
+                    <span>Guardar Cambios</span>
                 </button>
             </div>
         </div>
 
-        <div class="columns">
-            <div class="column is-4">
-                <div class="box">
-                    <label class="label">Fotografía del Sospechoso</label>
-                    <div class="image-preview" id="preview-container">
-                        <i class="fas fa-user-secret fa-4x has-text-grey-lighter"></i>
-                    </div>
-                    <div class="file is-small is-fullwidth has-name is-centered">
-                        <label class="file-label">
-                            <input class="file-input" type="file" name="resume" onchange="previewImage(event)">
-                            <span class="file-cta">
-                                <span class="file-icon"><i class="fas fa-upload"></i></span>
-                                <span class="file-label">Cambiar Foto…</span>
-                            </span>
-                        </label>
-                    </div>
-                    <p class="help is-centered has-text-centered mt-2">Formatos aceptados: JPG, PNG. Tamaño recomendado: 500x500px.</p>
-                </div>
-            </div>
-
-            <div class="column is-8">
-                <div class="box">
-                    <div class="columns is-multiline">
-                        <div class="column is-6">
-                            <div class="field">
-                                <label class="label">Nombre Completo</label>
-                                <div class="control">
-                                    <input class="input" type="text" id="edit-nombre" value="Juan Pérez">
-                                </div>
+        <div class="container is-fluid">
+            <form id="form-edit-suspect" class="box">
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label">Caso ID</label>
+                            <div class="control">
+                                <input class="input" type="number" id="edit-case_id" required>
                             </div>
                         </div>
-                        <div class="column is-6">
-                            <div class="field">
-                                <label class="label">Ocupación / Rol</label>
-                                <div class="control">
-                                    <input class="input" type="text" id="edit-rol" placeholder="Ej: Mayordomo">
-                                </div>
+                        
+                        <div class="field">
+                            <label class="label">Nombre del Sospechoso</label>
+                            <div class="control">
+                                <input class="input" type="text" id="edit-name_suspect" required>
                             </div>
                         </div>
-                        <div class="column is-12">
-                            <div class="field">
-                                <label class="label">Biografía y Coartada</label>
-                                <div class="control">
-                                    <textarea class="textarea" id="edit-bio" rows="6" placeholder="Describe la historia del sospechoso y dónde estaba durante el crimen..."></textarea>
-                                </div>
+                        
+                        <div class="field">
+                            <label class="label">Relación con la Víctima</label>
+                            <div class="control">
+                                <input class="input" type="text" id="edit-relation">
                             </div>
                         </div>
-                        <div class="column is-12">
-                            <div class="field">
-                                <label class="label">¿Es el Culpable?</label>
-                                <div class="control">
-                                    <label class="radio">
-                                        <input type="radio" name="culpable" value="no" checked> Inocente
-                                    </label>
-                                    <label class="radio">
-                                        <input type="radio" name="culpable" value="si"> Culpable
-                                    </label>
-                                </div>
+                        
+                        <div class="field">
+                            <label class="label">Motivo</label>
+                            <div class="control">
+                                <textarea class="textarea" id="edit-motive" rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Evidencia</label>
+                            <div class="control">
+                                <textarea class="textarea" id="edit-evidence_text" rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="edit-is_culprit">
+                                    ¿Es el culpable?
+                                </label>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="box">
-                    <h3 class="title is-5">Notas Internas</h3>
-                    <div class="field">
-                        <div class="control">
-                            <textarea class="textarea is-small has-background-warning-light" placeholder="Notas que solo el administrador puede ver..."></textarea>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
     </main>
 
