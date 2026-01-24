@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrarse</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"> 
-    <link rel="stylesheet" href="../css/registro.css" />
+    <link rel="stylesheet" href="../css/signup.css" />
 </head>
 <body>
     
@@ -58,7 +58,7 @@
 
             <div class="input-group">
                 <label>Repetir contraseña</label>
-                <input type="password" name="confirmPassword" id="confirmPassword" required>
+                <input type="password" name="confirmPassword" minlength="6" id="confirmPassword" required>
             </div>
 
             <button class="btn-create" type="submit">Crear cuenta</button>
@@ -68,9 +68,8 @@
             </p>
 
         </form>
-        <script src="../js/registro.js"></script>
-        <script src="../js/api/singup.api.js"></script>
     </div>
 </div>
+<script src="../js/api/auth.api.js"></script>
 </body>
 </html>

@@ -10,7 +10,6 @@
 /*BODY*/
 
 body {
-    font-family: 'Arial', sans-serif;
     background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
     min-height: 100vh;
     position: relative;
@@ -262,17 +261,4 @@ body::before {
         width: 260px;
         height: 400px;
     }
-}
-/* FOOTER */
-.footer{
-  background-color: #16191b;
-}
-.img-footer {
-    max-height: 80px; 
-    width: auto;      
-    object-fit: contain; 
-}
-#p-footer{
-  color: #ffffff;
-  margin-bottom: 3px;
 }

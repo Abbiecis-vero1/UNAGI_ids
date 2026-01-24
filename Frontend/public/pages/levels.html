@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="../css/niveles.css">   
+    <link rel="stylesheet" href="../css/levels.css">   
 
 </head>
 <body>
@@ -14,7 +14,7 @@
     <header>
         <nav class="navbar" role="navigation" aria-label="main navigation">
                 <div class="navbar-brand">
-                    <a class="navbar-item" href="index.html">
+                    <a class="navbar-item" href="../index.html">
                         <img src="../img/lofk.png" alt="Logo de la Academia" class="logo">
                         <h1 class="titulo-logo">Academia de Detectives</h1> 
                     </a>
@@ -31,19 +31,15 @@
                         Inicio
                     </a>
 
-                    <a class="navbar-item has-text-white" href="niveles.html">
+                    <a class="navbar-item has-text-white" href="levels.html">
                         Niveles
-                    </a>
-
-                    <a class="navbar-item has-text-white" href="perfil.html">
-                        Perfil
                     </a>
 
                 </div>
                     <div class="navbar-end">
                         <div class="navbar-item">
                             <div class="buttons mb-0" id="nav-guest">
-                                <a class="button is-link" href="registro.html">
+                                <a class="button is-link" href="signup.html">
                                     <strong>Sign up</strong>
                                 </a>
                                 <a class="button is-light" href="login.html">
@@ -52,10 +48,10 @@
                             </div>
                             
                             <div class="buttons" id="nav-user" style="display: none;">
-                                <a href="admin.html" id="btnAdmin" class="button is-primary is-light">
+                                <a href="admin/admin.html" id="btnAdmin" class="button is-primary is-light">
                                     <span  >Panel admin</span>
                                 </a>
-                                <a href="perfil.html" class="button is-primary is-light">
+                                <a href="profile.html" class="button is-primary is-light">
                                     <span id="nav-username"></span>
                                 </a>
                                 <button class="button is-danger is-outlined" id="btnLogout">
@@ -91,7 +87,7 @@
                         Aventúrate en un mundo lleno de misterios por resolver.
                     </p>
                     <div class="jugar-btn-container">
-                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
+                        <a class="fas fa-play jugar-btn" href="./game.html">JUGAR</a>
                     </div>
                 </div>
             </div>
@@ -105,7 +101,7 @@
                         Cada paso te acerca a vistas espectaculares.
                     </p>
                     <div class="jugar-btn-container">
-                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
+                        <a class="fas fa-play jugar-btn" href="./game.html">JUGAR</a>
                     </div>
                 </div>
             </div>
@@ -119,7 +115,7 @@
                         La vida marina te espera en cada rincón.
                     </p>
                     <div class="jugar-btn-container">
-                        <a class="fas fa-play jugar-btn" href="./juego.html">JUGAR</a>
+                        <a class="fas fa-play jugar-btn" href="./game.html">JUGAR</a>
                     </div>
                 </div>
             </div>
@@ -137,29 +133,28 @@
             <span class="indicador" onclick="irANivel(2)"></span>
         </div>
     </div>
-
-    <!-- FOOTER -->
-    <footer class="footer">
+    <!--FOOTER-->
+   <footer class="footer">
         <div class="content has-text-centered">
             <div class="columns">
                 <div class="column">
-                    <h4 class="has-text-white">Seguinos</h4>
-                    <p class="has-text-white">@lu</p>
-                    <p class="has-text-white">@cami</p>
-                    <p class="has-text-white">@abbie</p>
-                    <p class="has-text-white">@max</p>
+                    <h4>Seguinos:</h4>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@cami</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@abbie</a><br>
+                    <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@max</a>
+                </div>
+                   <img src="../img/lofk.png" class="img-footer" alt="">
+                <div class="column">
+                    <h4>Inspiraciones:</h4>
+                    <p id="p-footer">Criminal Minds</p>
+                    <p id="p-footer">Law and Order: SUV</p>
+                    <p id="p-footer">Mindhunter</p>
+                    <p id="p-footer">Twin Peaks</p>
                 </div>
                 
                 <div class="column is-narrow">
                     <img src="../img/lofk.png" class="img-footer" alt="Logo">
-                </div>
-                
-                <div class="column">
-                    <h4 class="has-text-white">Inspiraciones</h4>
-                    <p class="has-text-white">Criminal Minds</p>
-                    <p class="has-text-white">Law and Order: SUV</p>
-                    <p class="has-text-white">Mindhunter</p>
-                    <p class="has-text-white">Twin Peaks</p>
                 </div>
                 
                 <div class="column">
@@ -170,10 +165,7 @@
             </div>
         </div>
     </footer>
-
-    <!-- JAVASCRIPT -->
     <script src="../js/niveles.js"></script>
-    <script src="../js/navbar.js"></script>     
-    <script src="../js/main.js"></script>
+    <script src="../js/navbar.js"></script>          
 </body>
 </html>
