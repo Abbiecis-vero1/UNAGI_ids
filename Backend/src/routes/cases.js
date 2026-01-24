@@ -44,7 +44,7 @@ router.post("/", async (req, res) => {
 });
 
 //delete
-router.delete("/:id", async (req, res) => {
+router.delete("/cases/:id", async (req, res) => {
     try {
     const result = await deleteCaseById(req.params.id);
     if (result.rowCount === 0) {

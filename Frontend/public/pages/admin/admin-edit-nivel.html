@@ -122,6 +122,16 @@
             <div class="columns mt-4">
                 <div class="column">
                     <div class="field">
+                         <label class="label">Casos existentes</label>
+                            <div class="control">
+                              <div class="select is-fullwidth">
+                               <select id="cases-select">
+                                  <option value="">Crear nuevo caso</option>
+                              </select>
+                              </div>
+                             </div>
+                        </div>
+                    <div class="field">
                         <label class="label">Víctima</label>
                         <p class="control has-icons-left">
                             <input class="input" id="case-victim" type="text">
@@ -177,8 +187,11 @@
                             <input class="input" id="case-time-to"type="time" value="23:30">
                         </p>
                     </div>
-c                        <button id="save-case" class="button is-primary is-fullwidth">
+                         <button id="save-case" class="button is-primary is-fullwidth">
                             Guardar
+                        </button>
+                        <button id="delete-case" class="button is-danger is-fullwidth">
+                            Borrar caso
                         </button>
                     </div>
                 </div>
