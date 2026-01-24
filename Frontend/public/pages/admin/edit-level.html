@@ -116,29 +116,39 @@
             </div>
         </div>
 
-        <div id="tab-sospechosos" class="tab-content"> 
-            <h2 class="title is-5">Lista de Sospechosos</h2>
-            <div class="mb-3">
-                <button class="button is-success is-small" onclick="window.location.href='admin-add-suspect.html'">
-                    + Agregar Sospechoso
-                </button>
+        <div id="tab-sospechosos" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 class="title is-5" style="margin: 0;">
+                    <i class="fas fa-user-secret" style="margin-right: 10px;"></i>
+                    Lista de Sospechosos
+                </h2>
+                <div>
+                    <button class="button is-success" onclick="window.location.href='admin-add-suspect.html'" 
+                            style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-plus"></i>
+                        Agregar Sospechoso
+                    </button>
+                </div>
             </div>
-            <table class="table is-striped is-narrow is-hoverable is-fullwidth">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>ID Caso</th>
-                        <th>Nombre</th>
-                        <th>Relación</th>
-                        <th>Motivo</th>
-                        <th>Evidencia</th>
-                        <th>Culpable</th>
-                        <th>Editar</th>
-                        <th>Borrar</th>
-                    </tr>
-                </thead>
-                <tbody id="suspects-table"></tbody>
-            </table>        
+
+            <div class="table-container">
+                <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ID Caso</th>
+                            <th>Nombre</th>
+                            <th>Relación</th>
+                            <th>Motivo</th>
+                            <th>Evidencia</th>
+                            <th>Culpable</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="suspects-table"></tbody>
+                </table>  
+            </div>
         </div>
 
         <div id="tab-evidencias" class="tab-content">
