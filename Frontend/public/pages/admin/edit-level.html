@@ -35,7 +35,7 @@
 
   <div id="overlay"></div>
 
-    <aside id="sidebar" class="menu p-4">
+    <aside id="sidebar" class="menu p-4 has-background-scheme-main">
         <p class="menu-label">Admin</p>
         <ul class="menu-list">
             <li><a href="admin.html">General</a></li>
@@ -58,14 +58,6 @@
                 </div>
             </div>
         </div>
-        <div class="level-right">
-            <div class="level-item">
-                <button id="btn-guardar-nivel" class="button is-primary is-medium">
-                    <span class="icon"><i class="fas fa-save"></i></span>
-                    <span>Guardar Cambios</span>
-                </button>
-            </div>
-        </div>
     </div>
 
     <div class="tabs is-boxed mb-0">
@@ -73,48 +65,51 @@
             <li class="is-active" data-tab="tab-portada">
                 <a><span class="icon"><i class="fas fa-image"></i></span> <span>Nivel</span></a>
             </li>
-            
+            <li data-tab="tab-caso">
+                <a><span class="icon"><i class="fas fa-book-dead"></i></span> <span>Caso</span></a>
+            </li>
+            <li data-tab="tab-sospechosos">
+                <a><span class="icon"><i class="fas fa-users"></i></span> <span>Sospechosos</span></a>
+            </li>
+            <li data-tab="tab-evidencias">
+                <a><span class="icon"><i class="fas fa-search"></i></span> <span>Items del juego</span></a>
+            </li>
         </ul>
     </div>
 
     <div class="container is-fluid p-5" style="border-radius: 0 0 6px 6px; border: 1px solid var(--bulma-border);">
         
-    <div id="tab-portada" class="tab-content is-active">
-    <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
-    <div class="columns">
-        <div class="column">
-            <div class="field">
-                <label class="label">Título del Nivel</label>
-                <div class="control">
-                    <input class="input" type="text" id="title">
-                </div>
-            </div>
+        <div id="tab-portada" class="tab-content is-active">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid #eee;">Información visual</h2>
+            <div class="columns">
+                <div class="column">
+                    <div class="field">
+                        <label class="label">Título del Nivel</label>
+                        <div class="control">
+                            <input class="input" type="text" id="title">
+                        </div>
+                    </div>
 
-            <div class="field">
-                <label class="label">Sinopsis</label>
-                <div class="control">
-                    <textarea class="textarea" rows="4" id="sinopsis"></textarea>
-                </div>
-            </div>
+                    <div class="field">
+                        <label class="label">Sinopsis</label>
+                        <div class="control">
+                            <textarea class="textarea" rows="4" id="sinopsis"></textarea>
+                        </div>
+                    </div>
 
-            <input type="hidden" id="numbers" value="1">
-            <input type="hidden" id="level_status" value="available">
-            
-            <div class="field">
-                <label class="label">Ruta de la Imagen</label>
-                <div class="control">
-                    <input class="input" type="text" id="image_url" placeholder="Escribe la ruta o pega un link">
-                </div>
-                <p class="help">Si la imagen está en tu carpeta local, usa: img/nombre.png</p>
-            </div>
-
-                     
-            </div>
-    </div>
-</div>
-                <div class="field" style="margin-top: 44px;">
-                        <button class="button is-primary is-fullwidth">
-                            Guardar
+                    <input type="hidden" id="numbers" value="1">
+                    <input type="hidden" id="level_status" value="available">
+                    
+                    <div class="field">
+                        <label class="label">Ruta de la Imagen</label>
+                        <div class="control">
+                            <input class="input" type="text" id="image_url" placeholder="Escribe la ruta o pega un link">
+                        </div>
+                        <p class="help">Si la imagen está en tu carpeta local, usa: img/nombre.png</p>
+                    </div>             
+                    <div class="field" style="margin-top: 44px;">
+                        <button id="btn-guardar-nivel" class="button is-primary is-fullwidth">
+                            <span>Guardar Cambios</span>
                         </button>
                     </div>
                 </div>
@@ -191,6 +186,130 @@
             </form>
         </div>
 
+        <div id="tab-caso" class="tab-content">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid var(--bulma-border);;">Configuración del Crimen</h2>
+            <div class="columns mt-4">
+                <div class="column">
+                    <div class="field">
+                         <label class="label">Casos existentes</label>
+                            <div class="control">
+                              <div class="select is-fullwidth">
+                               <select id="cases-select">
+                                  <option value="">Crear nuevo caso</option>
+                              </select>
+                              </div>
+                             </div>
+                        </div>
+                    <div class="field">
+                        <label class="label">Víctima</label>
+                        <p class="control has-icons-left">
+                            <input class="input" id="case-victim" type="text">
+                            <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label class="label">Escena</label>
+                        <p class="control has-icons-left">
+                            <input class="input" id="case-scene" type="text">
+                            <span class="icon is-small is-left"><i class="fas fa-map-marker-alt"></i></span>
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label class="label">Elemento peculiar</label>
+                        <p class="control has-icons-left">
+                            <input class="input" id="case-peculiar" type="text">
+                            <span class="icon is-small is-left"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        </p>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Causa de Muerte</label>
+                        <p class="control has-icons-left">
+                            <input class="input" id="case-cause" type="text">
+                            <span class="icon is-small is-left"><i class="fa-solid fa-skull"></i></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="column">         
+                    <div class="field">
+                        <label class="label">Código Keypad (Puzzle)</label>
+                        <div class="field has-addons">
+                            <p class="control">
+                                <a class="button is-static">PIN</a>
+                            </p>
+                            <p class="control is-expanded">
+                                <input class="input has-text-weight-bold" id="case-puzzle-code" type="number" placeholder="1234" style="letter-spacing: 3px;">
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Hora del crimen-desde</label>
+                        <p class="control is-expanded has-icons-left">
+                            <input class="input" id="case-time-from" type="time" value="22:00">
+                        </p>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Hora del crimen-hasta</label>
+                        <p class="control is-expanded has-icons-left">
+                            <input class="input" id="case-time-to"type="time" value="23:30">
+                        </p>
+                    </div>
+                         <button id="save-case" class="button is-primary is-fullwidth">
+                            Guardar
+                        </button>
+                        <button id="delete-case" class="button is-danger is-fullwidth">
+                            Borrar caso
+                        </button>
+                    </div>
+                </div>
+        </div>
+
+        <div id="tab-evidencias" class="tab-content">
+            <h2 class="title is-5 pb-2">Objetos del Escenario</h2>
+            <p class="subtitle is-6 mb-4 has-text-grey">Arrastrar y Soltar: Configura la clasificación correcta.</p>
+
+            <form id="form-create-items">
+                <table class="table is-fullwidth is-hoverable is-striped">
+                <thead>
+                    <tr>
+                        <th>Caso id</th>
+                        <th>Id</th>
+                        <th>Evidencia encontrada</th>
+                        <th>Clasificación</th>
+                        <th class="has-text-right">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="table-dragdrop">
+            
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>#</td>
+                        <td><span class="is-light">Nuevo</span></td> <td>
+                            <input id="description" class="input is-small" type="text" placeholder="Escribe la evidencia..." required>
+                        </td>
+                        <td>
+                            <div class="select is-small is-fullwidth">
+                                <select id="correct_category">
+                                    <option value="Método">Método</option>
+                                    <option value="Oportunidad">Oportunidad</option>
+                                    <option value="Motivo">Motivo</option>
+                                </select>
+                            </div>
+                        </td>
+                        
+                        <td class="has-text-right">
+                            <button class="button is-small is-success" type="submit">
+                                <span class="icon is-small"><i class="fas fa-plus"></i></span>
+                            </button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+            </form>
+        </div>
     </div>
 </main>
 
@@ -200,6 +319,7 @@
   <script src="../../js/admin.js"></script>
   <script src="../../js/api/suspects.api.js"></script>
   <script src="../../js/api/edit-level.js"></script>
+  <script src="../../js/adminCases.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');

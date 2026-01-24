@@ -82,7 +82,7 @@ export const updateCaseById = (
       cause_of_death = $5,
       peculiar_element = $6,
       time_of_death_from = $7,
-      time_of_death_to = $8,
+      time_of_death_to = $8
     WHERE id = $9
     RETURNING *;
   `;
