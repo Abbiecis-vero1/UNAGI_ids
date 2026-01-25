@@ -1,96 +1,37 @@
-/* Para la lista de sospechosos: */
-.card-sospechosos {
-    background: white;
-    padding: 20px;
-    border-radius: 0 0 8px 8px;
+.box{
+    box-shadow: none;
+    border: 0.2px solid #373737;
 }
 
-.header-tabla {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+.subtitle {
+    color: #94a3b8 !important;
 }
 
-.titulo-seccion {
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
-    margin: 0;
+.box {
+    border: 1px solid var(--bulma-border);;
 }
 
-/* Botón Agregar */
-.btn-agregar {
-    background-color: #00cba9;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
+.buttons {
+    border-top: 1px solid var(--bulma-border);;
 }
 
-.btn-agregar:hover { background-color: #00b395; }
-
-.tabla-minimalista {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.tabla-minimalista th {
-    background-color: #fcfcfc;
-    color: #888;
-    font-size: 13px;
-    text-transform: uppercase;
-    padding: 12px;
-    border-bottom: 2px solid #f0f0f0;
-    text-align: left;
-}
-
-.tabla-minimalista td {
-    padding: 15px 12px;
-    border-bottom: 1px solid #f5f5f5;
-    color: #444;
-    font-size: 14px;
-}
-
-
-.texto-truncado {
-    max-width: 180px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dot {
-    height: 10px;
-    width: 10px;
+.icon {
+    background-color: #1e293b;
     border-radius: 50%;
-    display: inline-block;
+    padding: 10px;
 }
-.verde { background-color: #4caf50; }
-.rojo { background-color: #f44336; }
 
-/* Iconos de Acción */
-.btn-icon {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    margin-right: 8px;
-    transition: 0.2s;
+.button.is-info:hover {
+    background-color: #2b87ea;
 }
-.btn-icon.edit { color: #3498db; }
-.btn-icon.delete { color: #e74c3c; }
-.btn-icon:hover { transform: scale(1.2); }
 
-/* ---------------------- */
-#form-container {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease-out;
+.button.is-danger.is-outlined {
+    color: #f87171;
+    border-color: #f87171;
 }
-.is-active-form {
-    max-height: 800px !important; /* Altura suficiente para el form */
+
+@media (max-width: 768px) {
+    .box {
+        margin: 0 10px;
+    }
 }

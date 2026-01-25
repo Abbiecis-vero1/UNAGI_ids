@@ -83,3 +83,9 @@
     display: none !important;
   }
 }
+
+.input-group label {
+    font-size: 14px;
+    color: #000000;
+    margin-bottom: 4px;
+}

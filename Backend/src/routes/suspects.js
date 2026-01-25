@@ -31,7 +31,7 @@ router.post("/case/:case_id", async (req, res) => {
         const { case_id } = req.params;
         const { name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
 
-        if(!name_suspect || !relation || !motive || !evidence_text){
+        if(!case_id || !name_suspect || !relation || !motive || !evidence_text){
             return res.status(400).json({ error: "Faltan campos obligatorios de texto"});
         }
 

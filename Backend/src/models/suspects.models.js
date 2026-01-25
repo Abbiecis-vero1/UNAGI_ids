@@ -1,8 +1,8 @@
 import { pool } from "../db.js";
 
-export async function getAllSuspectsByCase() {
+export async function getAllSuspectsByCase(case_id) {
     try {
-        const result = await pool.query("SELECT * FROM suspects");
+        const result = await pool.query("SELECT * FROM suspects WHERE case_id = $1 ORDER BY id DESC", [case_id]);
         return result.rows;
     } catch (error) {
         console.error("Error en DB:", error);

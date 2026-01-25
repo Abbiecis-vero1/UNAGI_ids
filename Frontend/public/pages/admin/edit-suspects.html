@@ -9,26 +9,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="../../css/admin.css">
 
-    <style>
-        .image-preview {
-            width: 100%;
-            max-width: 250px;
-            height: 250px;
-            border: 2px dashed #dbdbdb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            overflow: hidden;
-            background-color: #fafafa;
-        }
-        .image-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-    </style>
 </head>
 <body>
 
@@ -46,7 +26,6 @@
             <li><a href="admin.html">General</a></li>
             <li><a href="admin-users.html">Usuarios</a></li>
             <li><a href="admin-nivel.html">Niveles</a></li>
-            <li><a href="admin-sospechosos.html" class="is-active">Sospechosos</a></li>
             <li><a href="../../index.html">Salir</a></li>
         </ul>
     </aside>
@@ -55,7 +34,7 @@
         <div class="level mb-5 mt-5">
             <div class="level-left">
                 <div class="level-item">
-                    <a href="edit-level.html" class="button mr-3">
+                    <a href="edit-level.html#tab-sospechosos" class="button mr-3">
                         <span class="icon"><i class="fas fa-arrow-left"></i></span>
                     </a>
                     <h1 class="title is-4 mb-0">Editar Sospechoso</h1>
@@ -109,11 +88,14 @@
                         </div>
                         
                         <div class="field">
+                            <label class="label">¿Es culpable? *</label>
                             <div class="control">
-                                <label class="checkbox">
-                                    <input type="checkbox" id="edit-is_culprit">
-                                    ¿Es el culpable?
-                                </label>
+                                <div class="select is-fullwidth">
+                                    <select id="add-is_culprit" required>
+                                        <option value="false">No</option>
+                                        <option value="true">Sí</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -121,31 +103,10 @@
             </form>
         </div>
     </main>
-
+    
+    <script src="../../js/admin.js"></script>
     <script src="../../js/api/users.api.js"></script>
     <script src="../../js/api/suspects.js"></script>
-    <script>
-        // Función para previsualizar la imagen cargada
-        function previewImage(event) {
-            const reader = new FileReader();
-            reader.onload = function() {
-                const output = document.getElementById('preview-container');
-                output.innerHTML = `<img src="${reader.result}" />`;
-            };
-            reader.readAsDataURL(event.target.files[0]);
-        }
 
-        function guardarCambios() {
-            const nombre = document.getElementById('edit-nombre').value;
-            // Aquí llamarías a tu API
-            alert("Los datos de " + nombre + " se han actualizado correctamente.");
-            window.location.href = "admin-sospechosos.html";
-        }
-
-        // Actualizar el título en tiempo real mientras escribes
-        document.getElementById('edit-nombre').addEventListener('input', (e) => {
-            document.getElementById('display-nombre').innerText = e.target.value || "Nuevo Sospechoso";
-        });
-    </script>
 </body>
 </html>
