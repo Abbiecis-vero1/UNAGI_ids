@@ -50,7 +50,7 @@ async function viewAllSuspects() {
 // Prepara edicion
 function prepareEditSuspect(suspectId) {
     localStorage.setItem("suspectEditID", suspectId);
-    window.location.href = "../admin/admin-edit-suspects.html"; // Ajusta esta ruta según tu estructura
+    window.location.href = "../admin/edit-suspects.html";
 }
 
 // edicion
@@ -119,7 +119,7 @@ async function handleEditSuspectSubmit(e) {
         if (response.ok) {
             alert("✅ Sospechoso actualizado correctamente");
             localStorage.removeItem("suspectEditID");
-            window.location.href = "edit-level.html"; // Ajusta esta ruta
+            window.location.href = "edit-level.html";
         } else {
             alert("❌ Error al actualizar el sospechoso");
         }

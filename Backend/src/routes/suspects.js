@@ -69,17 +69,31 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-
-router.delete("/:id", async(req, res) =>{
+router.delete("/:id", async (req, res) => {
     try{
-        const suspect = await deleteSuspect(id);
-        if(!suspect){
-            return res.status(404).json({ error: "no se puedo eliminar el sospechoso id: " + req.params.id});
+        const { id } = req.params;
+        console.log("Eliminando sospechoso id:", id);
+        
+        const result = await deleteSuspect(id);
+        if(!result){
+            return res.status(404).json({ 
+                error: "No se pudo eliminar el sospechoso",
+                id: id 
+            });
         }
-        res.json({ message: "Sospechoso eliminado", id: suspect });
+        
+        console.log("Sospechoso eliminado id:", result);
+        res.json({ 
+            message: "Sospechoso eliminado correctamente", 
+            id: result 
+        });
     } catch(error){
-        console.log(error);
-        res.status(500).json({ error: "Error eliminando sospechoso" });      
+        console.error("Error DELETE /:id:", error);
+        res.status(500).json({ 
+            error: "Error eliminando sospechoso",
+            details: error.message 
+        });      
     }
-})
+});
+
 export default router;
