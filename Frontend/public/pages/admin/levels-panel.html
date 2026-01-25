@@ -22,55 +22,47 @@
 
   <div id="overlay"></div>
 
-  <aside id="sidebar" class="menu p-4">
+  <aside id="sidebar" class="menu p-4 has-background-scheme-main">
     <p class="menu-label">Admin</p>
     <ul class="menu-list">
       <li><a href="admin.html">General</a></li>
-      <li><a href="admin-users.html">Usuarios</a></li>
-      <li><a href="admin-nivel.html" class="is-active">Niveles</a></li>
+      <li><a href="users-panel.html">Usuarios</a></li>
+      <li><a href="levels-panel.html" class="is-active">Niveles</a></li>
       <li><a href="../../index.html">Salir</a></li>
     </ul>
   </aside>
 
   <main class="section">
     <h1 class="title mt-4 is-4">Panel de control de niveles</h1>
+    
+    <div class="mb-4">
+        <a href="admin-add-nivel.html" class="button is-success">
+            + Agregar Nuevo Nivel
+        </a>
+    </div>
+
     <div class="table-container">
-        <table class="table is-striped is-narrow is-hoverable is-fullwidth">
+      <table class="table is-striped is-narrow is-hoverable is-fullwidth">
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Nro. Nivel</th>
-                <th>Titulo</th>
-                <th>Url</th>
-                <th></th>
-                <th></th>
+                <th>N°</th>
+                <th>Título</th>
+                <th>URL Imagen</th>
+                <th>Editar</th>
+                <th>Borrar</th>
             </tr>
         </thead>
-        <tbody id="leves-table">
-            <tr>
-                <td>1</td>
-                <td>1</td>
-                <td>El asesino del tren</td>
-                <td>https//:img/Fondo.png</td>
-                
-                <td>
-                    <button class="button is-info is-small">
-                        <a href="admin-edit-nivel.html">editar</a>
-                        <!--<button class="button is-info is-small" onclick="editLevel(${level.id})">
-                          Abbie despues borra el <a> y hacelo con onclick-->
-                    </button>
-                </td>
-
-                <td>
-                    <button class="button is-danger is-small" onclick="prepararBorrado(this)" data-user-id="${user.id}">
-                        Borrar
-                    </button>
-                </td>
-            </tr>
+        <tbody id="levels-table">
         </tbody>
-    </table>
+      </table>
     </div>
   </main>
+
+  <script src="../../js/api/levels.api.js"></script>
   <script src="../../js/admin.js"></script>
+  <script src="../../js/niveles.js"></script>
+  
 </body>
 </html>
+

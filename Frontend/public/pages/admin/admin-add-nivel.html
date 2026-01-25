@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Nuevo Nivel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+
+  <style>
+      .tab-content { display: none; }
+      .tab-content.is-active { display: block; animation: fadeIn 0.3s; }
+
+      @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(5px); }
+          to { opacity: 1; transform: translateY(0); }
+      }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar is-fixed-top has-shadow" role="navigation">
+    <div class="navbar-brand">
+      <a id="nav-burger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+      <a class="navbar-item has-text-weight-bold" href="levels-panel.html">
+        PANEL DE CONTROL
+      </a>
+    </div>
+  </nav>
+
+  <div id="overlay"></div>
+
+    <aside id="sidebar" class="menu p-4 has-background-scheme-main">
+        <p class="menu-label">Admin</p>
+        <ul class="menu-list">
+            <li><a href="admin.html">General</a></li>
+            <li><a href="users-panel.html">Usuarios</a></li>
+            <li><a href="levels-panel.html" class="is-active">Niveles</a></li>
+            <li><a href="../../index.html">Salir</a></li>
+        </ul>
+    </aside>
+
+  <main class="section">
+    
+    <div class="level mb-5 mt-5">
+        <div class="level-left">
+            <div class="level-item">
+                <a href="levels-panel.html" class="button mr-3">
+                    <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                </a>
+                <div>
+                    <h1 class="title is-4 mb-0">Nuevo Nivel</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs is-boxed mb-0">
+        <ul>
+            <li class="is-active" data-tab="tab-portada">
+                <a><span class="icon"><i class="fas fa-image"></i></span> <span>Nivel</span></a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container is-fluid p-5" style="border-radius: 0 0 6px 6px; border: 1px solid var(--bulma-border);">
+        
+        <div id="tab-portada" class="tab-content is-active">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid var(--bulma-border);">Información visual</h2>
+            <div class="columns">
+                <div class="column">
+                    <div class="field">
+                        <label class="label">Título del Nivel</label>
+                        <div class="control">
+                            <input class="input" type="text" id="title">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Sinopsis</label>
+                        <div class="control">
+                            <textarea class="textarea" rows="4" id="sinopsis"></textarea>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="numbers" value="1">
+                    <input type="hidden" id="level_status" value="available">
+                    
+                    <div class="field">
+                        <label class="label">Ruta de la Imagen</label>
+                        <div class="control">
+                            <input class="input" type="text" id="image_url" placeholder="img/nombre.png">
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-top: 44px;">
+                        <button id="btn-guardar-nivel" class="button is-primary is-fullwidth">
+                            <span>Guardar Nivel</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </main>
+
+  <script src="../../js/api/users.api.js"></script>
+  <script src="../../js/api/gameDragDrop.api.js"></script>
+  <script src="../../js/admin.js"></script>
+  <script src="../../js/niveles.js"></script>
+  <script src="../../js/api/add-level.js"></script>
+  <script src="../../js/adminCases.js"></script>
+  <script>
+    const tabs = document.querySelectorAll('.tabs li');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('is-active'));
+            tabContents.forEach(tc => tc.classList.remove('is-active'));
+            tab.classList.add('is-active');
+            const target = tab.dataset.tab;
+            document.getElementById(target).classList.add('is-active');
+        });
+    });
+  </script>
+</body>
+</html>
