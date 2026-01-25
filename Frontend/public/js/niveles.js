@@ -1,15 +1,73 @@
 let nivelActual = 0;
-const totalNiveles = 4; 
 
-function moverCarrusel(direccion) {
-    const carrusel = document.getElementById('carrusel');
-    const niveles = carrusel.querySelectorAll('.nivel');
-    
+async function mostrarNiveles() {
+    try {
+        const response = await fetch(levelsBackendURL);
+        const data = await response.json();
+
+        const niveles = Array.isArray(data) ? data : (data.data || data.levels || []);
+
+        if (!Array.isArray(niveles) || niveles.length === 0) return;
+
+        const carrusel = document.getElementById("carrusel");
+        const indicadoresContainer = document.querySelector(".indicadores");
+        
+        if (!carrusel || !indicadoresContainer) return;
+
+        carrusel.innerHTML = ""; 
+        indicadoresContainer.innerHTML = "";
+
+        niveles.forEach((level, index) => {
+            const nivelDiv = document.createElement("div");
+            nivelDiv.className = "nivel";
+            
+            let urlFinal = level.image_url || 'img/default.png';
+            if (!urlFinal.startsWith('http') && !urlFinal.startsWith('..')) {
+                urlFinal = '../' + urlFinal;
+            }
+
+            nivelDiv.style.backgroundImage = `url('${urlFinal}')`;
+
+            const contentDiv = document.createElement("div");
+            contentDiv.className = "nivel-content";
+            contentDiv.innerHTML = `
+                <h3 class="nivel-titulo">${level.title}</h3>
+                <p class="nivel-descripcion">${level.sinopsis}</p>
+                <div class="jugar-btn-container">
+                    <a class="fas fa-play jugar-btn" href="./game.html?id=${level.id}"> JUGAR</a>
+                </div>
+            `;
+
+            nivelDiv.appendChild(contentDiv);
+            carrusel.appendChild(nivelDiv);
+
+            const indicador = document.createElement("span");
+            indicador.className = `indicador ${index === 0 ? 'activo' : ''}`;
+            indicador.onclick = () => window.irANivel(index); 
+            indicadoresContainer.appendChild(indicador);
+        });
+
+        inicializarComportamientoCarrusel();
+        
+    } catch (error) {
+        console.error("Error al cargar niveles:", error);
+    }
+}
+
+window.moverCarrusel = function(direccion) {
+    const niveles = document.querySelectorAll('.nivel');
+    if (niveles.length === 0) return;
+
     nivelActual += direccion;
-    
-    if (nivelActual < 0) nivelActual = totalNiveles - 1;
-    if (nivelActual >= totalNiveles) nivelActual = 0;
-    
+    if (nivelActual < 0) nivelActual = niveles.length - 1;
+    if (nivelActual >= niveles.length) nivelActual = 0;
+
+    window.irANivel(nivelActual);
+}
+
+window.irANivel = function(index) {
+    nivelActual = index;
+    const niveles = document.querySelectorAll('.nivel');
     if (niveles[nivelActual]) {
         niveles[nivelActual].scrollIntoView({
             behavior: 'smooth',
@@ -20,22 +78,40 @@ function moverCarrusel(direccion) {
     actualizarIndicadores();
 }
 
-function irANivel(nivel) {
-    nivelActual = nivel;
-    const carrusel = document.getElementById('carrusel');
-    const niveles = carrusel.querySelectorAll('.nivel');
-    if (niveles[nivelActual]) {
-        niveles[nivelActual].scrollIntoView({ behavior: 'smooth', inline: 'center' });
-    }
-    actualizarIndicadores();
-}
-
 function actualizarIndicadores() {
-    document.querySelectorAll('.indicador').forEach((ind, i) => {
-        ind.classList.toggle('activo', i === nivelActual);
+    const indicadores = document.querySelectorAll('.indicador');
+    if (indicadores.length === 0) return;
+
+    indicadores.forEach((ind, index) => {
+        index === nivelActual ? ind.classList.add('activo') : ind.classList.remove('activo');
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    actualizarIndicadores();
-});
+function inicializarComportamientoCarrusel() {
+    const carrusel = document.getElementById('carrusel');
+    if (!carrusel) return;
+    
+    carrusel.style.overflowX = 'auto';
+    carrusel.addEventListener('scroll', () => {
+        const niveles = document.querySelectorAll('.nivel');
+        niveles.forEach((nivel, index) => {
+            const rect = nivel.getBoundingClientRect();
+            if (rect.left >= 0 && rect.left < window.innerWidth / 2) {
+                nivelActual = index;
+                actualizarIndicadores();
+            }
+        });
+    });
+}
+
+const heroNivel0 = document.querySelector('.nivel0');
+
+if (heroNivel0) {
+    heroNivel0.style.cursor = "pointer";
+
+    heroNivel0.onclick = function() {
+        window.location.href = "./game.html?id=1"; 
+    };
+}
+
+document.addEventListener("DOMContentLoaded", mostrarNiveles);

@@ -1,7 +1,7 @@
-(() => { // <--- INICIO DE LA CÁPSULA
+(() => { 
   const API_URL = "http://localhost:3000/cases";
   let currentCaseId = null;
-  const levelId = 1; // Ahora este levelId es privado de este archivo
+  const levelId = 1;
 
   const casesSelect = document.getElementById("cases-select");
   const btnSave = document.getElementById("save-case");
@@ -67,7 +67,7 @@
     e.preventDefault();
 
     const data = {
-      level_id: levelId, // Usa la variable local
+      level_id: levelId, 
       puzzle_code: puzzleInput.value,
       victim: victimInput.value,
       scene: sceneInput.value,
@@ -130,4 +130,4 @@
 
   loadCases();
 
-})(); // <--- FIN DE LA CÁPSULA
+})(); 
