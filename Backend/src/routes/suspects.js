@@ -32,7 +32,7 @@ router.post("/case/:case_id", async (req, res) => {
         const { name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
 
         if(!case_id || !name_suspect || !relation || !motive || !evidence_text){
-            return res.status(400).json({ error: "Faltan campos obligatorios de texto"});
+            return res.status(400).json({ error: "Faltan campos obligatorios"});
         }
 
         const newSuspect = await createSuspect(case_id, {
@@ -53,19 +53,59 @@ router.post("/case/:case_id", async (req, res) => {
 
 
 
-router.put("/:id", async (req, res) => {
-    try{
-        const { id } = req.params;
-        const { case_id, name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
+// router.put("/:id", async (req, res) => {
+//     try{
+//         const { id } = req.params;
+//         const { case_id, name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
 
-        const suspect = await updateSuspect(id, case_id, name_suspect, relation, motive, evidence_text, is_culprit);
-        if (!suspect) {
-            return res.status(404).json({ message: "Sospechoso no encontrado" });
+//         const suspect = await updateSuspect(id, case_id, name_suspect, relation, motive, evidence_text, is_culprit);
+//         if (!suspect) {
+//             return res.status(404).json({ message: "Sospechoso no encontrado" });
+//         }
+//         res.json(suspect);
+//     } catch(error){
+//         console.log(error);
+//         res.status(500).json({ error: "Error actualizando sospechoso" });
+//     }
+// });
+router.put("/:id", async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { case_id, name, relation, motive, evidence_text, is_culprit } = req.body;
+
+        // Validar que el nombre no esté vacío
+        if (!name || name.trim() === '') {
+            return res.status(400).json({ 
+                error: "Nombre requerido",
+                message: "El nombre del sospechoso es obligatorio" 
+            });
         }
+
+        // Llamar a la función de actualización
+        const suspect = await updateSuspect(
+            id, 
+            parseInt(case_id) || 1,
+            name.trim(),
+            relation || null,
+            motive || null,
+            evidence_text || null,
+            is_culprit === true || is_culprit === 'true' || is_culprit === 1
+        );
+
+        if (!suspect) {
+            return res.status(404).json({ 
+                message: "Sospechoso no encontrado"
+            });
+        }
+
         res.json(suspect);
-    } catch(error){
-        console.log(error);
-        res.status(500).json({ error: "Error actualizando sospechoso" });
+        
+    } catch (error) {
+        console.error("Error actualizando sospechoso:", error.message);
+        res.status(500).json({ 
+            error: "Error actualizando sospechoso",
+            details: error.message 
+        });
     }
 });
 

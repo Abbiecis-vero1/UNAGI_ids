@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Editar Sospechoso</title>
     
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="../../css/admin.css">
+    
+</head>
 
 </head>
 <body>
@@ -20,7 +22,7 @@
 
     <div id="overlay"></div>
 
-    <aside id="sidebar" class="menu has-background-white p-4">
+    <aside id="sidebar" class="menu has-background-scheme-main p-4">
         <p class="menu-label">Admin</p>
         <ul class="menu-list">
             <li><a href="admin.html">General</a></li>
@@ -29,7 +31,6 @@
             <li><a href="../../index.html">Salir</a></li>
         </ul>
     </aside>
-    
     <main class="section">
         <div class="level mb-5 mt-5">
             <div class="level-left">
@@ -40,8 +41,9 @@
                     <h1 class="title is-4 mb-0">Editar Sospechoso</h1>
                 </div>
             </div>
+
             <div class="level-right">
-                <button class="button is-primary" onclick="document.getElementById('form-edit-suspect').submit()">
+                <button type="submit" class="button is-primary" form="form-edit-suspect">
                     <span class="icon"><i class="fas fa-save"></i></span>
                     <span>Guardar Cambios</span>
                 </button>
@@ -53,14 +55,14 @@
                 <div class="columns">
                     <div class="column">
                         <div class="field">
-                            <label class="label">Caso ID</label>
+                            <label class="label">ID Caso *</label>
                             <div class="control">
-                                <input class="input" type="number" id="edit-case_id" required>
-                            </div>
+                                <input class="input" type="number" id="edit-case_id" required min="1" step="1" placeholder="Ej: 101">
+                            </div> <!--cambie add-case_id por edit-case_id-->
                         </div>
                         
                         <div class="field">
-                            <label class="label">Nombre del Sospechoso</label>
+                            <label class="label">Nombre del Sospechoso *</label>
                             <div class="control">
                                 <input class="input" type="text" id="edit-name_suspect" required>
                             </div>
@@ -91,7 +93,7 @@
                             <label class="label">¿Es culpable? *</label>
                             <div class="control">
                                 <div class="select is-fullwidth">
-                                    <select id="add-is_culprit" required>
+                                    <select id="edit-is_culprit" required> <!--antes estaba add-is_culprit-->
                                         <option value="false">No</option>
                                         <option value="true">Sí</option>
                                     </select>
@@ -102,11 +104,12 @@
                 </div>
             </form>
         </div>
+
     </main>
     
     <script src="../../js/admin.js"></script>
     <script src="../../js/api/users.api.js"></script>
-    <script src="../../js/api/suspects.js"></script>
+    <script src="../../js/api/suspects.api.js"></script>
 
 </body>
 </html>

@@ -1,4 +1,4 @@
-var levelsBackendURL = 'http://localhost:3000git/levels';
+var levelsBackendURL = 'http://localhost:3000/levels';
 let nivelActual = 0;
 
 async function mostrarNiveles() {

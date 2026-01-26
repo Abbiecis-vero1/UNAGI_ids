@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Agregar Sospechoso</title>
     
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="../../css/admin.css">
-    <link rel="stylesheet" href="../css/bulma.css">
 
 </head>
 <body>
-
     <nav class="navbar is-fixed-top has-shadow">
         <div class="navbar-brand">
             <a class="navbar-item has-text-weight-bold" href="admin-dashboard.html">PANEL DE CONTROL</a>
@@ -21,7 +19,7 @@
 
     <div id="overlay"></div>
 
-    <aside id="sidebar" class="menu has-background-white p-4">
+    <aside id="sidebar" class="menu has-background-scheme-main p-4">
         <p class="menu-label">Admin</p>
         <ul class="menu-list">
             <li><a href="admin.html">General</a></li>
@@ -42,7 +40,7 @@
                 </div>
             </div>
             <div class="level-right">
-                <button class="button is-primary" onclick="crearSospechoso()">
+                <button class="button is-primary" id="btn-crear-sospechoso" type="button">
                     <span class="icon"><i class="fas fa-plus-circle"></i></span>
                     <span>Crear Sospechoso</span>
                 </button>
@@ -54,9 +52,9 @@
                 <div class="columns">
                     <div class="column">
                         <div class="field">
-                            <label class="label">Caso ID *</label>
+                            <label class="label">ID Caso *</label>
                             <div class="control">
-                                <input class="input" type="number" id="add-case_id" required placeholder="Ej: 101">
+                                <input class="input" type="number" id="add-case_id" required min="1" step="1" placeholder="Ej: 101">
                             </div>
                         </div>
                         
@@ -94,23 +92,15 @@
                                 <textarea class="textarea" id="add-evidence_text" rows="3" placeholder="Evidencia encontrada contra el sospechoso"></textarea>
                             </div>
                         </div>
-                        
+
                         <div class="field">
-                            <label class="label">Alibí</label>
+                            <label class="label">¿Es culpable? *</label>
                             <div class="control">
-                                <textarea class="textarea" id="add-alibi" rows="2" placeholder="Alibí del sospechoso (si existe)"></textarea>
-                            </div>
-                        </div>
-                        
-                        <div class="columns">
-                            <div class="column">
-                                <div class="field">
-                                    <div class="control">
-                                        <label class="checkbox">
-                                            <input type="checkbox" id="add-is_culprit">
-                                            ¿Es el culpable?
-                                        </label>
-                                    </div>
+                                <div class="select is-fullwidth">
+                                    <select id="add-is_culprit" required>
+                                        <option value="false">No</option>
+                                        <option value="true">Sí</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
