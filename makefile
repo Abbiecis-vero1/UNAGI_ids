@@ -1,4 +1,4 @@
-.PHONY:  install db run-backend run-frontend run-all stop
+.PHONY: install db run-backend run-frontend run-all stop clean
 
 install:
 	cd Backend && npm install
