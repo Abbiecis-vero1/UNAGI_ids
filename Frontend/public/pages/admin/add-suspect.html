@@ -54,7 +54,11 @@
                         <div class="field">
                             <label class="label">ID Caso *</label>
                             <div class="control">
-                                <input class="input" type="number" id="add-case_id" required min="1" step="1" placeholder="Ej: 101">
+                                <div class="select is-fullwidth">
+                                    <select id="add-case_id" required>
+                                        <option value="">Cargando casos...</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         
@@ -69,13 +73,6 @@
                             <label class="label">Relación con la Víctima</label>
                             <div class="control">
                                 <input class="input" type="text" id="add-relation" placeholder="Ej: Vecino, Colega, Familiar">
-                            </div>
-                        </div>
-                        
-                        <div class="field">
-                            <label class="label">Descripción</label>
-                            <div class="control">
-                                <textarea class="textarea" id="add-description" rows="3" placeholder="Descripción física o características del sospechoso"></textarea>
                             </div>
                         </div>
                         

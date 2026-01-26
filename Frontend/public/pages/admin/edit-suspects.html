@@ -57,8 +57,12 @@
                         <div class="field">
                             <label class="label">ID Caso *</label>
                             <div class="control">
-                                <input class="input" type="number" id="edit-case_id" required min="1" step="1" placeholder="Ej: 101">
-                            </div> <!--cambie add-case_id por edit-case_id-->
+                                <div class="select is-fullwidth">
+                                    <select id="edit-case_id" required>
+                                        <option value="">Cargando casos...</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                         
                         <div class="field">
