@@ -38,11 +38,10 @@ async function viewAllSuspects() {
         table.innerHTML = "";
 
         data.forEach(suspect => {
-            const row = document.createElement("tr");
+            const row = document.createElement("tr");//<td>${suspect.case_id}</td> lo saque pq hay q quitarlo de la lista y otros
             row.innerHTML = `
                 <td>${suspect.id}</td>
-                <td>${suspect.case_id}</td>
-                <td>${suspect.name || ''}</td>
+                <td>${suspect.name_suspect || ''}</td>
                 <td>${suspect.relation || ''}</td>
                 <td>${suspect.motive || ''}</td>
                 <td>${suspect.evidence_text || ''}</td>
@@ -111,7 +110,7 @@ async function handleAddSuspectSubmit(e) {
     try {
         // OBTENER VALORES DEL FORMULARIO
         const case_id = document.getElementById('add-case_id').value.trim();
-        const name = document.getElementById('add-name_suspect').value.trim();
+        const name_suspect = document.getElementById('add-name_suspect').value.trim();
         const relation = document.getElementById('add-relation').value.trim();
         const motive = document.getElementById('add-motive').value.trim();
         const evidence_text = document.getElementById('add-evidence_text').value.trim();
@@ -119,7 +118,7 @@ async function handleAddSuspectSubmit(e) {
         
         console.log("📝 Datos del nuevo sospechoso:");
         console.log("   case_id:", case_id);
-        console.log("   name:", name);
+        console.log("   name:", name_suspect);
         console.log("   relation:", relation);
         console.log("   is_culprit:", is_culprit);
         
@@ -130,7 +129,7 @@ async function handleAddSuspectSubmit(e) {
             throw new Error("Case ID requerido");
         }
         
-        if (!name) {
+        if (!name_suspect) {
             alert("⚠️ El Nombre del sospechoso es obligatorio");
             document.getElementById('add-name_suspect').focus();
             throw new Error("Nombre requerido");
@@ -145,10 +144,9 @@ async function handleAddSuspectSubmit(e) {
         }
         
         // PREPARAR DATOS PARA EL BACKEND
-        // IMPORTANTE: El backend espera el campo "name", no "name_suspect"
         const newSuspect = {
             case_id: caseIdNum,
-            name: name, // ¡CRÍTICO! El backend espera "name"
+            name: name_suspect,
             relation: relation || null,
             motive: motive || null,
             evidence_text: evidence_text || null,
@@ -254,7 +252,7 @@ async function initEditSuspectForm() {
         }
         
         // LLENAR EL RESTO DE CAMPOS
-        document.getElementById("edit-name_suspect").value = suspect.name || "";
+        document.getElementById("edit-name_suspect").value = suspect.name_suspect || "";
         document.getElementById("edit-relation").value = suspect.relation || "";
         document.getElementById("edit-motive").value = suspect.motive || "";
         document.getElementById("edit-evidence_text").value = suspect.evidence_text || "";
@@ -302,7 +300,7 @@ async function handleEditSuspectSubmit(e) {
     try {
         // OBTENER VALORES DEL FORMULARIO
         const case_id = document.getElementById("edit-case_id").value.trim();
-        const name = document.getElementById("edit-name_suspect").value.trim();
+        const name_suspect = document.getElementById("edit-name_suspect").value.trim();
         const relation = document.getElementById("edit-relation").value.trim();
         const motive = document.getElementById("edit-motive").value.trim();
         const evidence_text = document.getElementById("edit-evidence_text").value.trim();
@@ -310,7 +308,7 @@ async function handleEditSuspectSubmit(e) {
         
         console.log("📝 Datos del formulario:");
         console.log("   case_id:", case_id);
-        console.log("   name:", name);
+        console.log("   name:", name_suspect);
         console.log("   is_culprit:", is_culprit);
         
         // VALIDACIONES BÁSICAS
@@ -320,7 +318,7 @@ async function handleEditSuspectSubmit(e) {
             throw new Error("Case ID requerido");
         }
         
-        if (!name) {
+        if (!name_suspect) {
             alert("⚠️ El Nombre del sospechoso es obligatorio");
             document.getElementById("edit-name_suspect").focus();
             throw new Error("Nombre requerido");
@@ -329,7 +327,7 @@ async function handleEditSuspectSubmit(e) {
         // PREPARAR DATOS PARA EL BACKEND
         const dataUpdate = {
             case_id: parseInt(case_id),
-            name: name,
+            name: name_suspect,
             relation: relation || null,
             motive: motive || null,
             evidence_text: evidence_text || null,

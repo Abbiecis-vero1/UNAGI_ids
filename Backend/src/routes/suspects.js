@@ -1,7 +1,9 @@
+// suspects.js - Rutas corregidas
 import { json, Router } from "express";
 import { getAllSuspectsByCase, getOneSuspect, createSuspect, updateSuspect, deleteSuspect} from "../models/suspects.models.js";
 
 const router = Router();
+
 
 router.get("/case/:case_id", async (req, res) => {
     try {
@@ -36,12 +38,13 @@ router.get("/", async (req, res) => {
     }
 });
 
+// POST - Crear sospechoso (CORREGIDO)
 router.post("/", async (req, res) => {
     try {
+        // OJO: El frontend manda "name" pero en DB es "name_suspect"
         const { case_id, name, relation, motive, evidence_text, is_culprit } = req.body;
         
-        console.log("📥 POST /suspects - Creando nuevo sospechoso");
-        console.log("📦 Datos recibidos:", req.body);
+        console.log("📥 POST /suspects - Datos recibidos:", req.body);
         
         // Validaciones
         if (!name || name.trim() === '') {
@@ -58,10 +61,10 @@ router.post("/", async (req, res) => {
             });
         }
         
-        // Crear el sospechoso
+        // IMPORTANTE: Pasar "name" como "name_suspect" a la función
         const newSuspect = await createSuspect(
             parseInt(case_id) || 1,
-            name.trim(),
+            name.trim(),        // Este es name_suspect en la DB
             relation || null,
             motive || null,
             evidence_text || null,
@@ -80,6 +83,7 @@ router.post("/", async (req, res) => {
     }
 });
 
+// PUT - Actualizar sospechoso (CORREGIDO)
 router.put("/:id", async (req, res) => {
     try {
         const { id } = req.params;
@@ -93,11 +97,11 @@ router.put("/:id", async (req, res) => {
             });
         }
 
-        // Llamar a la función de actualización
+        // IMPORTANTE: Pasar "name" como "name_suspect" a la función
         const suspect = await updateSuspect(
             id, 
             parseInt(case_id) || 1,
-            name.trim(),
+            name.trim(),        // Este es name_suspect en la DB
             relation || null,
             motive || null,
             evidence_text || null,
