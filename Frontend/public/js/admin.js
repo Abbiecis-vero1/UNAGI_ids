@@ -2,7 +2,6 @@ const burger = document.getElementById('nav-burger');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
-// Lógica del menú (agregamos chequeo para evitar errores si no existen)
 function toggleMenu() {
     if (burger && sidebar && overlay) {
         burger.classList.toggle('is-active');
@@ -14,8 +13,6 @@ function toggleMenu() {
 if (burger) burger.addEventListener('click', toggleMenu);
 if (overlay) overlay.addEventListener('click', toggleMenu);
 
-// --- LÓGICA PARA CARGAR NIVELES ---
-// Usamos var para evitar el error de "already declared"
 var levelsBackendURL = 'http://localhost:3000/levels';
 
 async function cargarNivelesEnPanel() {
@@ -24,11 +21,10 @@ async function cargarNivelesEnPanel() {
         const niveles = await response.json();
         const tabla = document.getElementById('levels-table');
         
-        if (!tabla) return; // Si no hay tabla en esta página, no hacemos nada
+        if (!tabla) return; 
 
         tabla.innerHTML = ""; 
 
-        // IMPORTANTE: Agregamos (nivel, index) para que 'index' funcione
         niveles.forEach((nivel, index) => {
             const fila = document.createElement('tr');
             fila.innerHTML = `
@@ -54,7 +50,6 @@ async function cargarNivelesEnPanel() {
     }
 }
 
-// --- LÓGICA PARA ELIMINAR ---
 window.eliminarNivel = async function(id) {
     if (confirm("¿Estás seguro de que quieres eliminar este nivel?")) {
         try {
