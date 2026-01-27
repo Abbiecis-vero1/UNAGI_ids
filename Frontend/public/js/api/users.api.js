@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// FUNCIONES PARA VISTA PERFIL DE UN USUARIO
 
 async function viewOneUser() {
     try {
@@ -163,7 +162,7 @@ async function deleteUser(){
     }
 }
 
-// FUNCIONES PARA VISTA DESDE ADMIN A USUARIOS
+
 
 async function viewAllUsers() {
     try {

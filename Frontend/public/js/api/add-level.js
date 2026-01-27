@@ -1,13 +1,11 @@
-// 1. URL de la API (la misma que usaste antes)
 var levelsBackendURL = 'http://localhost:3000/levels';
 
-// 2. Escuchar el click del botón
 const btnGuardar = document.getElementById('btn-guardar-nivel');
 
 btnGuardar.addEventListener('click', async (e) => {
-    e.preventDefault(); // Evita que la página se recargue si usas un <form>
+    e.preventDefault(); 
 
-    // 3. Capturamos los valores que el usuario escribió en el formulario vacío
+    
     const nuevoNivel = {
         title: document.getElementById('title').value,
         numbers: parseInt(document.getElementById('numbers').value) || 0,
@@ -16,14 +14,14 @@ btnGuardar.addEventListener('click', async (e) => {
         level_status: document.getElementById('level_status').value
     };
 
-    // Validación básica: que el título no esté vacío
+    
     if (!nuevoNivel.title) {
         alert("Por favor, ingresa al menos el título del nivel.");
         return;
     }
 
     try {
-        // 4. Enviamos la petición POST al backend
+        
         const response = await fetch(levelsBackendURL, {
             method: 'POST', 
             headers: {
@@ -34,7 +32,7 @@ btnGuardar.addEventListener('click', async (e) => {
 
         if (response.ok) {
             alert('¡Nivel de la Academia creado con éxito!');
-            window.location.href = 'levels-panel.html'; // Regresamos al listado
+            window.location.href = '../levels.html'; 
         } else {
             const errorData = await response.json();
             alert('Error al crear: ' + (errorData.error || 'Verifica los datos'));

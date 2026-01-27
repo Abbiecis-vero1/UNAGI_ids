@@ -1,5 +1,4 @@
 const itemsDragBackendURL = 'http://localhost:3000/game-drag/case/1';
-//CAMBIAR URL CUANDO SE HAGA BACKEND DE NIVELES Y CASOS
 
 async function viewItemsDrag() {
     try{
