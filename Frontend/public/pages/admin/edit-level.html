@@ -27,7 +27,7 @@
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
       </a>
-      <a class="navbar-item has-text-weight-bold" href="levels-panel.html">
+      <a class="navbar-item has-text-weight-bold" href="admin-dashboard.html">
         PANEL DE CONTROL
       </a>
     </div>
@@ -40,7 +40,7 @@
         <ul class="menu-list">
             <li><a href="admin.html">General</a></li>
             <li><a href="users-panel.html">Usuarios</a></li>
-            <li><a href="../levels-panel.html" class="is-active">Niveles</a></li>
+            <li><a href="levels-panel.html" class="is-active">Niveles</a></li>
             <li><a href="../../index.html">Salir</a></li>
         </ul>
     </aside>
@@ -50,7 +50,7 @@
     <div class="level mb-5 mt-5">
         <div class="level-left">
             <div class="level-item">
-                <a href="../levels-panel.html" class="button mr-3">
+                <a href="levels-panel.html" class="button mr-3">
                     <span class="icon"><i class="fas fa-arrow-left"></i></span>
                 </a>
                 <div>
@@ -65,7 +65,15 @@
             <li class="is-active" data-tab="tab-portada">
                 <a><span class="icon"><i class="fas fa-image"></i></span> <span>Nivel</span></a>
             </li>
-            
+            <li data-tab="tab-caso">
+                <a><span class="icon"><i class="fas fa-book-dead"></i></span> <span>Caso</span></a>
+            </li>
+            <li data-tab="tab-sospechosos">
+                <a><span class="icon"><i class="fas fa-users"></i></span> <span>Sospechosos</span></a>
+            </li>
+            <li data-tab="tab-evidencias">
+                <a><span class="icon"><i class="fas fa-search"></i></span> <span>Items del juego</span></a>
+            </li>
         </ul>
     </div>
 
@@ -234,7 +242,6 @@
   <script src="../../js/api/users.api.js"></script>
   <script src="../../js/api/gameDragDrop.api.js"></script>
   <script src="../../js/admin.js"></script>
-  <script src="../../js/niveles.js"></script>
   <script src="../../js/api/edit-level.js"></script>
   <script src="../../js/adminCases.js"></script>
   <script>

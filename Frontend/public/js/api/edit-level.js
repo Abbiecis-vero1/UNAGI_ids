@@ -1,6 +1,6 @@
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id') || 1; 
-const levelsBackendURL = 'http://localhost:3000/levels'; 
+// const levelsBackendURL = 'http://localhost:3000/api/levels';
 
 
 async function cargarDatosDelNivel() {
