@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { pool } from "../db.js";
 import {
   getAllCases,
   getCaseById,
+  getCasesByLevelId,
   createCase,
   deleteCaseById,
   updateCaseById
@@ -13,8 +13,17 @@ const router = Router();
 //get all
 router.get("/", async (req, res) => {
    try {
-       const result = await getAllCases();
-       res.json(result.rows);
+    const { level_id } = req.query;
+    let result;
+
+    if (level_id) {
+      result = await getCasesByLevelId(level_id);
+    } else {
+      result = await getAllCases();
+    }
+
+    res.json(result.rows);
+
    } catch (err) {
        console.error(err);
        res.status(500).json({ error: "DB error" });
@@ -70,6 +79,7 @@ router.put("/:id", async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "DB error" });
-}});
+  }
+});
 
 export default router; 
