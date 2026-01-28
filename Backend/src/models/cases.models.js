@@ -11,6 +11,13 @@ export const getCaseById = (id) => {
   );
 };
 
+export const getCasesByLevelId = (levelId) => {
+  return pool.query(
+    "SELECT * FROM cases WHERE id = $1",
+    [levelId]
+  );
+};
+
 export const createCase = ({
   level_id, 
   puzzle_code, 
