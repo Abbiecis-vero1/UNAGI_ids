@@ -44,7 +44,7 @@ document.getElementById('btn-guardar-nivel').addEventListener('click', async () 
         if (response.ok) {
             alert('¡Nivel actualizado!');
             
-            window.location.href = '../levels.html';
+            window.location.href = 'levels-panel.html';
         } else {
             alert('Error al actualizar');
         }
