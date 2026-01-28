@@ -362,7 +362,6 @@ async function submitCode() {
         
         if (caseData && caseData.puzzle_code === currentCode) {
             alert('✅ ¡Código correcto! Has desbloqueado nueva información.');
-            // Aquí podrías revelar pistas adicionales
         } else {
             alert('❌ Código incorrecto. Intenta de nuevo.');
         }
@@ -375,13 +374,9 @@ async function submitCode() {
     }
 }
 
-// ========== INICIALIZACIÓN ==========
-
-// Ejecutar cuando cargue la página
 document.addEventListener('DOMContentLoaded', function() {
     initGame();
 });
 
-// Hacer funciones disponibles globalmente si es necesario
 window.selectSuspect = selectSuspect;
 window.verifyCulprit = verifyCulprit;
