@@ -85,6 +85,11 @@
 
       if (!res.ok) throw new Error();
 
+      const resultData = await res.json();
+      if (!currentCaseId) {
+          currentCaseId = resultData.id; 
+      }
+
       alert(
         currentCaseId
           ? "Caso actualizado correctamente"
