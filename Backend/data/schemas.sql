@@ -11,11 +11,10 @@ CREATE TABLE users (
 
 CREATE TABLE levels(
     id SERIAL PRIMARY KEY,
-    numbers INT NOT NULL,
+    number INT NOT NULL,
     title VARCHAR(150) NOT NULL,
     sinopsis TEXT,
-    image_url VARCHAR(250),
-    level_status VARCHAR(40) DEFAULT 'available'
+    image_url VARCHAR(250)
 );
 
 CREATE TABLE user_levels (
@@ -31,7 +30,7 @@ CREATE TABLE user_levels (
 CREATE TABLE cases (
    id SERIAL PRIMARY KEY,
    level_id INT REFERENCES levels(id) ON DELETE CASCADE,
-   puzzle_code VARCHAR(10) NOT NULL,
+   puzzle_code VARCHAR (10) NOT NULL,
    victim VARCHAR(100) NOT NULL,
    scene VARCHAR(100) NOT NULL,
    cause_of_death VARCHAR(100) NOT NULL,
