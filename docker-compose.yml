@@ -17,7 +17,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgresql://admin:contra@db:5432/unagi_db
+      - DATABASE_URL=postgresql://admin:contra@db:5432/unagi_db
     depends_on:
       - db
 
@@ -26,8 +26,6 @@ services:
     working_dir: /app
     volumes:
       - ./Frontend:/app
-    command: npx http-server . -p 8080 -d false --cors
+    command: npx http-server public -p 8080 -d false --cors
     ports:
       - "8080:8080"
-
-      

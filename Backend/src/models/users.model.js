@@ -63,13 +63,3 @@ export async function deleteUsers(id) {
         throw error; 
     }
 }
-
-export async function getUserByEmail(email) {
-    try{
-        const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
-        return result.rows[0];
-    } catch(error){
-        console.error("Error en DB:", error);
-        throw error; 
-    }
-}
