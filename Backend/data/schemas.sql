@@ -44,7 +44,7 @@ CREATE TABLE cases (
 CREATE TABLE suspects(
     id SERIAL PRIMARY KEY,
     case_id INT REFERENCES cases(id) ON DELETE CASCADE,
-    name VARCHAR(100) NOT NULL,
+    name_suspect VARCHAR(100) NOT NULL,
     relation VARCHAR(150),      
     motive TEXT,
     evidence_text TEXT,
@@ -86,7 +86,7 @@ INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculia
 (3, '2056', 'Roberto Salinas, 61 años, ingeniero civil jubilado', 'Casa quinta en las afueras de la ciudad', 'Traumatismo craneal', 'Reloj detenido exactamente a la hora del golpe', '23:30', '00:30');
 
 -- Asumimos que el caso anterior tiene ID 1
-INSERT INTO suspects (case_id, name, relation, motive, evidence_text, is_culprit) VALUES 
+INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) VALUES 
 (1, 'Victoria Blackwood', 'Esposa', 'Heredar la fortuna familiar y deudas de juego', 'Recibo de compra de veneno en su bolso', TRUE),
 (1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
 

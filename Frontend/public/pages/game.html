@@ -86,29 +86,13 @@
                 <div class="caja__sospechoso column">       
                     <div class="panel-interno p-5"> 
                         <h2 class="title is-4 mb-4">Sospechosos</h2>
-                        <div class="columns is-variable is-3"> 
+                        <div class="columns is-variable is-3" id="game-suspects-container">
+                            <!-- Se cargarán dinámicamente desde la API -->
                             <div class="column">
-                                <div class="tarjeta p-4">
-                                    <p><strong>Relación:</strong> Asistente del curador</p>
-                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
-                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
+                                <div class="loading-container">
+                                    <p class="has-text-grey">Cargando sospechosos...</p>
                                 </div>
                             </div>
-                            <div class="column">
-                                <div class="tarjeta p-4">
-                                    <p><strong>Relación:</strong> Asistente del curador</p>
-                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
-                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
-                                </div>
-                            </div>
-                            <div class="column">
-                                <div class="tarjeta p-4">
-                                    <p><strong>Relación:</strong> Asistente del curador</p>
-                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
-                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
-                                </div>
-                            </div>
-
                         </div>
                     </div>
                 </div>
@@ -297,5 +281,6 @@
     <script src="../js/main.js"></script>
     <script src="../js/navbar.js"></script>
     <script src="../js/api/gameDragDrop.api.js"></script>
+    <script src="../js/game.js"></script>
 </body>
 </html>
