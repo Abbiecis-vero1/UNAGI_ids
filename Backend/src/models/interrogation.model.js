@@ -1,0 +1,37 @@
+import { pool } from "../db.js";
+
+const Interrogation = {
+    getByCaseId: async (caseId) => {
+        const query = `
+            SELECT 
+                i.*, 
+                s.name AS suspect_name,
+                s.is_culprit
+            FROM interrogations i
+            JOIN suspects s ON i.suspect_id = s.id
+            WHERE s.case_id = $1`;
+        
+        const { rows } = await pool.query(query, [caseId]);
+        return rows;
+    },
+
+    create: async (data) => {
+        const query = `
+            INSERT INTO interrogations 
+            (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2)
+            VALUES ($1, $2, $3, $4, $5) RETURNING *`;
+        const values = [
+            data.suspect_id, 
+            data.statement_text, 
+            data.correct_contradiction, 
+            data.wrong_option_1, 
+            data.wrong_option_2
+        ];
+        const { rows } = await pool.query(query, values);
+        return rows[0];
+    }
+};
+
+export default Interrogation;
+
+

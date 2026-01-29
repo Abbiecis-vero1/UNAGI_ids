@@ -5,6 +5,7 @@ import levelsRouter from "./routes/levels.js";
 import usersRoutes from "./routes/users.js";
 import casesRoutes from "./routes/cases.js";
 import gameDragRoutes from "./routes/gameDrag.js"
+import interrogationRoutes from "./routes/interrogation.js"; 
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use("/levels", levelsRouter);
 app.use("/users", usersRoutes);
 app.use("/cases", casesRoutes);
 app.use("/game-drag", gameDragRoutes);
+app.use("/interrogation", interrogationRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "Backend funcionando" });
