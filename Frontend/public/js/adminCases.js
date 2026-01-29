@@ -1,9 +1,9 @@
 (() => { 
   const API_URL = "http://localhost:3000/cases";
+  const params = new URLSearchParams(window.location.search);
+  const levelId = params.get("id");
   let currentCaseId = null;
-  const levelId = 1;
 
-  const casesSelect = document.getElementById("cases-select");
   const btnSave = document.getElementById("save-case");
   const btnDelete = document.getElementById("delete-case");
   const puzzleInput = document.getElementById("case-puzzle-code");
@@ -14,18 +14,31 @@
   const timeFromInput = document.getElementById("case-time-from");
   const timeToInput = document.getElementById("case-time-to");
 
-  async function loadCases() {
-    const res = await fetch(API_URL);
+  async function loadCase(caseId) {
+
+    const res = await fetch(`${API_URL}/${caseId}`);
+    if (!res.ok) return;
+
+    const c = await res.json();
+    currentCaseId = c.id;
+
+    puzzleInput.value = c.puzzle_code;
+    victimInput.value = c.victim;
+    sceneInput.value = c.scene;
+    peculiarInput.value = c.peculiar_element;
+    causeInput.value = c.cause_of_death;
+    timeFromInput.value = c.time_of_death_from;
+    timeToInput.value = c.time_of_death_to;
+  }
+
+  async function loadCaseByLevel() {
+    const res = await fetch(`${API_URL}?level_id=${levelId}`);
+    if (!res.ok) return;
+
     const cases = await res.json();
+    if (cases.length === 0) return;
 
-    casesSelect.innerHTML = `<option value="">Crear nuevo caso</option>`;
-
-    cases.forEach(c => {
-      const option = document.createElement("option");
-      option.value = c.id;
-      option.textContent = `Caso #${c.id} - ${c.victim}`;
-      casesSelect.appendChild(option);
-    });
+    loadCase(cases[0].id);
   }
 
   function clearForm() {
@@ -36,32 +49,7 @@
     causeInput.value = "";
     timeFromInput.value = "";
     timeToInput.value = "";
-
-    casesSelect.value = "";
   }
-
-  casesSelect.addEventListener("change", async () => {
-    const caseId = casesSelect.value;
-
-    if (!caseId) {
-      currentCaseId = null;
-      clearForm();
-      return;
-    }
-
-    const res = await fetch(`${API_URL}/${caseId}`);
-    const c = await res.json();
-
-    currentCaseId = c.id;
-
-    puzzleInput.value = c.puzzle_code;
-    victimInput.value = c.victim;
-    sceneInput.value = c.scene;
-    peculiarInput.value = c.peculiar_element;
-    causeInput.value = c.cause_of_death;
-    timeFromInput.value = c.time_of_death_from;
-    timeToInput.value = c.time_of_death_to;
-  });
 
   btnSave.addEventListener("click", async (e) => {
     e.preventDefault();
@@ -76,6 +64,11 @@
       time_of_death_from: timeFromInput.value,
       time_of_death_to: timeToInput.value
     };
+
+    if (!levelId) {
+      alert("No hay nivel asociado al caso");
+      return;
+    }
 
     const url = currentCaseId
         ? `${API_URL}/${currentCaseId}`
@@ -92,22 +85,23 @@
 
       if (!res.ok) throw new Error();
 
+      const resultData = await res.json();
+      if (!currentCaseId) {
+          currentCaseId = resultData.id; 
+      }
+
       alert(
         currentCaseId
           ? "Caso actualizado correctamente"
           : "Caso creado correctamente"
       );
 
-      loadCases();
     } catch {
       alert ("Error al guardar el caso");
     }});
 
   btnDelete.addEventListener("click", async () => {
-    if (!currentCaseId) {
-      alert("Selecciona el caso a borrar");
-      return;
-    }
+    if (!currentCaseId) return;
 
     if (!confirm("Seguro queres borrar este caso?")) return;
 
@@ -120,14 +114,14 @@
 
       alert ("Caso borrado exitosamente");
     
-      currentCaseId = null;
       clearForm();
-      loadCases();
+      currentCaseId = null;
+
     } catch {
       alert("Error al borrar el caso");
       }
   });
-
-  loadCases();
-
+  if (levelId) {
+  loadCaseByLevel();
+  }
 })(); 

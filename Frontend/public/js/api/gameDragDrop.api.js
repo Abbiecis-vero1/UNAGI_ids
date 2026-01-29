@@ -1,11 +1,47 @@
-const itemsDragBackendURL = 'http://localhost:3000/game-drag/case/1';
+const BackendURL = 'http://localhost:3000';
+const params = new  URLSearchParams(window.location.search);
+const levelIdParam = params.get('id');
+
+let currentCaseIdForDrag = null;
+
+async function initEvidenceSystem() {
+    if (!levelIdParam) return;
+
+    try {
+        const response = await fetch(`${BackendURL}/cases?level_id=${levelIdParam}`);
+        
+        if (!response.ok) throw new Error("Error fetching case");
+        
+        const cases = await response.json();
+
+        if (cases.length > 0) {
+            currentCaseIdForDrag = cases[0].id;
+            
+            if (document.getElementById("list-items")) {
+                viewItemsDrag(); 
+                initDropZones();
+                document.getElementById("btn-verify").addEventListener("click", checkAnswers);
+            } 
+            else if (document.getElementById("table-dragdrop")) {
+                viewItemsDragAdmin();
+                const form = document.getElementById("form-create-items");
+                if (form) form.addEventListener("submit", createItemDrag);
+            }
+        } else {
+            console.log("Este nivel no tiene un caso creado");
+        }
+
+    } catch (error) {
+        console.error("Error inicializando items:", error);
+    }
+}
 
 async function viewItemsDrag() {
     try{
         const container = document.getElementById("list-items");
         if (!container) return;
         
-        const response = await fetch(itemsDragBackendURL);
+        const response = await fetch(`${BackendURL}/game-drag/case/${currentCaseIdForDrag}`);
         const data = await response.json();
         container.innerHTML = '';
 
@@ -126,7 +162,7 @@ async function viewItemsDragAdmin(){
     try {
         const table = document.getElementById("table-dragdrop");
         if (!table) return;
-        const response = await fetch(itemsDragBackendURL);
+        const response = await fetch(`${BackendURL}/game-drag/case/${currentCaseIdForDrag}`);
         const data = await response.json();
         
         table.innerHTML = "";
@@ -152,7 +188,7 @@ async function deleteItemDrag(id) {
     if(!confirm("¿Seguro que quieres borrar esta evidencia?")) return;
 
     try {
-        const response = await fetch(`http://localhost:3000/game-drag/${id}`, {
+        const response = await fetch(`${BackendURL}/game-drag/${id}`, {
             method: 'DELETE'
         });
 
@@ -170,12 +206,13 @@ async function createItemDrag(event){
     event.preventDefault(); 
 
     const newItem = {
-        case_id: 1,
+        case_id: currentCaseIdForDrag,
         description: document.getElementById("description").value,
         correct_category: document.getElementById("correct_category").value,
     };
+
     try{
-        const response = await fetch('http://localhost:3000/game-drag', {
+        const response = await fetch(`${BackendURL}/game-drag`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -194,22 +231,4 @@ async function createItemDrag(event){
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-
-    if (document.getElementById("list-items")) {
-        viewItemsDrag();
-        initDropZones();
-         document
-            .getElementById("btn-verify")
-            .addEventListener("click", checkAnswers);
-    } 
-    
-    else if (document.getElementById("table-dragdrop")) {
-        viewItemsDragAdmin();
-        const form = document.getElementById("form-create-items");
-
-        if (form) {
-            form.addEventListener("submit", createItemDrag);
-        }
-    }
-});
+document.addEventListener('DOMContentLoaded', initEvidenceSystem);

@@ -1,6 +1,6 @@
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id') || 1; 
-const levelsBackendURL = 'http://localhost:3000/levels'; 
+// const levelsBackendURL = 'http://localhost:3000/api/levels';
 
 
 async function cargarDatosDelNivel() {
@@ -44,7 +44,7 @@ document.getElementById('btn-guardar-nivel').addEventListener('click', async () 
         if (response.ok) {
             alert('¡Nivel actualizado!');
             
-            window.location.href = '../levels.html';
+            window.location.href = 'levels-panel.html';
         } else {
             alert('Error al actualizar');
         }

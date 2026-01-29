@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { pool } from "../db.js";
 import {
   getAllCases,
   getCaseById,
+  getCasesByLevelId,
   createCase,
   deleteCaseById,
   updateCaseById
@@ -13,8 +13,17 @@ const router = Router();
 
 router.get("/", async (req, res) => {
    try {
-       const result = await getAllCases();
-       res.json(result.rows);
+    const { level_id } = req.query;
+    let result;
+
+    if (level_id) {
+      result = await getCasesByLevelId(level_id);
+    } else {
+      result = await getAllCases();
+    }
+
+    res.json(result.rows);
+
    } catch (err) {
        console.error(err);
        res.status(500).json({ error: "DB error" });
@@ -30,6 +39,27 @@ router.get("/:id", async (req, res) => {
        console.error(err);
        res.status(500).json({ error: "DB error" });
    }
+});
+
+router.get("/level/:levelId", async (req, res) => {
+    try {
+        const result = await pool.query(
+            "SELECT * FROM cases WHERE level_id = $1 LIMIT 1",
+            [req.params.levelId]
+        );
+        
+        if (result.rows.length === 0) {
+            return res.status(404).json({ 
+                error: "Caso no encontrado",
+                message: "No hay caso configurado para este nivel" 
+            });
+        }
+        
+        res.json(result.rows[0]);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Error de base de datos" });
+    }
 });
 
 
@@ -70,6 +100,7 @@ router.put("/:id", async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "DB error" });
-}});
+  }
+});
 
 export default router; 

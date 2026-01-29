@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// FUNCIONES PARA VISTA PERFIL DE UN USUARIO
 
 async function viewOneUser() {
     try {
@@ -84,7 +85,7 @@ async function viewAllUsers() {
                 </td>
 
                 <td>
-                    <button class="button is-danger is-small" onclick="prepararBorrado(this)" data-user-id="${user.id}">
+                    <button class="button is-danger is-small" onclick="deleteUserByAdmin(this)" data-user-id="${user.id}">
                         Borrar
                     </button>
                 </td>
@@ -101,29 +102,6 @@ async function viewAllUsers() {
 function editUser(id) {
     localStorage.setItem("userEditID", id);
     window.location.href = "../editar_perfil.html"; 
-}
-
-async function prepararBorrado(button) {
-    const id = button.dataset.userId;
-    const affirm = confirm(`¿Estás seguro de eliminar al usuario con ID ${id}?`);
-
-    if (affirm) {
-        try {
-            const response = await fetch(`${usersBackendURL}/${id}`, {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' }
-            });
-
-            if (response.ok) {
-                alert("Usuario eliminado correctamente");
-                viewAllUsers();
-            } else {
-                alert("Error al eliminar el usuario");
-            }
-        } catch (error) {
-            console.error("Error:", error);
-        }
-    }
 }
 
 async function deleteUser(){
@@ -162,7 +140,7 @@ async function deleteUser(){
     }
 }
 
-
+// FUNCIONES PARA VISTA DESDE ADMIN A USUARIOS
 
 async function viewAllUsers() {
     try {
@@ -207,6 +185,7 @@ function editUser(id) {
     localStorage.setItem("userEditID", id);
     window.location.href = "../edit-profile.html"; 
 }
+
 
 async function deleteUserByAdmin(button) {
     const id = button.dataset.userId;

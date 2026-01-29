@@ -1,6 +1,8 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { pool } from "./db.js";
+import suspectsRoutes from "./routes/suspects.js";
 import levelsRouter from "./routes/levels.js";
 import usersRoutes from "./routes/users.js";
 import casesRoutes from "./routes/cases.js";
@@ -16,6 +18,7 @@ app.use("/users", usersRoutes);
 app.use("/cases", casesRoutes);
 app.use("/game-drag", gameDragRoutes);
 app.use("/interrogation", interrogationRoutes);
+app.use("/suspects", suspectsRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "Backend funcionando" });
