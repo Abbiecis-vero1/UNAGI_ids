@@ -67,6 +67,7 @@ CREATE TABLE interrogations (
     wrong_option_2 TEXT NOT NULL 
 );
 
+
 INSERT INTO users (name, country, birth_date, email, password, role) VALUES 
 ('Admin', 'Argentina', '1995-12-09', 'admin@unagi.com', 'admin1234', 'admin'),
 ('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');
@@ -81,7 +82,7 @@ INSERT INTO user_levels (user_id, level_id, current_status) VALUES
 (1, 1, 'in_progress');
 
 INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to) VALUES 
-(1, '9542', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30'),
+(1, '1834', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30'),
 (2, '3719', 'María Eugenia Torres, 38 años, chef reconocida', 'Cocina de un restaurante de alta gama', 'Intoxicación por monóxido de carbono', 'El sistema de ventilación fue manipulado recientemente', '19:00', '20:00'),
 (3, '2056', 'Roberto Salinas, 61 años, ingeniero civil jubilado', 'Casa quinta en las afueras de la ciudad', 'Traumatismo craneal', 'Reloj detenido exactamente a la hora del golpe', '23:30', '00:30');
 
@@ -100,3 +101,4 @@ INSERT INTO game_drag (case_id, description, correct_category) VALUES
 INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2) VALUES 
 (1, 'Yo estuve en mi habitación leyendo toda la noche, nunca bajé al estudio.', 'Las cámaras de seguridad te muestran en el pasillo a las 22:15.', 'El mayordomo dice que te vio.', 'Tu libro estaba en la sala de estar.'),
 (2, 'Señor, yo solo entré para limpiar la alfombra, el Sr. Blackwood ya estaba dormido.', 'El informe forense dice que murió antes de que usted entrara.', 'Nadie limpia alfombras a medianoche.', 'La alfombra no estaba sucia.');
+
