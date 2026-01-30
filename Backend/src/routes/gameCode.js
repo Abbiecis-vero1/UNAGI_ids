@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { verifyCode, createGameCode } from "../models/gameCode.model.js";
+import { verifyCode } from "../models/gameCode.model.js";
 
 const router = Router();
 

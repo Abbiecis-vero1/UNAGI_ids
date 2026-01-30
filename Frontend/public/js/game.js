@@ -258,8 +258,16 @@ function updateCodeDisplay() {
 async function submitCode() {
     if (!currentCaseId) return;
 
+    // 1. Declaramos la variable CORRECTAMENTE (solo una vez y con el nombre exacto)
+    const codeMessage = document.getElementById('code-message');
+    
+    // Verificación de seguridad: si no existe el div en el HTML, avisamos en consola
+    if (!codeMessage) {
+        console.error("No se encontró el elemento con ID 'code-message' en el HTML.");
+        return;
+    }
+
     try {
-        
         const response = await fetch(`${API_BASE_URL}/game-code/verify`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -272,15 +280,32 @@ async function submitCode() {
         const data = await response.json();
 
         if (response.ok && data.success) {
-            alert('✅ ¡Código correcto! Has desbloqueado la evidencia.');
+            
+            codeMessage.textContent = '✅ ¡Código correcto! Sigue avanzando en el caso.';
+            codeMessage.className = 'notification is-success mb-3'; 
+            codeMessage.classList.remove('is-hidden');
+            
+            setTimeout(() => {
+                const teclado = document.querySelector('.cont-code');
+                if (teclado) teclado.classList.add('is-hidden');
+            }, 5000);
             
         } else {
-            alert('❌ Código incorrecto. Sigue buscando pistas.');
+            
+            codeMessage.textContent = '❌ Código incorrecto. Sigue buscando pistas.';
+            codeMessage.className = 'notification is-warning mb-3';
+            codeMessage.classList.remove('is-hidden');
             clearCodeInput();
         }
+
+        
+       
     } catch (error) {
+        
         console.error('Error verificando código:', error);
-        alert('❌ Error al conectar con el servidor.');
+        codeMessage.textContent = '❌ Error al conectar con el servidor.';
+        codeMessage.className = 'notification is-danger mb-3';
+        codeMessage.classList.remove('is-hidden');
     }
 }
 
