@@ -29,9 +29,24 @@ const Interrogation = {
         ];
         const { rows } = await pool.query(query, values);
         return rows[0];
+    },
+
+    update: async (id, data) => {
+        const { statement_text, correct_contradiction, wrong_option_1, wrong_option_2 } = data;
+        const query = `
+            UPDATE interrogations 
+            SET statement_text = $1, correct_contradiction = $2, wrong_option_1 = $3, wrong_option_2 = $4
+            WHERE id = $5 RETURNING *`;
+        const { rows } = await pool.query(query, [statement_text, correct_contradiction, wrong_option_1, wrong_option_2, id]);
+        return rows[0];
+    },
+
+    
+    delete: async (id) => {
+        const result = await pool.query('DELETE FROM interrogations WHERE id = $1', [id]);
+        return result.rowCount > 0;
     }
 };
 
 export default Interrogation;
-
 

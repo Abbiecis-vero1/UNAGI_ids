@@ -42,4 +42,24 @@ router.post("/", async (req, res) => {
     }
 });
 
+router.put("/:id", async (req, res) => {
+    try {
+        const updated = await Interrogation.update(req.params.id, req.body);
+        if (!updated) return res.status(404).json({ message: "No se encontró el registro" });
+        res.json({ message: "Actualizado con éxito", data: updated });
+    } catch (error) {
+        res.status(500).json({ error: "Error al actualizar" });
+    }
+});
+
+router.delete("/:id", async (req, res) => {
+    try {        
+        const deleted = await Interrogation.delete(req.params.id);
+        if (!deleted) return res.status(404).json({ message: "No se encontró el registro" });
+        res.json({ message: "Interrogación eliminada correctamente" });
+    } catch (error) {
+        res.status(500).json({ error: "Error al eliminar" });
+    }
+});
+
 export default router;
