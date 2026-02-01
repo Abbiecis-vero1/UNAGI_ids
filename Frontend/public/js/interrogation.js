@@ -8,15 +8,13 @@ const levelId = params.get("id");
 let currentCaseId = null;
 let currentInterrogationId = null;
 
-const btnSave = document.getElementById("save-interrogation");
+const interrogationForm = document.getElementById("interrogation-form");
 const btnDelete = document.getElementById("delete-interrogation");
 const suspectsSelect = document.getElementById("suspects-select");
 const statementInput = document.getElementById("statement-text");
-const correctContradictionInput = document.getElementById("correct-contradiccion");
+const correctContradictionInput = document.getElementById("correct-contradiction");
 const wrongOption1Input = document.getElementById("wrong-option-1");
 const wrongOption2Input = document.getElementById("wrong-option-2");
-  
-const btnCancel = document.getElementById("cancel-interrogation-edit");
 const interrogationsList = document.getElementById("interrogations-list");
 
 async function loadCaseByLevel() {
@@ -68,14 +66,20 @@ async function loadInterrogations() {
   });
 }
 
-function loadInterrogationIntoForm(interrogation) {
-  currentInterrogationId = interrogation.id;
+function loadInterrogationIntoForm(i) {
+  currentInterrogationId = i.id;
+  statementInput.value = i.statement;
+  correctContradictionInput.value = i.answer;
 
-  statementInput.value = interrogation.statement;
-  correctContradictionInput.value = interrogation.answer;
+  if (i.suspect_id) {
+        suspectsSelect.value = i.suspect_id;
+    } else {
+        const option = Array.from(suspectsSelect.options).find(opt => opt.text === i.suspect);
+        if (option) suspectsSelect.value = option.value;
+    }
 
-  const wrongs = interrogation.options.filter(
-    o => o !== interrogation.answer
+  const wrongs = i.options.filter(
+    o => o !== i.answer
   );
 
   wrongOption1Input.value = wrongs[0] || "";
@@ -84,7 +88,7 @@ function loadInterrogationIntoForm(interrogation) {
   btnDelete.hidden = false;
 }
 
-form.addEventListener("submit", async (e) => {
+interrogationForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const payload = {
@@ -101,14 +105,23 @@ form.addEventListener("submit", async (e) => {
     ? `${API_URL}/${currentInterrogationId}`
     : API_URL;
 
-  await fetch(url, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
+  try {
+        const res = await fetch(url, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
 
-  resetForm();
-  loadInterrogations();
+        if (res.ok) {
+            resetForm();
+            await loadInterrogations();
+        } else {
+            const err = await res.json();
+            console.error("Error en servidor:", err);
+        }
+    } catch (error) {
+        console.error("Error de conexión:", error);
+    }
 });
 
 btnDelete.addEventListener("click", async () => {
@@ -129,6 +142,7 @@ function resetForm() {
   currentInterrogationId = null;
   form.reset();
   btnDelete.hidden = true;
+  suspectsSelect.value = "";
 }
 
 document.addEventListener("DOMContentLoaded", async () => {

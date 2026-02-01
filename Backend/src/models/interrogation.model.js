@@ -2,15 +2,19 @@ import { pool } from "../db.js";
 
 const Interrogation = {
     getByCaseId: async (caseId) => {
-        const query = `
+        let query = `
             SELECT 
                 i.*, 
-                s.name AS suspect_name,
-                s.is_culprit
+                s.name AS suspect_name
             FROM interrogations i
-            JOIN suspects s ON i.suspect_id = s.id
-            WHERE s.case_id = $1`;
+            JOIN suspects s ON i.suspect_id = s.id`;
         
+        const values = [];
+        if (caseId) {
+            query += ` WHERE s.case_id = $1`;
+            values.push(caseId);
+        }
+
         const { rows } = await pool.query(query, [caseId]);
         return rows;
     },

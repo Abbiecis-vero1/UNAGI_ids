@@ -3,24 +3,48 @@ import Interrogation from "../models/interrogation.model.js";
 
 const router = Router();
 
-router.get("/case/:caseId", async (req, res) => {
+router.get("/", async (req, res) => {
     try {
-        const { caseId } = req.params;
-        const results = await Interrogation.getByCaseId(caseId);
+        const results = await Interrogation.getByCaseId(null); 
         
-        if (!results || results.length === 0) {
-            return res.status(404).json({ message: "Interrogatorio no encontrado" });
-        }
-
         const response = results.map(item => ({
             id: item.id,
+            suspect_id: item.suspect_id,
             suspect: item.suspect_name,
             statement: item.statement_text,
             options: [
                 item.correct_contradiction,
                 item.wrong_option_1,
                 item.wrong_option_2
-            ].sort(() => Math.random() - 0.5),
+            ],
+            answer: item.correct_contradiction
+        }));
+
+        res.json(response);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Error obteniendo todos los interrogatorios" });
+    }
+});
+
+router.get("/case/:caseId", async (req, res) => {
+    try {
+        const { caseId } = req.params;
+        const results = await Interrogation.getByCaseId(caseId);
+        
+        if (!results || results.length === 0) {
+            return res.json([]);
+        }
+
+        const response = results.map(item => ({
+            id: item.id,
+            suspect_id: item.suspect_id,
+            statement: item.statement_text,
+            options: [
+                item.correct_contradiction,
+                item.wrong_option_1,
+                item.wrong_option_2
+            ],
             answer: item.correct_contradiction
         }));
 

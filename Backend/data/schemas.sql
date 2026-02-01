@@ -88,6 +88,7 @@ INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculia
 -- Asumimos que el caso anterior tiene ID 1
 INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) VALUES 
 (1, 'Victoria Blackwood', 'Esposa', 'Heredar la fortuna familiar y deudas de juego', 'Recibo de compra de veneno en su bolso', TRUE),
+(1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE),
 (1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
 
 INSERT INTO game_drag (case_id, description, correct_category) VALUES 
