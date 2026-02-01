@@ -30,6 +30,7 @@ router.get("/", async (req, res) => {
 router.get("/case/:caseId", async (req, res) => {
     try {
         const { caseId } = req.params;
+
         const results = await Interrogation.getByCaseId(caseId);
         
         if (!results || results.length === 0) {
@@ -39,6 +40,7 @@ router.get("/case/:caseId", async (req, res) => {
         const response = results.map(item => ({
             id: item.id,
             suspect_id: item.suspect_id,
+            suspect: item.suspect_name,
             statement: item.statement_text,
             options: [
                 item.correct_contradiction,
@@ -50,7 +52,6 @@ router.get("/case/:caseId", async (req, res) => {
 
         res.json(response);
     } catch (error) {
-        console.error(error);
         res.status(500).json({ error: "Error obteniendo interrogatorio" });
     }
 });

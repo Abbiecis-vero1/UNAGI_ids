@@ -5,7 +5,7 @@ const Interrogation = {
         let query = `
             SELECT 
                 i.*, 
-                s.name AS suspect_name
+                s.name_suspect AS suspect_name
             FROM interrogations i
             JOIN suspects s ON i.suspect_id = s.id`;
         
