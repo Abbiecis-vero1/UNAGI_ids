@@ -1,6 +1,5 @@
 const API_BASE_URL = 'http://localhost:3000';
 
-
 let currentLevel = 1;
 let currentCaseId = null;
 let selectedSuspectId = null;
@@ -18,6 +17,19 @@ async function initGame() {
 
 async function loadCaseData() {
     try {
+async function initGame() {
+    currentLevel = getLevelFromURL();
+    console.log('🎮 Iniciando nivel:', currentLevel);
+    
+    await loadCaseData();
+    
+    setupEvents();
+    
+    updateTitle();
+}
+      
+async function loadCaseData() {
+    try {
         const caseData = await getCaseByLevel(currentLevel);
         
         if (!caseData) {
@@ -28,7 +40,7 @@ async function loadCaseData() {
         currentCaseId = caseData.id;
         
         updateCaseInfo(caseData);
-        
+
         await loadSuspects();
         
     } catch (error) {

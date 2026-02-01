@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Editar Sospechoso</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    
+</head>
+
+</head>
+<body>
+
+    <nav class="navbar is-fixed-top has-shadow">
+        <div class="navbar-brand">
+            <a class="navbar-item has-text-weight-bold" href="admin-dashboard.html">PANEL DE CONTROL</a>
+        </div>
+    </nav>
+
+    <div id="overlay"></div>
+
+    <aside id="sidebar" class="menu has-background-scheme-main p-4">
+        <p class="menu-label">Admin</p>
+        <ul class="menu-list">
+            <li><a href="admin.html">General</a></li>
+            <li><a href="admin-users.html">Usuarios</a></li>
+            <li><a href="admin-nivel.html">Niveles</a></li>
+            <li><a href="../../index.html">Salir</a></li>
+        </ul>
+    </aside>
+    <main class="section">
+        <div class="level mb-5 mt-5">
+            <div class="level-left">
+                <div class="level-item">
+                    <a href="edit-level.html#tab-sospechosos" class="button mr-3">
+                        <span class="icon"><i class="fas fa-arrow-left"></i></span>
+                    </a>
+                    <h1 class="title is-4 mb-0">Editar Sospechoso</h1>
+                </div>
+            </div>
+
+            <div class="level-right">
+                <button type="submit" class="button is-primary" form="form-edit-suspect">
+                    <span class="icon"><i class="fas fa-save"></i></span>
+                    <span>Guardar Cambios</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="container is-fluid">
+            <form id="form-edit-suspect" class="box">
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label">ID Caso *</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="edit-case_id" required>
+                                        <option value="">Cargando casos...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Nombre del Sospechoso *</label>
+                            <div class="control">
+                                <input class="input" type="text" id="edit-name_suspect" required>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Relación con la Víctima</label>
+                            <div class="control">
+                                <input class="input" type="text" id="edit-relation">
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Motivo</label>
+                            <div class="control">
+                                <textarea class="textarea" id="edit-motive" rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Evidencia</label>
+                            <div class="control">
+                                <textarea class="textarea" id="edit-evidence_text" rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">¿Es culpable? *</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="edit-is_culprit" required> <!--antes estaba add-is_culprit-->
+                                        <option value="false">No</option>
+                                        <option value="true">Sí</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </main>
+    
+    <script src="../../js/admin.js"></script>
+    <script src="../../js/api/users.api.js"></script>
+    <script src="../../js/api/suspects.api.js"></script>
+
+</body>
+</html>
