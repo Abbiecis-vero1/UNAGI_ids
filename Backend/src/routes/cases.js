@@ -10,7 +10,6 @@ import {
 
 const router = Router();
 
-//get all
 router.get("/", async (req, res) => {
    try {
     const { level_id } = req.query;
@@ -30,7 +29,6 @@ router.get("/", async (req, res) => {
    }
 });
 
-//get one 
 router.get("/:id", async (req, res) => {
    try {
        const result = await getCaseById(req.params.id);
@@ -41,7 +39,6 @@ router.get("/:id", async (req, res) => {
    }
 });
 
-//insert 
 router.post("/", async (req, res) => {
     try {
         const result = await createCase(req.body);
@@ -52,7 +49,6 @@ router.post("/", async (req, res) => {
     }
 });
 
-//delete
 router.delete("/:id", async (req, res) => {
     try {
     const result = await deleteCaseById(req.params.id);
@@ -66,7 +62,6 @@ router.delete("/:id", async (req, res) => {
     }
 });
 
-//update
 router.put("/:id", async (req, res) => {
   try {
     const result = await updateCaseById(req.params.id, req.body);
