@@ -99,4 +99,5 @@ INSERT INTO game_drag (case_id, description, correct_category) VALUES
 -- Interrogatorio para Victoria (ID 1 en suspects)
 INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2) VALUES 
 (1, 'Yo estuve en mi habitación leyendo toda la noche, nunca bajé al estudio.', 'Las cámaras de seguridad te muestran en el pasillo a las 22:15.', 'El mayordomo dice que te vio.', 'Tu libro estaba en la sala de estar.'),
-(2, 'Señor, yo solo entré para limpiar la alfombra, el Sr. Blackwood ya estaba dormido.', 'El informe forense dice que murió antes de que usted entrara.', 'Nadie limpia alfombras a medianoche.', 'La alfombra no estaba sucia.');
+(2, 'Señor, yo solo entré para limpiar la alfombra, el Sr. Blackwood ya estaba dormido.', 'El informe forense dice que murió antes de que usted entrara.', 'Nadie limpia alfombras a medianoche.', 'La alfombra no estaba sucia.'),
+(3, 'Yo estuve en la biblioteca toda la tarde.', 'Las cámaras de seguridad te muestran en el pasillo a las 22:15.', 'El mayordomo dice que te vio.', 'Tu libro estaba en la sala de estar.');
