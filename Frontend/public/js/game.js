@@ -231,7 +231,7 @@ function selectSuspect(suspectId) {
 
 async function verifyCulprit() {
     if (!selectedSuspectId) {
-        showSimpleAlert('⚠️ Selección requerida', 'Por favor, selecciona un sospechoso primero.');
+        showModal('alert-modal');
         return;
     }
     
@@ -243,120 +243,18 @@ async function verifyCulprit() {
         const suspectName = suspect.name_suspect || 'El sospechoso';
         
         if (suspect.is_culprit) {
-            showSuccessDialog(suspectName);
+            document.getElementById('success-suspect-name').textContent = `${suspectName} es el culpable.`;
+            document.getElementById('success-level-text').textContent = `Nivel ${currentLevel} completado`;
+            showModal('success-modal');
         } else {
-            showRetryDialog(suspectName);
+            document.getElementById('retry-suspect-name').textContent = `${suspectName} no es el culpable.`;
+            showModal('retry-modal');
         }
         
     } catch (error) {
         console.error('Error verificando:', error);
-        showSimpleAlert('❌ Error', 'Error al verificar. Intenta de nuevo.');
+        showModal('alert-modal');
     }
-}
-
-function showSuccessDialog(suspectName) {
-    const modalHTML = `
-        <div class="modal is-active" id="success-modal">
-            <div class="modal-background"></div>
-            <div class="modal-card">
-                <header class="modal-card-head">
-                    <p class="modal-card-title">🎉 ¡Felicidades!</p>
-                </header>
-                <section class="modal-card-body">
-                    <div class="content has-text-centered">
-                        <h3 class="title is-4 mb-4">✅ ¡Correcto!</h3>
-                        <p class="is-size-5 mb-4">${suspectName} es el culpable.</p>
-                        <p class="mb-5">🎊 ¡Caso resuelto exitosamente!</p>
-                        
-                        <div class="notification is-success is-light">
-                            <p><strong>Nivel ${currentLevel} completado</strong></p>
-                        </div>
-                    </div>
-                </section>
-                <footer class="modal-card-foot is-justify-content-center">
-                    <button class="button is-primary mr-3" onclick="goToLevels()">
-                        <span class="icon">
-                            <i class="fas fa-list"></i>
-                        </span>
-                        <span>Volver a Niveles</span>
-                    </button>
-                    <button class="button is-info" onclick="restartLevel()">
-                        <span class="icon">
-                            <i class="fas fa-redo"></i>
-                        </span>
-                        <span>Reiniciar Nivel</span>
-                    </button>
-                </footer>
-            </div>
-        </div>
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
-}
-
-function showRetryDialog(suspectName) {
-    const modalHTML = `
-        <div class="modal is-active" id="retry-modal">
-            <div class="modal-background"></div>
-            <div class="modal-card">
-                <header class="modal-card-head">
-                    <p class="modal-card-title">❌ Incorrecto</p>
-                </header>
-                <section class="modal-card-body">
-                    <div class="content has-text-centered">
-                        <h3 class="title is-4 mb-4">🔍 Sigue investigando</h3>
-                        <p class="is-size-5 mb-4">${suspectName} no es el culpable.</p>
-                        <p class="mb-5">Revisa las evidencias y declaraciones cuidadosamente.</p>
-                        
-                        <div class="notification is-warning is-light">
-                            <p><strong>¿Qué deseas hacer?</strong></p>
-                        </div>
-                    </div>
-                </section>
-                <footer class="modal-card-foot is-justify-content-center">
-                    <button class="button is-warning mr-3" onclick="reselectSuspect()">
-                        <span class="icon">
-                            <i class="fas fa-user-edit"></i>
-                        </span>
-                        <span>Volver a Seleccionar</span>
-                    </button>
-                    <button class="button is-primary" onclick="goToLevels()">
-                        <span class="icon">
-                            <i class="fas fa-list"></i>
-                        </span>
-                        <span>Ir a Niveles</span>
-                    </button>
-                </footer>
-            </div>
-        </div>
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
-}
-
-function showSimpleAlert(title, message) {
-    const alertHTML = `
-        <div class="modal is-active" id="alert-modal">
-            <div class="modal-background"></div>
-            <div class="modal-card">
-                <header class="modal-card-head">
-                    <p class="modal-card-title">${title}</p>
-                </header>
-                <section class="modal-card-body">
-                    <div class="content has-text-centered">
-                        <p class="is-size-5">${message}</p>
-                    </div>
-                </section>
-                <footer class="modal-card-foot is-justify-content-center">
-                    <button class="button is-primary" onclick="closeModal('alert-modal')">
-                        <span>Aceptar</span>
-                    </button>
-                </footer>
-            </div>
-        </div>
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', alertHTML);
 }
 
 function reselectSuspect() {
@@ -386,10 +284,17 @@ function restartLevel() {
     window.location.reload();
 }
 
+function showModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.add('is-active');
+    }
+}
+
 function closeModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
-        modal.remove();
+        modal.classList.remove('is-active');
     }
 }
 
@@ -400,88 +305,9 @@ function setupEvents() {
     if (verifyBtn) {
         verifyBtn.addEventListener('click', verifyCulprit);
     }
-    
-    const codeButtons = document.querySelectorAll('.boton-code');
-    if (codeButtons.length > 0) {
-        console.log('✅ Botones de código detectados');
-    }
-}
-
-function addModalStyles() {
-    const style = document.createElement('style');
-    style.textContent = `
-        .modal-card {
-            width: 90%;
-            max-width: 500px;
-        }
-        
-        .modal-card-head {
-            justify-content: center;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .modal-card-title {
-            font-size: 1.5rem;
-            margin: 0;
-        }
-        
-        .modal-card-foot {
-            border-top: 2px solid rgba(255, 255, 255, 0.1);
-            padding: 1.5rem;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .modal-card-foot .button {
-            min-width: 180px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .modal-card-foot .button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .modal-card-body {
-            padding: 2rem;
-        }
-        
-        @media (max-width: 768px) {
-            .modal-card {
-                width: 95%;
-                margin: 0 10px;
-            }
-            
-            .modal-card-foot {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .modal-card-foot .button {
-                width: 100%;
-                max-width: 250px;
-                margin: 5px 0;
-            }
-            
-            .modal-card-foot .button.mr-3 {
-                margin-right: 0 !important;
-            }
-        }
-    `;
-    document.head.appendChild(style);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    addModalStyles();
-    
-    if (!document.querySelector('link[href*="fontawesome"]')) {
-        const faLink = document.createElement('link');
-        faLink.rel = 'stylesheet';
-        faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css';
-        document.head.appendChild(faLink);
-    }
-    
     initGame();
 });
 
