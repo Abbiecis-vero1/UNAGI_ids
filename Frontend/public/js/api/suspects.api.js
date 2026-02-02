@@ -1,35 +1,24 @@
 const suspectsBackendURL = 'http://localhost:3000/suspects';
 
-// ========== INICIALIZACIÓN ==========
 document.addEventListener('DOMContentLoaded', function() {
-    console.log("✅ suspects.api.js cargado");
     
-    // Verificar si estamos en la página de lista
     if (document.getElementById('suspects-table')) {
-        console.log("📋 Mostrando tabla de sospechosos");
         viewAllSuspects();
     }
     
-    // Verificar si estamos en la página de edición
     if (document.getElementById('form-edit-suspect')) {
-        console.log("📝 Página de edición detectada");
-        // Pequeño delay para asegurar que el DOM esté listo
         setTimeout(() => {
             initEditSuspectForm();
         }, 100);
     }
     
-    // Verificar si estamos en la página de agregar
     if (document.getElementById('form-add-suspect')) {
-        console.log("➕ Página de agregar detectada");
         initAddSuspectForm();
     }
 });
 
-// ========== VER TODOS LOS SOSPECHOSOS ==========
 async function viewAllSuspects() {
     try {
-        console.log("🌐 Obteniendo todos los sospechosos...");
         const response = await fetch(suspectsBackendURL);
         
         if (!response.ok) {
@@ -37,11 +26,9 @@ async function viewAllSuspects() {
         }
         
         const data = await response.json();
-        console.log(`📊 ${data.length} sospechosos obtenidos`);
         
         const table = document.getElementById("suspects-table");
         if (!table) {
-            console.error("❌ No se encontró la tabla con ID 'suspects-table'");
             return;
         }
         
@@ -73,17 +60,13 @@ async function viewAllSuspects() {
             table.appendChild(row);
         });
 
-        console.log("✅ Tabla de sospechosos actualizada");
 
     } catch (error) {
-        console.error("❌ Error cargando sospechosos:", error);
         alert("Error al cargar la lista de sospechosos");
     }
 }
 
-// ========== AGREGAR SOSPECHOSO ==========
 function initAddSuspectForm() {
-    console.log("🔧 Inicializando formulario de agregar");
     
     const formAdd = document.getElementById('form-add-suspect');
     if (formAdd) {
@@ -91,15 +74,11 @@ function initAddSuspectForm() {
             e.preventDefault();
             handleAddSuspectSubmit();
         });
-        console.log("✅ Formulario de agregar configurado");
     } else {
-        console.error("❌ No se encontró el formulario de agregar");
     }
 }
 
-// ========== MANEJAR CREACIÓN ==========
 async function handleAddSuspectSubmit() {
-    console.log("🔄 Iniciando creación de nuevo sospechoso");
     
     try {
         const name_suspect = document.getElementById('add-name_suspect').value.trim();
@@ -107,10 +86,7 @@ async function handleAddSuspectSubmit() {
         const motive = document.getElementById('add-motive')?.value.trim() || '';
         const evidence_text = document.getElementById('add-evidence_text')?.value.trim() || '';
         const is_culprit = document.getElementById('add-is_culprit')?.value || 'false';
-        
-        console.log("📝 Datos del nuevo sospechoso:");
-        console.log("   name_suspect:", name_suspect);
-        
+                
         if (!name_suspect) {
             alert("⚠️ El Nombre del sospechoso es obligatorio");
             document.getElementById('add-name_suspect').focus();
@@ -124,9 +100,7 @@ async function handleAddSuspectSubmit() {
             evidence_text: evidence_text || null,
             is_culprit: is_culprit === "true"
         };
-        
-        console.log("📤 Enviando al backend...");
-        
+                
         const response = await fetch(suspectsBackendURL, {
             method: 'POST',
             headers: { 
@@ -136,7 +110,6 @@ async function handleAddSuspectSubmit() {
             body: JSON.stringify(newSuspect)
         });
         
-        console.log("📡 Respuesta del servidor - Status:", response.status);
         
         if (response.ok) {
             const result = await response.json();
@@ -160,29 +133,21 @@ async function handleAddSuspectSubmit() {
     }
 }
 
-// ========== PREPARAR EDICIÓN ==========
 function prepareEditSuspect(suspectId) {
-    console.log("📝 Editando sospechoso ID:", suspectId);
     localStorage.setItem("suspectEditID", suspectId);
     window.location.href = "../admin/edit-suspects.html";
 }
 
-// ========== INICIAR FORMULARIO EDICIÓN ==========
 async function initEditSuspectForm() {
-    console.log("🔧 Inicializando formulario de edición");
     
-    // Obtener el ID del localStorage
     const suspectId = localStorage.getItem("suspectEditID");
-    console.log("🔍 ID del sospechoso a editar:", suspectId);
     
     if (!suspectId) {
-        console.error("❌ No se encontró suspectEditID en localStorage");
         alert("No se encontró el sospechoso a editar");
         window.location.href = "edit-level.html#tab-sospechosos";
         return;
     }
     
-    // Verificar que el formulario existe
     const form = document.getElementById("form-edit-suspect");
     if (!form) {
         console.error("❌ No se encontró el formulario con ID 'form-edit-suspect'");
@@ -206,7 +171,6 @@ async function initEditSuspectForm() {
             return;
         }
         
-        // Llenar los campos del formulario
         document.getElementById("edit-name_suspect").value = suspect.name_suspect || "";
         document.getElementById("edit-relation").value = suspect.relation || "";
         document.getElementById("edit-motive").value = suspect.motive || "";
@@ -215,7 +179,6 @@ async function initEditSuspectForm() {
         
         console.log("✅ Formulario llenado con datos del sospechoso");
         
-        // Configurar el evento submit
         form.addEventListener("submit", async function(e) {
             e.preventDefault();
             await handleEditSuspectSubmit(suspectId);
@@ -229,7 +192,6 @@ async function initEditSuspectForm() {
     }
 }
 
-// ========== MANEJAR ACTUALIZACIÓN ==========
 async function handleEditSuspectSubmit(suspectId) {
     console.log("🔄 Actualizando sospechoso ID:", suspectId);
     
@@ -262,9 +224,7 @@ async function handleEditSuspectSubmit(suspectId) {
             evidence_text: evidence_text || null,
             is_culprit: is_culprit === "true"
         };
-        
-        console.log("📤 Enviando actualización...");
-        
+                
         const response = await fetch(`${suspectsBackendURL}/${suspectId}`, {
             method: 'PUT',
             headers: { 
@@ -304,7 +264,6 @@ async function handleEditSuspectSubmit(suspectId) {
     }
 }
 
-// ========== ELIMINAR SOSPECHOSO ==========
 function prepareDeleteSuspect(suspectId) {
     if (confirm(`⚠️ ¿Estás seguro de eliminar al sospechoso con ID ${suspectId}?`)) {
         deleteSuspect(suspectId);
@@ -313,7 +272,6 @@ function prepareDeleteSuspect(suspectId) {
 
 async function deleteSuspect(suspectId) {
     try {
-        console.log("🗑️ Eliminando sospechoso ID:", suspectId);
         
         const response = await fetch(`${suspectsBackendURL}/${suspectId}`, {
             method: 'DELETE'
@@ -333,7 +291,7 @@ async function deleteSuspect(suspectId) {
     }
 }
 
-// ========== EXPORTAR FUNCIONES PARA HTML ==========
+// funciones para html
 window.prepareEditSuspect = prepareEditSuspect;
 window.prepareDeleteSuspect = prepareDeleteSuspect;
 window.handleAddSuspectSubmit = handleAddSuspectSubmit;
