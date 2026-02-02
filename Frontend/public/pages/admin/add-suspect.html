@@ -48,63 +48,51 @@
         </div>
 
         <div class="container is-fluid">
-            <form id="form-add-suspect" class="box">
-                <div class="columns">
-                    <div class="column">
-                        <div class="field">
-                            <label class="label">ID Caso *</label>
-                            <div class="control">
-                                <div class="select is-fullwidth">
-                                    <select id="add-case_id" required>
-                                        <option value="">Cargando casos...</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="field">
-                            <label class="label">Nombre del Sospechoso *</label>
-                            <div class="control">
-                                <input class="input" type="text" id="add-name_suspect" required placeholder="Nombre completo del sospechoso">
-                            </div>
-                        </div>
-                        
-                        <div class="field">
-                            <label class="label">Relación con la Víctima</label>
-                            <div class="control">
-                                <input class="input" type="text" id="add-relation" placeholder="Ej: Vecino, Colega, Familiar">
-                            </div>
-                        </div>
-                        
-                        <div class="field">
-                            <label class="label">Motivo</label>
-                            <div class="control">
-                                <textarea class="textarea" id="add-motive" rows="3" placeholder="Posible motivo o razón del crimen"></textarea>
-                            </div>
-                        </div>
-                        
-                        <div class="field">
-                            <label class="label">Evidencia</label>
-                            <div class="control">
-                                <textarea class="textarea" id="add-evidence_text" rows="3" placeholder="Evidencia encontrada contra el sospechoso"></textarea>
-                            </div>
-                        </div>
-
-                        <div class="field">
-                            <label class="label">¿Es culpable? *</label>
-                            <div class="control">
-                                <div class="select is-fullwidth">
-                                    <select id="add-is_culprit" required>
-                                        <option value="false">No</option>
-                                        <option value="true">Sí</option>
-                                    </select>
-                                </div>
-                            </div>
+            <form id="form-add-suspect">
+                <div class="field">
+                    <label class="label">Nombre del Sospechoso *</label>
+                    <div class="control">
+                        <input class="input" type="text" id="add-name_suspect" name="name_suspect" 
+                            placeholder="Nombre completo" required>
+                    </div>
+                </div>
+                
+                <div class="field">
+                    <label class="label">Relación con la víctima</label>
+                    <div class="control">
+                        <input class="input" type="text" id="add-relation" name="relation" 
+                            placeholder="Ej: Amigo, Familiar, Colega">
+                    </div>
+                </div>
+                
+                <div class="field">
+                    <label class="label">Motivo</label>
+                    <div class="control">
+                        <input class="input" type="text" id="add-motive" name="motive" 
+                            placeholder="Motivo del posible crimen">
+                    </div>
+                </div>
+                
+                <div class="field">
+                    <label class="label">Evidencia</label>
+                    <div class="control">
+                        <textarea class="textarea" id="add-evidence_text" name="evidence_text" 
+                                placeholder="Descripción de la evidencia"></textarea>
+                    </div>
+                </div>
+                
+                <div class="field">
+                    <label class="label">¿Es culpable?</label>
+                    <div class="control">
+                        <div class="select">
+                            <select id="add-is_culprit" name="is_culprit">
+                                <option value="false">No</option>
+                                <option value="true">Sí</option>
+                            </select>
                         </div>
                     </div>
                 </div>
-            </form>
-            
+            </form>            
             <div class="notification is-dark mt-5">
                 <div class="content is-small">
                     <p><strong>Notas:</strong></p>

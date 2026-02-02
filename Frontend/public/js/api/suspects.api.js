@@ -1,22 +1,27 @@
 const suspectsBackendURL = 'http://localhost:3000/suspects';
 
 // ========== INICIALIZACIÓN ==========
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
     console.log("✅ suspects.api.js cargado");
     
+    // Verificar si estamos en la página de lista
     if (document.getElementById('suspects-table')) {
         console.log("📋 Mostrando tabla de sospechosos");
         viewAllSuspects();
     }
     
+    // Verificar si estamos en la página de edición
     if (document.getElementById('form-edit-suspect')) {
-        console.log("📝 Inicializando formulario de edición");
-        initEditSuspectForm();
+        console.log("📝 Página de edición detectada");
+        // Pequeño delay para asegurar que el DOM esté listo
+        setTimeout(() => {
+            initEditSuspectForm();
+        }, 100);
     }
     
-    // INICIALIZAR FORMULARIO DE AGREGAR
+    // Verificar si estamos en la página de agregar
     if (document.getElementById('form-add-suspect')) {
-        console.log("➕ Inicializando formulario de agregar");
+        console.log("➕ Página de agregar detectada");
         initAddSuspectForm();
     }
 });
@@ -24,27 +29,33 @@ document.addEventListener('DOMContentLoaded', () => {
 // ========== VER TODOS LOS SOSPECHOSOS ==========
 async function viewAllSuspects() {
     try {
-        const response = await fetch(`${suspectsBackendURL}/case/1`);
+        console.log("🌐 Obteniendo todos los sospechosos...");
+        const response = await fetch(suspectsBackendURL);
         
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
         
         const data = await response.json();
-        const table = document.getElementById("suspects-table");
+        console.log(`📊 ${data.length} sospechosos obtenidos`);
         
-        if (!table) return;
+        const table = document.getElementById("suspects-table");
+        if (!table) {
+            console.error("❌ No se encontró la tabla con ID 'suspects-table'");
+            return;
+        }
         
         table.innerHTML = "";
 
         data.forEach(suspect => {
-            const row = document.createElement("tr");//<td>${suspect.case_id}</td> lo saque pq hay q quitarlo de la lista y otros
+            const row = document.createElement("tr");
             row.innerHTML = `
                 <td>${suspect.id}</td>
                 <td>${suspect.name_suspect || ''}</td>
                 <td>${suspect.relation || ''}</td>
                 <td>${suspect.motive || ''}</td>
                 <td>${suspect.evidence_text || ''}</td>
+                <td>${suspect.case_id || ''}</td>
                 <td>${suspect.is_culprit ? 'Sí' : 'No'}</td>
                 
                 <td>
@@ -62,26 +73,18 @@ async function viewAllSuspects() {
             table.appendChild(row);
         });
 
+        console.log("✅ Tabla de sospechosos actualizada");
+
     } catch (error) {
-        console.error("Error cargando sospechosos:", error);
+        console.error("❌ Error cargando sospechosos:", error);
         alert("Error al cargar la lista de sospechosos");
     }
 }
 
 // ========== AGREGAR SOSPECHOSO ==========
-
-// Inicializar formulario de agregar
 function initAddSuspectForm() {
-    console.log("🔧 Configurando formulario de agregar sospechoso");
+    console.log("🔧 Inicializando formulario de agregar");
     
-    // Configurar el botón de crear
-    const createButton = document.getElementById('btn-crear-sospechoso');
-    if (createButton) {
-        createButton.addEventListener('click', handleAddSuspectSubmit);
-        console.log("✅ Botón 'Crear Sospechoso' configurado");
-    }
-    
-    // También permitir submit del formulario
     const formAdd = document.getElementById('form-add-suspect');
     if (formAdd) {
         formAdd.addEventListener('submit', function(e) {
@@ -89,73 +92,41 @@ function initAddSuspectForm() {
             handleAddSuspectSubmit();
         });
         console.log("✅ Formulario de agregar configurado");
+    } else {
+        console.error("❌ No se encontró el formulario de agregar");
     }
 }
 
-// Manejar la creación de nuevo sospechoso
-async function handleAddSuspectSubmit(e) {
-    if (e) e.preventDefault();
-    
+// ========== MANEJAR CREACIÓN ==========
+async function handleAddSuspectSubmit() {
     console.log("🔄 Iniciando creación de nuevo sospechoso");
     
-    // Obtener botón y deshabilitarlo
-    const button = document.getElementById('btn-crear-sospechoso');
-    const originalText = button ? button.innerHTML : '';
-    
-    if (button) {
-        button.disabled = true;
-        button.innerHTML = '<span class="icon"><i class="fas fa-spinner fa-spin"></i></span><span>Creando...</span>';
-    }
-    
     try {
-        // OBTENER VALORES DEL FORMULARIO
-        const case_id = document.getElementById('add-case_id').value.trim();
         const name_suspect = document.getElementById('add-name_suspect').value.trim();
-        const relation = document.getElementById('add-relation').value.trim();
-        const motive = document.getElementById('add-motive').value.trim();
-        const evidence_text = document.getElementById('add-evidence_text').value.trim();
-        const is_culprit = document.getElementById('add-is_culprit').value;
+        const relation = document.getElementById('add-relation')?.value.trim() || '';
+        const motive = document.getElementById('add-motive')?.value.trim() || '';
+        const evidence_text = document.getElementById('add-evidence_text')?.value.trim() || '';
+        const is_culprit = document.getElementById('add-is_culprit')?.value || 'false';
         
         console.log("📝 Datos del nuevo sospechoso:");
-        console.log("   case_id:", case_id);
-        console.log("   name:", name_suspect);
-        console.log("   relation:", relation);
-        console.log("   is_culprit:", is_culprit);
-        
-        // VALIDACIONES
-        if (!case_id) {
-            alert("⚠️ El Case ID es obligatorio");
-            document.getElementById('add-case_id').focus();
-            throw new Error("Case ID requerido");
-        }
+        console.log("   name_suspect:", name_suspect);
         
         if (!name_suspect) {
             alert("⚠️ El Nombre del sospechoso es obligatorio");
             document.getElementById('add-name_suspect').focus();
-            throw new Error("Nombre requerido");
+            return;
         }
         
-        // Convertir case_id a número
-        const caseIdNum = parseInt(case_id);
-        if (isNaN(caseIdNum) || caseIdNum <= 0) {
-            alert("⚠️ El Case ID debe ser un número positivo");
-            document.getElementById('add-case_id').focus();
-            throw new Error("Case ID inválido");
-        }
-        
-        // PREPARAR DATOS PARA EL BACKEND
         const newSuspect = {
-            case_id: caseIdNum,
-            name: name_suspect,
+            name_suspect: name_suspect,
             relation: relation || null,
             motive: motive || null,
             evidence_text: evidence_text || null,
             is_culprit: is_culprit === "true"
         };
         
-        console.log("📤 Enviando nuevo sospechoso al backend:", newSuspect);
+        console.log("📤 Enviando al backend...");
         
-        // ENVIAR AL BACKEND (método POST)
         const response = await fetch(suspectsBackendURL, {
             method: 'POST',
             headers: { 
@@ -167,50 +138,25 @@ async function handleAddSuspectSubmit(e) {
         
         console.log("📡 Respuesta del servidor - Status:", response.status);
         
-        // PROCESAR RESPUESTA
         if (response.ok) {
             const result = await response.json();
             console.log("✅ Sospechoso creado:", result);
             
             alert("✅ Sospechoso creado correctamente");
             
-            // Redirigir a la lista después de 1 segundo
             setTimeout(() => {
                 window.location.href = "edit-level.html#tab-sospechosos";
             }, 1000);
             
         } else {
-            // Leer error del servidor
             const errorData = await response.json();
             console.error("❌ Error del servidor:", errorData);
-            
-            // Mostrar mensaje de error específico
-            if (errorData.message) {
-                alert(`❌ Error: ${errorData.message}`);
-            } else if (errorData.error) {
-                alert(`❌ Error: ${errorData.error}`);
-            } else {
-                alert(`❌ Error ${response.status}: No se pudo crear el sospechoso`);
-            }
-            
-            throw new Error(`Error del servidor: ${JSON.stringify(errorData)}`);
+            alert(`❌ Error: ${errorData.message || 'No se pudo crear el sospechoso'}`);
         }
         
     } catch (error) {
         console.error("❌ Error creando sospechoso:", error);
-        
-        // Solo mostrar alerta si no es un error de validación (esos ya mostraron alerta)
-        if (!error.message.includes("requerido") && !error.message.includes("inválido")) {
-            alert("❌ Error al crear el sospechoso. Verifica la consola para más detalles.");
-        }
-        
-    } finally {
-        // Restaurar botón
-        if (button) {
-            button.disabled = false;
-            button.innerHTML = originalText;
-        }
-        console.log("🏁 Proceso de creación finalizado");
+        alert("❌ Error al crear el sospechoso");
     }
 }
 
@@ -225,118 +171,100 @@ function prepareEditSuspect(suspectId) {
 async function initEditSuspectForm() {
     console.log("🔧 Inicializando formulario de edición");
     
+    // Obtener el ID del localStorage
     const suspectId = localStorage.getItem("suspectEditID");
+    console.log("🔍 ID del sospechoso a editar:", suspectId);
     
     if (!suspectId) {
-        alert("❌ No se encontró el sospechoso a editar");
+        console.error("❌ No se encontró suspectEditID en localStorage");
+        alert("No se encontró el sospechoso a editar");
         window.location.href = "edit-level.html#tab-sospechosos";
         return;
     }
-
+    
+    // Verificar que el formulario existe
+    const form = document.getElementById("form-edit-suspect");
+    if (!form) {
+        console.error("❌ No se encontró el formulario con ID 'form-edit-suspect'");
+        return;
+    }
+    
     try {
-        console.log("📡 Obteniendo datos del sospechoso ID:", suspectId);
+        console.log(`🌐 Obteniendo datos del sospechoso ${suspectId}...`);
         const response = await fetch(`${suspectsBackendURL}/${suspectId}`);
         
         if (!response.ok) {
-            throw new Error(`Error al obtener datos: ${response.status}`);
+            throw new Error(`Error ${response.status} al obtener datos`);
         }
         
         const suspect = await response.json();
-        console.log("📦 Datos recibidos del sospechoso:", suspect);
+        console.log("📦 Datos recibidos:", suspect);
         
-        // ========== CARGAR CASOS EN EL SELECT ==========
-        const caseSelect = document.getElementById("edit-case_id");
-        if (caseSelect && caseSelect.tagName === 'SELECT') {
-            console.log("🔍 Cargando casos en el select...");
-            await populateCasesSelect(caseSelect, suspect.case_id);
+        if (!suspect) {
+            alert("❌ Sospechoso no encontrado");
+            window.location.href = "edit-level.html#tab-sospechosos";
+            return;
         }
         
-        // LLENAR EL RESTO DE CAMPOS
+        // Llenar los campos del formulario
         document.getElementById("edit-name_suspect").value = suspect.name_suspect || "";
         document.getElementById("edit-relation").value = suspect.relation || "";
         document.getElementById("edit-motive").value = suspect.motive || "";
         document.getElementById("edit-evidence_text").value = suspect.evidence_text || "";
         document.getElementById("edit-is_culprit").value = suspect.is_culprit ? "true" : "false";
         
-        console.log("✅ Campos del formulario llenados correctamente");
+        console.log("✅ Formulario llenado con datos del sospechoso");
         
-        // CONFIGURAR EVENTO SUBMIT
-        const formEdit = document.getElementById("form-edit-suspect");
-        if (formEdit) {
-            console.log("🔗 Configurando evento submit en el formulario");
-            formEdit.removeEventListener("submit", handleEditSuspectSubmit);
-            formEdit.addEventListener("submit", handleEditSuspectSubmit);
-        }
-
+        // Configurar el evento submit
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            await handleEditSuspectSubmit(suspectId);
+        });
+        
+        console.log("✅ Formulario de edición configurado correctamente");
+        
     } catch (error) {
-        console.error("❌ Error cargando datos:", error);
-        alert("Error al cargar datos del sospechoso");
+        console.error("❌ Error cargando datos del sospechoso:", error);
+        alert("Error al cargar los datos del sospechoso");
     }
 }
 
 // ========== MANEJAR ACTUALIZACIÓN ==========
-async function handleEditSuspectSubmit(e) {
-    e.preventDefault();
-    console.log("🔄 Iniciando actualización de sospechoso");
+async function handleEditSuspectSubmit(suspectId) {
+    console.log("🔄 Actualizando sospechoso ID:", suspectId);
     
-    // Deshabilitar botón para evitar doble envío
-    const submitBtn = document.querySelector('button[form="form-edit-suspect"]');
+    const submitBtn = document.querySelector('button[type="submit"]');
     if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span class="icon"><i class="fas fa-spinner fa-spin"></i></span><span>Guardando...</span>';
     }
     
-    const suspectId = localStorage.getItem("suspectEditID");
-    
-    if (!suspectId) {
-        alert("❌ Error: No se encontró el sospechoso a editar");
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span class="icon"><i class="fas fa-save"></i></span><span>Guardar Cambios</span>';
-        }
-        return;
-    }
-
     try {
-        // OBTENER VALORES DEL FORMULARIO
-        const case_id = document.getElementById("edit-case_id").value.trim();
         const name_suspect = document.getElementById("edit-name_suspect").value.trim();
-        const relation = document.getElementById("edit-relation").value.trim();
-        const motive = document.getElementById("edit-motive").value.trim();
-        const evidence_text = document.getElementById("edit-evidence_text").value.trim();
-        const is_culprit = document.getElementById("edit-is_culprit").value;
+        const relation = document.getElementById("edit-relation")?.value.trim() || '';
+        const motive = document.getElementById("edit-motive")?.value.trim() || '';
+        const evidence_text = document.getElementById("edit-evidence_text")?.value.trim() || '';
+        const is_culprit = document.getElementById("edit-is_culprit")?.value || 'false';
         
-        console.log("📝 Datos del formulario:");
-        console.log("   case_id:", case_id);
-        console.log("   name:", name_suspect);
-        console.log("   is_culprit:", is_culprit);
-        
-        // VALIDACIONES BÁSICAS
-        if (!case_id) {
-            alert("⚠️ El Case ID es obligatorio");
-            document.getElementById("edit-case_id").focus();
-            throw new Error("Case ID requerido");
-        }
+        console.log("📝 Datos a actualizar:");
+        console.log("   name_suspect:", name_suspect);
         
         if (!name_suspect) {
             alert("⚠️ El Nombre del sospechoso es obligatorio");
             document.getElementById("edit-name_suspect").focus();
-            throw new Error("Nombre requerido");
+            return;
         }
         
-        // PREPARAR DATOS PARA EL BACKEND
         const dataUpdate = {
-            case_id: parseInt(case_id),
-            name: name_suspect,
+            name_suspect: name_suspect,
             relation: relation || null,
             motive: motive || null,
             evidence_text: evidence_text || null,
             is_culprit: is_culprit === "true"
         };
         
-        console.log("📤 Enviando datos al backend:", dataUpdate);
+        console.log("📤 Enviando actualización...");
         
-        // ENVIAR AL BACKEND
         const response = await fetch(`${suspectsBackendURL}/${suspectId}`, {
             method: 'PUT',
             headers: { 
@@ -346,51 +274,33 @@ async function handleEditSuspectSubmit(e) {
             body: JSON.stringify(dataUpdate)
         });
         
-        console.log("📡 Respuesta del servidor - Status:", response.status);
+        console.log("📡 Respuesta - Status:", response.status);
         
-        // PROCESAR RESPUESTA
         if (response.ok) {
             const result = await response.json();
-            console.log("✅ Éxito del servidor:", result);
+            console.log("✅ Sospechoso actualizado:", result);
             
             alert("✅ Sospechoso actualizado correctamente");
             localStorage.removeItem("suspectEditID");
             
-            // Redirigir después de 1 segundo
             setTimeout(() => {
                 window.location.href = "edit-level.html#tab-sospechosos";
             }, 1000);
             
         } else {
-            // Leer error del servidor
             const errorData = await response.json();
             console.error("❌ Error del servidor:", errorData);
-            
-            if (errorData.message) {
-                alert(`❌ Error: ${errorData.message}`);
-            } else if (errorData.error) {
-                alert(`❌ Error: ${errorData.error}`);
-            } else {
-                alert(`❌ Error ${response.status}: No se pudieron guardar los cambios`);
-            }
-            
-            throw new Error(`Error del servidor: ${JSON.stringify(errorData)}`);
+            alert(`❌ Error: ${errorData.message || 'No se pudo actualizar el sospechoso'}`);
         }
         
     } catch (error) {
-        console.error("❌ Error en la actualización:", error);
-        
-        if (!error.message.includes("requerido")) {
-            alert("❌ Error al guardar los cambios. Verifica la consola para más detalles.");
-        }
-        
+        console.error("❌ Error actualizando sospechoso:", error);
+        alert("❌ Error al actualizar el sospechoso");
     } finally {
-        // Restaurar botón
         if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span class="icon"><i class="fas fa-save"></i></span><span>Guardar Cambios</span>';
         }
-        console.log("🏁 Proceso de actualización finalizado");
     }
 }
 
@@ -423,115 +333,7 @@ async function deleteSuspect(suspectId) {
     }
 }
 
-// ========== CARGAR CASOS DISPONIBLES ==========
-async function loadAvailableCases() {
-    try {
-        console.log("📡 Obteniendo lista de casos disponibles...");
-        const response = await fetch(casesBackendURL);
-        
-        if (!response.ok) {
-            throw new Error(`Error HTTP: ${response.status}`);
-        }
-        
-        const cases = await response.json();
-        console.log(`📊 ${cases.length} casos obtenidos`);
-        return cases;
-        
-    } catch (error) {
-        console.error("❌ Error cargando casos:", error);
-        // Si falla, devolver un array vacío o con un caso por defecto
-        return [{ id: 1, name: "Caso 1" }];
-    }
-}
-
-// ========== LLENAR SELECT CON CASOS ==========
-async function populateCasesSelect(selectElement, selectedCaseId = null) {
-    try {
-        // Obtener casos disponibles
-        const cases = await loadAvailableCases();
-        
-        // Limpiar select
-        selectElement.innerHTML = '';
-        
-        // Agregar opción por defecto
-        const defaultOption = document.createElement('option');
-        defaultOption.value = '';
-        defaultOption.textContent = 'Selecciona un caso...';
-        defaultOption.disabled = true;
-        defaultOption.selected = !selectedCaseId;
-        selectElement.appendChild(defaultOption);
-        
-        // Agregar cada caso como opción
-        cases.forEach(caso => {
-            const option = document.createElement('option');
-            option.value = caso.id;
-            option.textContent = `${caso.id}`;
-            
-            // Seleccionar si coincide con el caso actual
-            if (selectedCaseId && caso.id == selectedCaseId) {
-                option.selected = true;
-            }
-            
-            selectElement.appendChild(option);
-        });
-        
-        console.log(`✅ Select de casos cargado con ${cases.length} opciones`);
-        
-        // Si hay un caso seleccionado pero no está en la lista, agregarlo
-        if (selectedCaseId && !cases.some(c => c.id == selectedCaseId)) {
-            const extraOption = document.createElement('option');
-            extraOption.value = selectedCaseId;
-            extraOption.textContent = `Caso ${selectedCaseId} (no disponible)`;
-            extraOption.selected = true;
-            extraOption.disabled = true;
-            selectElement.appendChild(extraOption);
-            
-            console.warn(`⚠️ El caso ${selectedCaseId} no está disponible en la lista`);
-        }
-        
-    } catch (error) {
-        console.error("❌ Error poblando select de casos:", error);
-        
-        // En caso de error, poner opción por defecto
-        selectElement.innerHTML = '';
-        const errorOption = document.createElement('option');
-        errorOption.value = '';
-        errorOption.textContent = 'Error cargando casos';
-        errorOption.disabled = true;
-        selectElement.appendChild(errorOption);
-    }
-}
-
-async function initAddSuspectForm() {
-    console.log("🔧 Configurando formulario de agregar sospechoso");
-    
-    // ========== CARGAR CASOS EN EL SELECT ==========
-    const caseSelect = document.getElementById('add-case_id');
-    if (caseSelect && caseSelect.tagName === 'SELECT') {
-        console.log("🔍 Cargando casos en el select de agregar...");
-        await populateCasesSelect(caseSelect);
-    }
-    
-    // Configurar el botón de crear
-    const createButton = document.getElementById('btn-crear-sospechoso');
-    if (createButton) {
-        createButton.addEventListener('click', handleAddSuspectSubmit);
-        console.log("✅ Botón 'Crear Sospechoso' configurado");
-    }
-    
-    // También permitir submit del formulario
-    const formAdd = document.getElementById('form-add-suspect');
-    if (formAdd) {
-        formAdd.addEventListener('submit', function(e) {
-            e.preventDefault();
-            handleAddSuspectSubmit();
-        });
-        console.log("✅ Formulario de agregar configurado");
-    }
-}
-
-
-// ========== EXPORTAR FUNCIONES ==========
+// ========== EXPORTAR FUNCIONES PARA HTML ==========
 window.prepareEditSuspect = prepareEditSuspect;
 window.prepareDeleteSuspect = prepareDeleteSuspect;
 window.handleAddSuspectSubmit = handleAddSuspectSubmit;

@@ -64,7 +64,7 @@
     </header>
     <section class="section cont-general">
         <div class="container has-text-centered mb-6">
-        <h1 class="title has-text-white mb-2 mt-2">Nivel 1: Nombre del juego</h1>
+        <h1 class="title has-text-white mb-2 mt-2" id="game-title">Nivel 1: Nombre del juego</h1>
         </div>
         
         <div class="container">
@@ -77,6 +77,9 @@
                             <p id="case-scene"></p>
                             <p id="case-cause"></p>
                             <p id="case-peculiar"></p>
+                            <!-- Elementos adicionales -->
+                            <p><strong>Hora de muerte:</strong> <span id="case-time-from"></span> - <span id="case-time-to"></span></p>
+                            <p><strong>Código secreto:</strong> <span id="case-puzzle-code"></span></p>
                     </div>
                 </div>
             
@@ -85,8 +88,8 @@
                         <h2 class="title is-4 mb-4">Sospechosos</h2>
                         <div class="columns is-variable is-3" id="game-suspects-container">
                             <!-- Se cargarán dinámicamente desde la API -->
-                            <div class="column">
-                                <div class="loading-container">
+                            <div class="column is-12">
+                                <div class="loading-container has-text-centered">
                                     <p class="has-text-grey">Cargando sospechosos...</p>
                                 </div>
                             </div>
@@ -160,11 +163,11 @@
                                 <div class="column is-4"><button class="button boton-code is-fullwidth">9</button></div>
 
                                 <div class="column is-4">
-                                    <button class="button is-fullwidth is-light" >C</button>
+                                    <button class="button is-fullwidth is-light" id="btn-clear-code">C</button>
                                 </div>
                                 <div class="column is-4"><button class="button boton-code is-fullwidth">0</button></div>
                                 <div class="column is-4">
-                                    <button class="button is-fullwidth is-primary">↵</button>
+                                    <button class="button is-fullwidth is-primary" id="btn-submit-code">↵</button>
                                 </div>
                             </div>
                         </div>
@@ -202,42 +205,24 @@
                 </div>
             </div>
         </div>
-        <!--CONTENEDOR DECISION FINAL-->
-        <div class="container mt-5">
+        <!--CONTENEDOR DECISION FINAL - VERSIÓN DINÁMICA -->
+        <div class="container mt-5" id="final-section">
             <div class="columns">
                 <div class="caja__sospechoso column">       
                     <div class="panel-interno p-5"> 
-                        <h2 class="title is-4 mb-4">Sospechosos</h2>
+                        <h2 class="title is-4 mb-4">¿Quién es el culpable?</h2>
                         <p class="has-text-white mb-5">Selecciona quien es el culpable segun lo recolectado</p> 
-                        <div class="columns is-variable is-3"> 
-                            <div class="column">
-                                <div class="tarjeta p-4" style="background-color: var(--third-color);">
-                                    <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
-                                    <p><strong>Relación:</strong> Asistente del curador</p>
-                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
-                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
-                                </div>
-                            </div>
-                            <div class="column">
-                                <div class="tarjeta p-4" style="background-color: var(--third-color);">
-                                    <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
-                                    <p><strong>Relación:</strong> Asistente del curador</p>
-                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
-                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
-                                </div>
-                            </div>
-                            <div class="column">
-                                <div class="tarjeta p-4" style="background-color: var(--third-color);">
-                                    <h3 class="title is-5 has-text-white has-text-centered">SOSPECHOSO 1</h3>
-                                    <p><strong>Relación:</strong> Asistente del curador</p>
-                                    <p><strong>Motivo:</strong> Recientemente despedida</p>
-                                    <p><strong>Evidencia:</strong> Huellas en la vitrina</p>
+                        <div class="columns is-variable is-3" id="final-suspects-container">
+                            <!-- Se cargarán dinámicamente los mismos sospechosos -->
+                            <div class="column is-12">
+                                <div class="loading-container has-text-centered">
+                                    <p class="has-text-grey">Los sospechosos aparecerán aquí...</p>
                                 </div>
                             </div>
                         </div>
-                            <div class="buttons mt-2">
-                                <button class="button is-success">Verificar Sospechoso</button>
-                            </div>
+                        <div class="buttons mt-2">
+                            <button class="button is-success" id="btn-verify-culprit" disabled>Verificar Culpable</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -253,7 +238,6 @@
                     <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a><br>
                     <a class="p-footer" href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F&is_from_rle">@lu</a>
                 </div>
-                   <img src="../img/lofk.png" class="img-footer" alt="">
                 <div class="column">
                     <h4>Inspiraciones:</h4>
                     <p id="p-footer">Criminal Minds</p>
@@ -262,8 +246,7 @@
                     <p id="p-footer">Twin Peaks</p>
                 </div>
                 <div class="column is-narrow">
-                    <img src="../img/lofk.png" class="img-footer" alt="">
-                                        
+                    <img src="../img/lofk.png" class="img-footer" alt="">                   
                 </div>
                 <div class="column">
                     <h4>Contacto:</h4>

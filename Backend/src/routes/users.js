@@ -84,10 +84,12 @@ router.post("/", async (req, res) => {
 });
 
 /*
-curl --header "Content-Type: application/json" \   
---request PUT \
---data '{"name":"Max Corregido", "country":"Argentina", "birth_date":"2005-10-10", "email":"max@nuevo.com", "password":"789"}' \  
-http://localhost:3000/users/5 */
+curl --header "Content-Type: application/json" \
+    --request POST \
+    --data '{"name":"max", "country":"argentina", "birth_date":"2005-11-05", "email":"max@gmail", "password":"123"}' \
+    http://localhost:3000/users
+*/
+
 router.put("/:id", async (req, res) => {
     try{
         const { name, country, birth_date, email, password, role } = req.body;
