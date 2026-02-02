@@ -2,21 +2,26 @@ import { pool } from "../db.js";
 
 const Interrogation = {
     getByCaseId: async (caseId) => {
-        let query = `
-            SELECT 
-                i.*, 
-                s.name_suspect AS suspect_name
-            FROM interrogations i
-            JOIN suspects s ON i.suspect_id = s.id`;
-        
-        const values = [];
-        if (caseId) {
-            query += ` WHERE s.case_id = $1`;
-            values.push(caseId);
+        try {
+            const query = `
+                SELECT 
+                    i.*,
+                    i.suspect_id,
+                    i.statement_text,
+                    i.correct_contradiction,
+                    i.wrong_option_1,
+                    i.wrong_option_2,
+                    s.name_suspect AS suspect_name
+                FROM interrogations i
+                JOIN suspects s ON i.suspect_id = s.id
+                WHERE s.case_id = $1`;
+            
+             const { rows } = await pool.query(query, [caseId]);
+            return rows;
+        } catch (error) {
+            console.error("Error en DB:", error);
+            throw error; 
         }
-
-        const { rows } = await pool.query(query, [caseId]);
-        return rows;
     },
 
     create: async (data) => {

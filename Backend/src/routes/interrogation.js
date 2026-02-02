@@ -3,30 +3,6 @@ import Interrogation from "../models/interrogation.model.js";
 
 const router = Router();
 
-router.get("/", async (req, res) => {
-    try {
-        const results = await Interrogation.getByCaseId(null); 
-        
-        const response = results.map(item => ({
-            id: item.id,
-            suspect_id: item.suspect_id,
-            suspect: item.suspect_name,
-            statement: item.statement_text,
-            options: [
-                item.correct_contradiction,
-                item.wrong_option_1,
-                item.wrong_option_2
-            ],
-            answer: item.correct_contradiction
-        }));
-
-        res.json(response);
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Error obteniendo todos los interrogatorios" });
-    }
-});
-
 router.get("/case/:caseId", async (req, res) => {
     try {
         const { caseId } = req.params;
