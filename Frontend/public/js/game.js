@@ -7,19 +7,6 @@ let selectedSuspectId = null;
 async function initGame() {
     currentLevel = getLevelFromURL();
     console.log('🎮 Iniciando nivel:', currentLevel);
-
-    await loadCaseData();
-    
-    setupEvents();
-    
-    updateTitle();
-}
-
-async function loadCaseData() {
-    try {
-async function initGame() {
-    currentLevel = getLevelFromURL();
-    console.log('🎮 Iniciando nivel:', currentLevel);
     
     await loadCaseData();
     

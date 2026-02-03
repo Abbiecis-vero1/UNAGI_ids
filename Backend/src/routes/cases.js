@@ -3,7 +3,6 @@ import {
   getAllCases,
   getCaseById,
   getCasesByLevelId,
-  getOneCaseByLevel,
   createCase,
   deleteCaseById,
   updateCaseById
@@ -60,11 +59,8 @@ router.get("/:id", async (req, res) => {
            
 router.get("/level/:levelId", async (req, res) => {
     try {
-        const result = await pool.query(
-            "SELECT * FROM cases WHERE level_id = $1 LIMIT 1",
-            [req.params.levelId]
-        );
-        
+        const result = await getCasesByLevelId(req.params.levelId);
+    
         if (result.rows.length === 0) {
             return res.status(404).json({ 
                 error: "Caso no encontrado",
