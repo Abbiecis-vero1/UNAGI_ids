@@ -106,3 +106,10 @@ export const updateCaseById = (
     id
   ]);
 };
+
+export const getOneCaseByLevel = (levelId) => {
+  return pool.query(
+    "SELECT * FROM cases WHERE level_id = $1 LIMIT 1",
+    [levelId]
+  );
+};
