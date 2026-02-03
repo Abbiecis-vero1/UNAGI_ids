@@ -7,19 +7,6 @@ let selectedSuspectId = null;
 async function initGame() {
     currentLevel = getLevelFromURL();
     console.log('🎮 Iniciando nivel:', currentLevel);
-
-    await loadCaseData();
-    
-    setupEvents();
-    
-    updateTitle();
-}
-
-async function loadCaseData() {
-    try {
-async function initGame() {
-    currentLevel = getLevelFromURL();
-    console.log('🎮 Iniciando nivel:', currentLevel);
     
     await loadCaseData();
     
@@ -31,6 +18,7 @@ async function initGame() {
 async function loadCaseData() {
     try {
         const caseData = await getCaseByLevel(currentLevel);
+        console.log("📦 caseData:", caseData);
         
         if (!caseData) {
             showMessage('game-suspects-container', '⚠️ Caso no configurado', 'Este nivel no tiene caso asignado.', 'warning');
@@ -71,7 +59,7 @@ async function loadSuspects() {
 
 async function getCaseByLevel(levelId) {
     try {
-        const response = await fetch(`${API_BASE_URL}/cases?level_id=${levelId}`);
+        const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
         
         if (response.status === 404) {
             return null; 
@@ -81,8 +69,7 @@ async function getCaseByLevel(levelId) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
         
-        return await response.json();
-        
+        const cases = await response.json();
         return cases.length ? cases[0] : null;
 
     } catch (error) {
@@ -240,8 +227,8 @@ async function verifyCulprit() {
 
 function getLevelFromURL() {
     const params = new URLSearchParams(window.location.search);
-    const level = params.get('level');
-    return level ? parseInt(level) : 1;
+    const level = params.get('id');
+    return level ? parseInt(id) : 1;
 }
 
 function updateTitle() {
