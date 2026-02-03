@@ -1,4 +1,9 @@
 const suspectsBackendURL = 'http://localhost:3000/suspects';
+const urlParams = new URLSearchParams(window.location.search);
+const levelId = urlParams.get('id');
+if (levelId) {
+    localStorage.setItem("currentCaseID", levelId);
+}
 
 document.addEventListener('DOMContentLoaded', function() {
     
@@ -42,7 +47,6 @@ async function viewAllSuspects() {
                 <td>${suspect.relation || ''}</td>
                 <td>${suspect.motive || ''}</td>
                 <td>${suspect.evidence_text || ''}</td>
-                <td>${suspect.case_id || ''}</td>
                 <td>${suspect.is_culprit ? 'Sí' : 'No'}</td>
                 
                 <td>
@@ -67,66 +71,64 @@ async function viewAllSuspects() {
 }
 
 function initAddSuspectForm() {
+    const btnCrear = document.getElementById('btn-crear-sospechoso');
     
-    const formAdd = document.getElementById('form-add-suspect');
-    if (formAdd) {
-        formAdd.addEventListener('submit', function(e) {
-            e.preventDefault();
+    if (btnCrear) {
+        btnCrear.addEventListener('click', function() {
             handleAddSuspectSubmit();
         });
     } else {
+        console.error("No se encontró el botón con ID 'btn-crear-sospechoso'");
     }
 }
 
 async function handleAddSuspectSubmit() {
-    
     try {
-        const name_suspect = document.getElementById('add-name_suspect').value.trim();
-        const relation = document.getElementById('add-relation')?.value.trim() || '';
-        const motive = document.getElementById('add-motive')?.value.trim() || '';
-        const evidence_text = document.getElementById('add-evidence_text')?.value.trim() || '';
-        const is_culprit = document.getElementById('add-is_culprit')?.value || 'false';
-                
-        if (!name_suspect) {
-            alert("El Nombre del sospechoso es obligatorio");
-            document.getElementById('add-name_suspect').focus();
+        const nameInput = document.getElementById('add-name_suspect');
+        const name_suspect = nameInput.value.trim(); // .trim() elimina espacios vacíos al inicio y final
+
+        // VALIDACIÓN OBLIGATORIA
+        if (!name_suspect || name_suspect === "") {
+            alert("⚠️ El nombre del sospechoso es obligatorio.");
+            nameInput.focus(); // Pone el cursor en el campo del nombre
+            return; // Detiene la ejecución aquí, no llega al fetch
+        }
+
+        // Obtener el ID del caso (como vimos antes)
+        const urlParams = new URLSearchParams(window.location.search);
+        let case_id = urlParams.get('id') || localStorage.getItem("currentCaseID");
+
+        if (!case_id) {
+            alert("No se encontró el ID del nivel.");
             return;
         }
-        
+
         const newSuspect = {
+            case_id: parseInt(case_id),
             name_suspect: name_suspect,
-            relation: relation || null,
-            motive: motive || null,
-            evidence_text: evidence_text || null,
-            is_culprit: is_culprit === "true"
+            relation: document.getElementById('add-relation')?.value.trim() || '',
+            motive: document.getElementById('add-motive')?.value.trim() || '',
+            evidence_text: document.getElementById('add-evidence_text')?.value.trim() || '',
+            is_culprit: document.getElementById('add-is_culprit')?.value === "true"
         };
-                
+
         const response = await fetch(suspectsBackendURL, {
             method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newSuspect)
         });
-        
-        
+
         if (response.ok) {
-            const result = await response.json();
-            
-            alert(" Sospechoso creado correctamente");
-            
-            setTimeout(() => {
-                window.location.href = "edit-level.html#tab-sospechosos";
-            }, 1000);
-            
+            alert("✅ Sospechoso creado correctamente");
+            window.location.href = `edit-level.html?id=${case_id}#tab-sospechosos`;
         } else {
             const errorData = await response.json();
-            alert(`Error: ${errorData.message || 'No se pudo crear el sospechoso'}`);
+            alert("❌ Error: " + (errorData.message || "No se pudo crear"));
         }
-        
+
     } catch (error) {
-        alert("Error al crear el sospechoso");
+        console.error("Error:", error);
+        alert("Error de conexión");
     }
 }
 

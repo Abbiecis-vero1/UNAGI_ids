@@ -38,34 +38,22 @@ router.get("/:id", async (req, res) => {
 
 router.post("/", async (req, res) => {
     try {
-        const { name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
+        const { case_id, name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
         
-        console.log("📥 POST /suspects - Datos recibidos:", req.body);
-        
-        if (!name_suspect || name_suspect.trim() === '') {
-            return res.status(400).json({ 
-                error: "Nombre requerido",
-                message: "El nombre del sospechoso es obligatorio" 
-            });
-        }
-        
+        if (!case_id) return res.status(400).json({ error: "Falta el case_id del nivel" });
+
         const newSuspect = await createSuspect(
+            case_id,
             name_suspect.trim(),
             relation || null,
             motive || null,
             evidence_text || null,
-            is_culprit === true || is_culprit === 'true' || is_culprit === 1
+            is_culprit === true || is_culprit === 'true'
         );
         
-        console.log("✅ Sospechoso creado:", newSuspect);
         res.status(201).json(newSuspect);
-        
     } catch (error) {
-        console.error("Error creando sospechoso:", error.message);
-        res.status(500).json({ 
-            error: "Error creando sospechoso",
-            details: error.message 
-        });
+        res.status(500).json({ error: "Error en el servidor", details: error.message });
     }
 });
 

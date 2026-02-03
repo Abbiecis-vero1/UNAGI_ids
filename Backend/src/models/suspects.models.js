@@ -38,16 +38,15 @@ export async function getOneSuspect(id) {
     }
 }
 
-export async function createSuspect(name_suspect, relation, motive, evidence_text, is_culprit) {
+export async function createSuspect(case_id, name_suspect, relation, motive, evidence_text, is_culprit) {
     try {
         const result = await pool.query(
             `INSERT INTO suspects 
-             (name_suspect, relation, motive, evidence_text, is_culprit) 
-             VALUES ($1, $2, $3, $4, $5) 
+             (case_id, name_suspect, relation, motive, evidence_text, is_culprit) 
+             VALUES ($1, $2, $3, $4, $5, $6) 
              RETURNING *`,
-            [name_suspect, relation, motive, evidence_text, is_culprit]
+            [case_id, name_suspect, relation, motive, evidence_text, is_culprit]
         );
-        
         return result.rows[0];
     } catch (error) {
         console.error("Error en createSuspect:", error.message);
