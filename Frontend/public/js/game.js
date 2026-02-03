@@ -1,35 +1,18 @@
-<<<<<<< Updated upstream
-// /js/game.js - Versión simple sin clases
-const API_BASE_URL = 'http://localhost:3000';
-
-// Variables globales
-=======
 (() => {
 const API_BASE_URL = 'http://localhost:3000';
 
->>>>>>> Stashed changes
 let currentLevel = 1;
 let currentCaseId = null;
 let selectedSuspectId = null;
 
-<<<<<<< Updated upstream
-// ========== FUNCIONES PRINCIPALES ==========
-
-// Función principal que se ejecuta al cargar la página
-=======
 let correctAnswer = null; 
 let currentInterrogation = null;
 
->>>>>>> Stashed changes
 async function initGame() {
     // 1. Obtener nivel de la URL
     currentLevel = getLevelFromURL();
     console.log('🎮 Iniciando nivel:', currentLevel);
     
-<<<<<<< Updated upstream
-    // 2. Cargar datos del caso
-=======
->>>>>>> Stashed changes
     await loadCaseData();
     
     // 3. Configurar eventos
@@ -88,11 +71,6 @@ async function loadSuspects() {
     }
 }
 
-<<<<<<< Updated upstream
-// ========== FUNCIONES DE API ==========
-
-// Obtener caso por nivel
-=======
 async function loadInterrogations() {
     if (!currentCaseId) return;
 
@@ -114,7 +92,6 @@ async function loadInterrogations() {
     }
 }
 
->>>>>>> Stashed changes
 async function getCaseByLevel(levelId) {
     try {
         const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
@@ -169,8 +146,6 @@ async function getSuspectById(suspectId) {
     }
 }
 
-<<<<<<< Updated upstream
-=======
 async function getInterrogationsByCase(caseId) {
     try {
         const response = await fetch(`${API_BASE_URL}/interrogation/case/${caseId}`);
@@ -186,7 +161,6 @@ async function getInterrogationsByCase(caseId) {
     }
 }
 
->>>>>>> Stashed changes
 // ========== FUNCIONES DE UI ==========
 
 // Mostrar sospechosos en un contenedor
@@ -289,8 +263,6 @@ function enableVerifyButton() {
     }
 }
 
-<<<<<<< Updated upstream
-=======
 // Renderizar interrogatorio (declaración + opciones)
 function renderInterrogation(interrogation) {
     // Declaración
@@ -325,7 +297,6 @@ function renderInterrogation(interrogation) {
     });
 }
 
->>>>>>> Stashed changes
 // Verificar si el sospechoso seleccionado es culpable
 async function verifyCulprit() {
     if (!selectedSuspectId) {
