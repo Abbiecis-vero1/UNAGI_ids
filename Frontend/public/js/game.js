@@ -1,55 +1,22 @@
+{
 const API_BASE_URL = 'http://localhost:3000';
-
-let currentLevel = 1;
 let currentCaseId = null;
 let selectedSuspectId = null;
 
-async function initGame() {
-    console.log('🎮 Iniciando juego...');
-    
-    const params = new URLSearchParams(window.location.search);
-    currentCaseId = params.get('id'); 
-    
-    if (!currentCaseId) {
-        console.error('No se proporcionó un ID de caso en la URL');
-        showMessage('game-suspects-container', 'Error: Enlace de juego inválido.', 'danger');
-        return;
-    }
-
-    console.log('Caso ID detectado:', currentCaseId);
-    await loadGameData();
-    setupEvents();
-}
+window.addEventListener('caseReady', (event) => {
+        currentCaseId = event.detail.caseId;
+        console.log('game.js recibió el ID:', currentCaseId);
+        loadGameData();
+});
 
 async function loadGameData() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/cases/${currentCaseId}`);
-        if (!response.ok) throw new Error('Caso no encontrado');
-        
-        const caseData = await response.json();
-        updateCaseInfo(caseData);
-
-        await loadSuspects();
-        
-    } catch (error) {
-        console.error('Error:', error);
-        showMessage('game-suspects-container', 'Este nivel no tiene un caso asignado aún.', 'warning');
-    }
-}
-
-async function getCaseByLevel(levelId) {
-    try {
-        const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
-        
-        if (response.ok) {
-            const data = await response.json();
-            return Array.isArray(data) ? data[0] : data;
+    if (!currentCaseId) return;
+        try {
+            await loadSuspects();
+            setupEvents();
+        } catch (error) {
+            console.error('Error cargando sospechosos:', error);
         }
-        return null;
-    } catch (error) {
-        console.error('Error en fetch getCaseByLevel:', error);
-        return null;
-    }
 }
 
 async function loadSuspects() {
@@ -113,27 +80,6 @@ function renderSuspects(suspects, containerId, isFinalSection = false) {
         }
         
         container.appendChild(column);
-    });
-}
-
-function updateCaseInfo(caseData) {
-    console.log('📝 Actualizando información del caso...');
-    
-    const fieldMap = {
-        'case-victim': caseData.victim || 'No especificado',
-        'case-scene': caseData.scene || 'No especificado',
-        'case-cause': caseData.cause_of_death || 'No especificado',
-        'case-peculiar': caseData.peculiar_element || 'No especificado',
-        'case-time-from': caseData.time_of_death_from || 'No especificado',
-        'case-time-to': caseData.time_of_death_to || 'No especificado',
-        'case-puzzle-code': caseData.puzzle_code || 'No especificado'
-    };
-    
-    Object.keys(fieldMap).forEach(id => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.textContent = fieldMap[id];
-        }
     });
 }
 
@@ -256,7 +202,7 @@ function closeModal(modalId) {
 }
 
 function setupEvents() {
-    console.log('🔧 Configurando eventos...');
+    console.log('Configurando eventos...');
     
     const verifyBtn = document.getElementById('btn-verify-culprit');
     if (verifyBtn) {
@@ -264,13 +210,10 @@ function setupEvents() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    initGame();
-});
-
 window.selectSuspect = selectSuspect;
 window.verifyCulprit = verifyCulprit;
 window.closeModal = closeModal;
 window.reselectSuspect = reselectSuspect;
 window.goToLevels = goToLevels;
 window.restartLevel = restartLevel;
+}

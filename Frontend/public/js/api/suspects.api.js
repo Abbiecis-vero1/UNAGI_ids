@@ -1,3 +1,4 @@
+{
 const suspectsBackendURL = 'http://localhost:3000/suspects';
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id');
@@ -276,7 +277,7 @@ async function deleteSuspect(suspectId) {
     }
 }
 
-// funciones para html
 window.prepareEditSuspect = prepareEditSuspect;
 window.prepareDeleteSuspect = prepareDeleteSuspect;
 window.handleAddSuspectSubmit = handleAddSuspectSubmit;
+}
