@@ -88,7 +88,7 @@ async function handleAddSuspectSubmit() {
         const is_culprit = document.getElementById('add-is_culprit')?.value || 'false';
                 
         if (!name_suspect) {
-            alert("⚠️ El Nombre del sospechoso es obligatorio");
+            alert("El Nombre del sospechoso es obligatorio");
             document.getElementById('add-name_suspect').focus();
             return;
         }
@@ -113,9 +113,8 @@ async function handleAddSuspectSubmit() {
         
         if (response.ok) {
             const result = await response.json();
-            console.log("✅ Sospechoso creado:", result);
             
-            alert("✅ Sospechoso creado correctamente");
+            alert(" Sospechoso creado correctamente");
             
             setTimeout(() => {
                 window.location.href = "edit-level.html#tab-sospechosos";
@@ -123,13 +122,11 @@ async function handleAddSuspectSubmit() {
             
         } else {
             const errorData = await response.json();
-            console.error("❌ Error del servidor:", errorData);
-            alert(`❌ Error: ${errorData.message || 'No se pudo crear el sospechoso'}`);
+            alert(`Error: ${errorData.message || 'No se pudo crear el sospechoso'}`);
         }
         
     } catch (error) {
-        console.error("❌ Error creando sospechoso:", error);
-        alert("❌ Error al crear el sospechoso");
+        alert("Error al crear el sospechoso");
     }
 }
 
@@ -150,12 +147,10 @@ async function initEditSuspectForm() {
     
     const form = document.getElementById("form-edit-suspect");
     if (!form) {
-        console.error("❌ No se encontró el formulario con ID 'form-edit-suspect'");
         return;
     }
     
     try {
-        console.log(`🌐 Obteniendo datos del sospechoso ${suspectId}...`);
         const response = await fetch(`${suspectsBackendURL}/${suspectId}`);
         
         if (!response.ok) {
@@ -163,10 +158,9 @@ async function initEditSuspectForm() {
         }
         
         const suspect = await response.json();
-        console.log("📦 Datos recibidos:", suspect);
         
         if (!suspect) {
-            alert("❌ Sospechoso no encontrado");
+            alert("Sospechoso no encontrado");
             window.location.href = "edit-level.html#tab-sospechosos";
             return;
         }
@@ -176,24 +170,18 @@ async function initEditSuspectForm() {
         document.getElementById("edit-motive").value = suspect.motive || "";
         document.getElementById("edit-evidence_text").value = suspect.evidence_text || "";
         document.getElementById("edit-is_culprit").value = suspect.is_culprit ? "true" : "false";
-        
-        console.log("✅ Formulario llenado con datos del sospechoso");
-        
+                
         form.addEventListener("submit", async function(e) {
             e.preventDefault();
             await handleEditSuspectSubmit(suspectId);
         });
         
-        console.log("✅ Formulario de edición configurado correctamente");
-        
     } catch (error) {
-        console.error("❌ Error cargando datos del sospechoso:", error);
         alert("Error al cargar los datos del sospechoso");
     }
 }
 
 async function handleEditSuspectSubmit(suspectId) {
-    console.log("🔄 Actualizando sospechoso ID:", suspectId);
     
     const submitBtn = document.querySelector('button[type="submit"]');
     if (submitBtn) {
@@ -208,11 +196,8 @@ async function handleEditSuspectSubmit(suspectId) {
         const evidence_text = document.getElementById("edit-evidence_text")?.value.trim() || '';
         const is_culprit = document.getElementById("edit-is_culprit")?.value || 'false';
         
-        console.log("📝 Datos a actualizar:");
-        console.log("   name_suspect:", name_suspect);
-        
         if (!name_suspect) {
-            alert("⚠️ El Nombre del sospechoso es obligatorio");
+            alert("El Nombre del sospechoso es obligatorio");
             document.getElementById("edit-name_suspect").focus();
             return;
         }
@@ -234,13 +219,12 @@ async function handleEditSuspectSubmit(suspectId) {
             body: JSON.stringify(dataUpdate)
         });
         
-        console.log("📡 Respuesta - Status:", response.status);
+        console.log("Respuesta - Status:", response.status);
         
         if (response.ok) {
             const result = await response.json();
-            console.log("✅ Sospechoso actualizado:", result);
             
-            alert("✅ Sospechoso actualizado correctamente");
+            alert(" Sospechoso actualizado correctamente");
             localStorage.removeItem("suspectEditID");
             
             setTimeout(() => {
@@ -249,13 +233,11 @@ async function handleEditSuspectSubmit(suspectId) {
             
         } else {
             const errorData = await response.json();
-            console.error("❌ Error del servidor:", errorData);
-            alert(`❌ Error: ${errorData.message || 'No se pudo actualizar el sospechoso'}`);
+            alert(`Error: ${errorData.message || 'No se pudo actualizar el sospechoso'}`);
         }
         
     } catch (error) {
-        console.error("❌ Error actualizando sospechoso:", error);
-        alert("❌ Error al actualizar el sospechoso");
+        alert("Error al actualizar el sospechoso");
     } finally {
         if (submitBtn) {
             submitBtn.disabled = false;
@@ -265,7 +247,7 @@ async function handleEditSuspectSubmit(suspectId) {
 }
 
 function prepareDeleteSuspect(suspectId) {
-    if (confirm(`⚠️ ¿Estás seguro de eliminar al sospechoso con ID ${suspectId}?`)) {
+    if (confirm(`¿Estás seguro de eliminar al sospechoso con ID ${suspectId}?`)) {
         deleteSuspect(suspectId);
     }
 }
@@ -278,16 +260,13 @@ async function deleteSuspect(suspectId) {
         });
         
         if (response.ok) {
-            console.log("✅ Sospechoso eliminado");
-            alert('✅ Sospechoso eliminado correctamente');
+            alert('Sospechoso eliminado correctamente');
             viewAllSuspects();
         } else {
-            console.error("❌ Error al eliminar");
-            alert('❌ Error al eliminar el sospechoso');
+            alert('Error al eliminar el sospechoso');
         }
     } catch (error) {
-        console.error('❌ Error eliminando sospechoso:', error);
-        alert('❌ Error de conexión al eliminar');
+        alert('Error de conexión al eliminar');
     }
 }
 
