@@ -12,18 +12,11 @@ export async function getAllSuspects() {
     }
 }
 
-export async function getSuspectsByCase(case_id) {
-    try {
-        const result = await pool.query(
-            "SELECT * FROM suspects WHERE case_id = $1 ORDER BY id DESC", 
-            [case_id]
-        );
-        return result.rows;
-    } catch (error) {
-        console.error("Error en DB:", error);
-        throw error; 
-    }
-}
+export const getSuspectsByCase = async (case_id) => {
+    const query = "SELECT * FROM suspects WHERE case_id = $1 ORDER BY id ASC";
+    const { rows } = await pool.query(query, [case_id]);
+    return rows;
+};
 
 export async function getOneSuspect(id) {
     try {

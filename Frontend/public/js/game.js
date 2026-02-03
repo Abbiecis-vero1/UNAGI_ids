@@ -8,39 +8,32 @@ async function initGame() {
     console.log('🎮 Iniciando juego...');
     
     const params = new URLSearchParams(window.location.search);
-    currentLevel = params.get('level') ? parseInt(params.get('level')) : 1;
-    console.log('Nivel:', currentLevel);
+    currentCaseId = params.get('id'); 
     
-    document.getElementById('game-title').textContent = `Nivel ${currentLevel}: Academia de Detectives`;
-    
+    if (!currentCaseId) {
+        console.error('No se proporcionó un ID de caso en la URL');
+        showMessage('game-suspects-container', 'Error: Enlace de juego inválido.', 'danger');
+        return;
+    }
+
+    console.log('Caso ID detectado:', currentCaseId);
     await loadGameData();
-    
     setupEvents();
 }
 
 async function loadGameData() {
-    console.log('Cargando datos del juego para nivel:', currentLevel);
-    
     try {
-        const caseData = await getCaseByLevel(currentLevel);
+        const response = await fetch(`${API_BASE_URL}/cases/${currentCaseId}`);
+        if (!response.ok) throw new Error('Caso no encontrado');
         
-        if (!caseData || !caseData.id) {
-            console.error('No se encontró un caso vinculado a este nivel en la DB');
-            currentCaseId = null;
-            showMessage('game-suspects-container', 'Este nivel no tiene un caso asignado aún.', 'warning');
-            return;
-        }
-        
-        currentCaseId = caseData.id; 
-        console.log('Caso vinculado con ID de DB:', currentCaseId);
-        
+        const caseData = await response.json();
         updateCaseInfo(caseData);
 
         await loadSuspects();
         
     } catch (error) {
-        console.error('Error cargando datos:', error);
-        showMessage('game-suspects-container', 'Error crítico al cargar datos del nivel.', 'danger');
+        console.error('Error:', error);
+        showMessage('game-suspects-container', 'Este nivel no tiene un caso asignado aún.', 'warning');
     }
 }
 
@@ -60,31 +53,20 @@ async function getCaseByLevel(levelId) {
 }
 
 async function loadSuspects() {
-    if (!currentCaseId) {
-        document.getElementById('game-suspects-container').innerHTML = '';
-        document.getElementById('final-suspects-container').innerHTML = '';
-        return;
-    }
-    
-    console.log(`📡 Pidiendo sospechosos exclusivos para el caso ID: ${currentCaseId}`);
-    
     try {
         const response = await fetch(`${API_BASE_URL}/suspects/case/${currentCaseId}`);
-        
-        if (!response.ok) throw new Error('Error al obtener sospechosos del caso');
-        
         const suspects = await response.json();
         
         if (suspects.length === 0) {
-            showMessage('game-suspects-container', 'No hay sospechosos para este caso.', 'info');
+            showMessage('game-suspects-container', 'No hay sospechosos registrados.', 'warning');
             return;
         }
-        
+
         renderSuspects(suspects, 'game-suspects-container', false);
         renderSuspects(suspects, 'final-suspects-container', true);
         
     } catch (error) {
-        console.error('Error en loadSuspects:', error);
+        console.error("Error cargando sospechosos:", error);
     }
 }
 

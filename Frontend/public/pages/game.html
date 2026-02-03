@@ -90,7 +90,6 @@
                     <div class="panel-interno p-5"> 
                         <h2 class="title is-4 mb-4">Sospechosos</h2>
                         <div class="columns is-variable is-3" id="game-suspects-container">
-                            <!-- Se cargarán dinámicamente desde la API -->
                             <div class="column is-12">
                                 <div class="loading-container has-text-centered">
                                     <p class="has-text-grey">Cargando sospechosos...</p>
@@ -232,20 +231,17 @@
         </div>
     </section>
     
-    <!-- ========== MODALES ========== -->
-    
-    <!-- Modal de éxito (respuesta correcta) -->
     <div class="modal" id="success-modal">
         <div class="modal-background"></div>
         <div class="modal-card">
             <header class="modal-card-head">
-                <p class="modal-card-title">🎉 ¡Felicidades!</p>
+                <p class="modal-card-title">¡Felicidades!</p>
             </header>
             <section class="modal-card-body">
                 <div class="content has-text-centered">
-                    <h3 class="title is-4 mb-4">✅ ¡Correcto!</h3>
+                    <h3 class="title is-4 mb-4">¡Correcto!</h3>
                     <p class="is-size-5 mb-4" id="success-suspect-name">El sospechoso es el culpable.</p>
-                    <p class="mb-5">🎊 ¡Caso resuelto exitosamente!</p>
+                    <p class="mb-5">¡Caso resuelto exitosamente!</p>
                     <div class="notification is-success is-light">
                         <p><strong id="success-level-text">Nivel completado</strong></p>
                     </div>
@@ -269,7 +265,7 @@
         <div class="modal-background"></div>
         <div class="modal-card">
             <header class="modal-card-head">
-                <p class="modal-card-title">❌ Incorrecto</p>
+                <p class="modal-card-title">Incorrecto</p>
             </header>
             <section class="modal-card-body">
                 <div class="content has-text-centered">
@@ -299,7 +295,7 @@
         <div class="modal-background"></div>
         <div class="modal-card">
             <header class="modal-card-head">
-                <p class="modal-card-title">⚠️ Selección requerida</p>
+                <p class="modal-card-title">Selección requerida</p>
             </header>
             <section class="modal-card-body">
                 <div class="content has-text-centered">
