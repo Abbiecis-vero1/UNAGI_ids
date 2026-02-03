@@ -1,11 +1,9 @@
-// suspects.models.js - VERSIÓN CORREGIDA
 import { pool } from "../db.js";
 
-export async function getAllSuspectsByCase(case_id) {
+export async function getAllSuspects() {
     try {
         const result = await pool.query(
-            "SELECT * FROM suspects WHERE case_id = $1 ORDER BY id DESC", 
-            [case_id]
+            "SELECT * FROM suspects ORDER BY id DESC"
         );
         return result.rows;
     } catch (error) {
@@ -13,6 +11,12 @@ export async function getAllSuspectsByCase(case_id) {
         throw error; 
     }
 }
+
+export const getSuspectsByCase = async (case_id) => {
+    const query = "SELECT * FROM suspects WHERE case_id = $1 ORDER BY id ASC";
+    const { rows } = await pool.query(query, [case_id]);
+    return rows;
+};
 
 export async function getOneSuspect(id) {
     try {
@@ -28,35 +32,26 @@ export async function getOneSuspect(id) {
 }
 
 export async function createSuspect(case_id, name_suspect, relation, motive, evidence_text, is_culprit) {
-    try {
-        const result = await pool.query(
-            `INSERT INTO suspects 
-             (case_id, name_suspect, relation, motive, evidence_text, is_culprit) 
-             VALUES ($1, $2, $3, $4, $5, $6) 
-             RETURNING *`,
-            [case_id, name_suspect, relation, motive, evidence_text, is_culprit]
-        );
-        
-        return result.rows[0];
-    } catch (error) {
-        console.error("Error en createSuspect:", error.message);
-        throw error;
-    }
+    const result = await pool.query(
+        `INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) 
+         VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
+        [case_id, name_suspect, relation, motive, evidence_text, is_culprit]
+    );
+    return result.rows[0];
 }
 
-export async function updateSuspect(id, case_id, name_suspect, relation, motive, evidence_text, is_culprit) {
+export async function updateSuspect(id, name_suspect, relation, motive, evidence_text, is_culprit) {
     try {
         const result = await pool.query(
             `UPDATE suspects 
-             SET case_id = $1, 
-                 name_suspect = $2,
-                 relation = $3, 
-                 motive = $4, 
-                 evidence_text = $5, 
-                 is_culprit = $6 
-             WHERE id = $7 
+             SET name_suspect = $1,
+                 relation = $2, 
+                 motive = $3, 
+                 evidence_text = $4, 
+                 is_culprit = $5
+             WHERE id = $6 
              RETURNING *`,
-            [case_id, name_suspect, relation, motive, evidence_text, is_culprit, id]
+            [name_suspect, relation, motive, evidence_text, is_culprit, id]
         );
         
         return result.rows[0];

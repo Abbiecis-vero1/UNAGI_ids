@@ -1,17 +1,25 @@
-// suspects.js - Rutas corregidas
-import { json, Router } from "express";
-import { getAllSuspectsByCase, getOneSuspect, createSuspect, updateSuspect, deleteSuspect} from "../models/suspects.models.js";
+import { Router } from "express";
+import { getAllSuspects, getSuspectsByCase, getOneSuspect, createSuspect, updateSuspect, deleteSuspect } from "../models/suspects.models.js";
 
 const router = Router();
 
-
-router.get("/case/:case_id", async (req, res) => {
+router.get("/", async (req, res) => {
     try {
-        const suspect = await getAllSuspectsByCase(req.params.case_id);
-        res.json(suspect);
+        const suspects = await getAllSuspects();
+        res.json(suspects);
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Error obteniendo sospechosos" });
+    }
+});
+
+router.get("/case/:case_id", async (req, res) => {
+    try {
+        const { case_id } = req.params;
+        const suspects = await getSuspectsByCase(case_id);
+        res.json(suspects);
+    } catch (error) {
+        res.status(500).json({ error: "Error en el servidor" });
     }
 });
 
@@ -28,80 +36,45 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-router.get("/", async (req, res) => {
-    try {
-        const result = await pool.query("SELECT id, name FROM cases ORDER BY id");
-        res.json(result.rows);
-    } catch (error) {
-        console.error("Error obteniendo casos:", error);
-        res.status(500).json({ error: "Error obteniendo casos" });
-    }
-});
-
-// POST - Crear sospechoso (CORREGIDO)
 router.post("/", async (req, res) => {
     try {
-        // OJO: El frontend manda "name" pero en DB es "name_suspect"
-        const { case_id, name, relation, motive, evidence_text, is_culprit } = req.body;
+        const { case_id, name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
         
-        console.log("📥 POST /suspects - Datos recibidos:", req.body);
-        
-        // Validaciones
-        if (!name || name.trim() === '') {
-            return res.status(400).json({ 
-                error: "Nombre requerido",
-                message: "El nombre del sospechoso es obligatorio" 
-            });
+        if (!case_id) return res.status(400).json({ error: "Falta el case_id del nivel" });
+        if (!name_suspect || name_suspect.trim() === '') {
+            return res.status(400).json({ error: "El nombre es obligatorio en el servidor" });
         }
         
-        if (!case_id) {
-            return res.status(400).json({ 
-                error: "Case ID requerido",
-                message: "El case_id es obligatorio" 
-            });
-        }
-        
-        // IMPORTANTE: Pasar "name" como "name_suspect" a la función
         const newSuspect = await createSuspect(
-            parseInt(case_id) || 1,
-            name.trim(),        // Este es name_suspect en la DB
+            case_id,
+            name_suspect.trim(),
             relation || null,
             motive || null,
             evidence_text || null,
-            is_culprit === true || is_culprit === 'true' || is_culprit === 1
+            is_culprit === true || is_culprit === 'true'
         );
         
-        console.log("✅ Sospechoso creado:", newSuspect);
         res.status(201).json(newSuspect);
-        
     } catch (error) {
-        console.error("Error creando sospechoso:", error.message);
-        res.status(500).json({ 
-            error: "Error creando sospechoso",
-            details: error.message 
-        });
+        res.status(500).json({ error: "Error en el servidor", details: error.message });
     }
 });
 
-// PUT - Actualizar sospechoso (CORREGIDO)
 router.put("/:id", async (req, res) => {
     try {
         const { id } = req.params;
-        const { case_id, name, relation, motive, evidence_text, is_culprit } = req.body;
+        const { name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
 
-        // Validar que el nombre no esté vacío
-        if (!name || name.trim() === '') {
+        if (!name_suspect || name_suspect.trim() === '') {
             return res.status(400).json({ 
                 error: "Nombre requerido",
                 message: "El nombre del sospechoso es obligatorio" 
             });
         }
 
-        // IMPORTANTE: Pasar "name" como "name_suspect" a la función
         const suspect = await updateSuspect(
-            id, 
-            parseInt(case_id) || 1,
-            name.trim(),        // Este es name_suspect en la DB
+            id,
+            name_suspect.trim(),
             relation || null,
             motive || null,
             evidence_text || null,
