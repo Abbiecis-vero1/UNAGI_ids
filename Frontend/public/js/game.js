@@ -9,7 +9,7 @@ async function initGame() {
     
     const params = new URLSearchParams(window.location.search);
     currentLevel = params.get('level') ? parseInt(params.get('level')) : 1;
-    console.log('📊 Nivel:', currentLevel);
+    console.log('Nivel:', currentLevel);
     
     document.getElementById('game-title').textContent = `Nivel ${currentLevel}: Academia de Detectives`;
     
@@ -19,79 +19,64 @@ async function initGame() {
 }
 
 async function loadGameData() {
-    console.log('🔍 Cargando datos del juego...');
+    console.log('Cargando datos del juego para nivel:', currentLevel);
     
     try {
         const caseData = await getCaseByLevel(currentLevel);
         
-        if (!caseData) {
-            console.error('❌ No se encontró caso para este nivel');
-            showMessage('game-suspects-container', 'Este nivel no tiene caso asignado.', 'warning');
+        if (!caseData || !caseData.id) {
+            console.error('No se encontró un caso vinculado a este nivel en la DB');
+            currentCaseId = null;
+            showMessage('game-suspects-container', 'Este nivel no tiene un caso asignado aún.', 'warning');
             return;
         }
         
-        console.log('✅ Caso encontrado:', caseData);
-        currentCaseId = caseData.id;
+        currentCaseId = caseData.id; 
+        console.log('Caso vinculado con ID de DB:', currentCaseId);
         
         updateCaseInfo(caseData);
 
         await loadSuspects();
         
     } catch (error) {
-        console.error('❌ Error cargando datos:', error);
-        showMessage('game-suspects-container', 'Error al cargar los datos.', 'danger');
+        console.error('Error cargando datos:', error);
+        showMessage('game-suspects-container', 'Error crítico al cargar datos del nivel.', 'danger');
     }
 }
 
 async function getCaseByLevel(levelId) {
     try {
-        console.log(`🔍 Buscando caso para nivel ${levelId}...`);
-        
         const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
         
         if (response.ok) {
-            return await response.json();
+            const data = await response.json();
+            return Array.isArray(data) ? data[0] : data;
         }
-        
-        const allCasesResponse = await fetch(`${API_BASE_URL}/cases`);
-        if (!allCasesResponse.ok) throw new Error('Error al obtener casos');
-        
-        const allCases = await allCasesResponse.json();
-        
-        const foundCase = allCases.find(c => c.level_id == levelId);
-        
-        return foundCase || null;
-        
+        return null;
     } catch (error) {
-        console.error('Error en getCaseByLevel:', error);
+        console.error('Error en fetch getCaseByLevel:', error);
         return null;
     }
 }
 
 async function loadSuspects() {
     if (!currentCaseId) {
-        console.error('❌ No hay case_id');
+        document.getElementById('game-suspects-container').innerHTML = '';
+        document.getElementById('final-suspects-container').innerHTML = '';
         return;
     }
     
-    console.log(`🕵️ Cargando sospechosos para caso ${currentCaseId}...`);
+    console.log(`📡 Pidiendo sospechosos exclusivos para el caso ID: ${currentCaseId}`);
     
     try {
-        showLoading('game-suspects-container', 'Buscando sospechosos...');
-        showLoading('final-suspects-container', 'Preparando selección...');
-        
         const response = await fetch(`${API_BASE_URL}/suspects/case/${currentCaseId}`);
         
-        if (!response.ok) {
-            throw new Error(`Error HTTP: ${response.status}`);
-        }
+        if (!response.ok) throw new Error('Error al obtener sospechosos del caso');
         
         const suspects = await response.json();
-        console.log(`📊 Sospechosos encontrados: ${suspects.length}`);
         
         if (suspects.length === 0) {
-            showMessage('game-suspects-container', 'No hay sospechosos en este caso.', 'warning');
-            showMessage('final-suspects-container', 'No hay sospechosos para seleccionar.', 'warning');
+            showMessage('game-suspects-container', 'No hay sospechosos para este caso.', 'info');
             return;
         }
         
@@ -99,16 +84,14 @@ async function loadSuspects() {
         renderSuspects(suspects, 'final-suspects-container', true);
         
     } catch (error) {
-        console.error('❌ Error cargando sospechosos:', error);
-        showMessage('game-suspects-container', 'Error al cargar los sospechosos.', 'danger');
-        showMessage('final-suspects-container', 'Error al cargar los sospechosos.', 'danger');
+        console.error('Error en loadSuspects:', error);
     }
 }
 
 function renderSuspects(suspects, containerId, isFinalSection = false) {
     const container = document.getElementById(containerId);
     if (!container) {
-        console.error(`❌ Contenedor no encontrado: ${containerId}`);
+        console.error(`Contenedor no encontrado: ${containerId}`);
         return;
     }
     
@@ -206,7 +189,7 @@ function showMessage(containerId, message, type = 'info') {
 }
 
 function selectSuspect(suspectId) {
-    console.log(`🎯 Seleccionando sospechoso: ${suspectId}`);
+    console.log(`Seleccionando sospechoso: ${suspectId}`);
     
     document.querySelectorAll('.suspect-final-card').forEach(card => {
         card.style.border = 'none';
@@ -237,23 +220,15 @@ async function verifyCulprit() {
     
     try {
         const response = await fetch(`${API_BASE_URL}/suspects/${selectedSuspectId}`);
-        if (!response.ok) throw new Error('Error al obtener sospechoso');
-        
         const suspect = await response.json();
-        const suspectName = suspect.name_suspect || 'El sospechoso';
         
         if (suspect.is_culprit) {
-            document.getElementById('success-suspect-name').textContent = `${suspectName} es el culpable.`;
-            document.getElementById('success-level-text').textContent = `Nivel ${currentLevel} completado`;
             showModal('success-modal');
         } else {
-            document.getElementById('retry-suspect-name').textContent = `${suspectName} no es el culpable.`;
             showModal('retry-modal');
         }
-        
     } catch (error) {
-        console.error('Error verificando:', error);
-        showModal('alert-modal');
+        console.error('Error en la verificación');
     }
 }
 

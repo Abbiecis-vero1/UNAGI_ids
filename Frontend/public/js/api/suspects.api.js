@@ -1,9 +1,12 @@
 const suspectsBackendURL = 'http://localhost:3000/suspects';
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id');
+
 if (levelId) {
     localStorage.setItem("currentCaseID", levelId);
+    console.log("Memoria actualizada: Caso ID", levelId);
 }
+
 
 document.addEventListener('DOMContentLoaded', function() {
     
@@ -24,20 +27,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
 async function viewAllSuspects() {
     try {
-        const response = await fetch(suspectsBackendURL);
-        
-        if (!response.ok) {
-            throw new Error(`Error HTTP: ${response.status}`);
-        }
-        
+        const urlParams = new URLSearchParams(window.location.search);
+        const case_id = urlParams.get('id');
+
+        if (!case_id) return;
+
+        const response = await fetch(`${suspectsBackendURL}/case/${case_id}`);
         const data = await response.json();
         
         const table = document.getElementById("suspects-table");
-        if (!table) {
-            return;
-        }
+        if (!table) return;
         
         table.innerHTML = "";
+
+        if (data.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="has-text-centered has-text-grey py-5">
+                        <span class="icon is-large"><i class="fas fa-user-secret fa-2x"></i></span>
+                        <br>
+                        Aún no hay sospechosos registrados para este nivel.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
 
         data.forEach(suspect => {
             const row = document.createElement("tr");
@@ -48,25 +62,18 @@ async function viewAllSuspects() {
                 <td>${suspect.motive || ''}</td>
                 <td>${suspect.evidence_text || ''}</td>
                 <td>${suspect.is_culprit ? 'Sí' : 'No'}</td>
-                
                 <td>
-                    <button class="button is-info is-small" onclick="prepareEditSuspect(${suspect.id})">
-                        Editar
-                    </button>
+                    <button class="button is-info is-small" onclick="prepareEditSuspect(${suspect.id})">Editar</button>
                 </td>
-
                 <td>
-                    <button class="button is-danger is-small" onclick="prepareDeleteSuspect(${suspect.id})">
-                        Borrar
-                    </button>
+                    <button class="button is-danger is-small" onclick="prepareDeleteSuspect(${suspect.id})">Borrar</button>
                 </td>
             `;
             table.appendChild(row);
         });
 
-
     } catch (error) {
-        alert("Error al cargar la lista de sospechosos");
+        console.error("Error:", error);
     }
 }
 
@@ -82,33 +89,32 @@ function initAddSuspectForm() {
     }
 }
 
+
 async function handleAddSuspectSubmit() {
     try {
-        const nameInput = document.getElementById('add-name_suspect');
-        const name_suspect = nameInput.value.trim(); // .trim() elimina espacios vacíos al inicio y final
-
-        // VALIDACIÓN OBLIGATORIA
-        if (!name_suspect || name_suspect === "") {
-            alert("⚠️ El nombre del sospechoso es obligatorio.");
-            nameInput.focus(); // Pone el cursor en el campo del nombre
-            return; // Detiene la ejecución aquí, no llega al fetch
-        }
-
-        // Obtener el ID del caso (como vimos antes)
         const urlParams = new URLSearchParams(window.location.search);
         let case_id = urlParams.get('id') || localStorage.getItem("currentCaseID");
 
-        if (!case_id) {
-            alert("No se encontró el ID del nivel.");
+        if (!case_id || isNaN(case_id)) {
+            alert("Error: El ID del caso no es válido. Regresa a la lista de niveles.");
+            return;
+        }
+
+        const nameInput = document.getElementById('add-name_suspect');
+        const name_suspect = nameInput.value.trim();
+
+        if (!name_suspect) {
+            alert("El nombre es obligatorio.");
+            nameInput.focus();
             return;
         }
 
         const newSuspect = {
             case_id: parseInt(case_id),
-            name_suspect: name_suspect,
-            relation: document.getElementById('add-relation')?.value.trim() || '',
-            motive: document.getElementById('add-motive')?.value.trim() || '',
-            evidence_text: document.getElementById('add-evidence_text')?.value.trim() || '',
+            name_suspect,
+            relation: document.getElementById('add-relation')?.value.trim() || null,
+            motive: document.getElementById('add-motive')?.value.trim() || null,
+            evidence_text: document.getElementById('add-evidence_text')?.value.trim() || null,
             is_culprit: document.getElementById('add-is_culprit')?.value === "true"
         };
 
@@ -119,15 +125,13 @@ async function handleAddSuspectSubmit() {
         });
 
         if (response.ok) {
-            alert("✅ Sospechoso creado correctamente");
+            alert("Sospechoso creado");
             window.location.href = `edit-level.html?id=${case_id}#tab-sospechosos`;
         } else {
             const errorData = await response.json();
-            alert("❌ Error: " + (errorData.message || "No se pudo crear"));
+            alert(`Error del Servidor: ${errorData.details}`);
         }
-
     } catch (error) {
-        console.error("Error:", error);
         alert("Error de conexión");
     }
 }

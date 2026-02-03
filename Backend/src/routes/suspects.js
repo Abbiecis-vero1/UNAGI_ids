@@ -15,11 +15,11 @@ router.get("/", async (req, res) => {
 
 router.get("/case/:case_id", async (req, res) => {
     try {
-        const suspects = await getSuspectsByCase(req.params.case_id);
+        const { case_id } = req.params;
+        const suspects = await getSuspectsByCase(case_id);
         res.json(suspects);
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Error obteniendo sospechosos" });
+        res.status(500).json({ error: "Error en el servidor" });
     }
 });
 
@@ -41,7 +41,10 @@ router.post("/", async (req, res) => {
         const { case_id, name_suspect, relation, motive, evidence_text, is_culprit } = req.body;
         
         if (!case_id) return res.status(400).json({ error: "Falta el case_id del nivel" });
-
+        if (!name_suspect || name_suspect.trim() === '') {
+            return res.status(400).json({ error: "El nombre es obligatorio en el servidor" });
+        }
+        
         const newSuspect = await createSuspect(
             case_id,
             name_suspect.trim(),
