@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setInterval(changeBackground, 4000);
     }
 
-    // CARRUSEL DE DIAPOSITIVAS (SLIDES)
     const slides = document.querySelectorAll('.carousel-slide');
     
     if (slides.length > 0) {
@@ -41,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setInterval(nextSlide, 4000);
     }
 
-    // EFECTO FADE-IN AL HACER SCROLL
+ 
     const frases = document.querySelectorAll('.fade-in');
 
     function mostrarAlHacerScroll() {

@@ -7,19 +7,17 @@ let currentCode = '';
 
 async function initGame() {
     currentLevel = getLevelFromURL();
-    console.log('🎮 Iniciando nivel:', currentLevel);
+    console.log(' Iniciando nivel:', currentLevel);
     
     await loadCaseData();
-    
-    setupEvents();
-    
     updateTitle();
+    setupEvents();
 }
       
 async function loadCaseData() {
     try {
         const caseData = await getCaseByLevel(currentLevel);
-        console.log("📦 caseData:", caseData);
+        console.log("caseData:", caseData);
         
         if (!caseData) {
             showMessage('game-suspects-container', '⚠️ Caso no configurado', 'Este nivel no tiene caso asignado.', 'warning');
@@ -27,9 +25,7 @@ async function loadCaseData() {
         }
         
         currentCaseId = caseData.id;
-        
         updateCaseInfo(caseData);
-
         await loadSuspects();
         
     } catch (error) {
@@ -58,18 +54,13 @@ async function loadSuspects() {
 
 async function getCaseByLevel(levelId) {
     try {
-        const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
+        const response = await fetch(`${API_BASE_URL}/cases/${levelId}`);
         
-        if (response.status === 404) {
+        if (!response.ok) {
             return null; 
         }
         
-        if (!response.ok) {
-            throw new Error(`Error HTTP: ${response.status}`);
-        }
-        
-        const cases = await response.json();
-        return cases.length ? cases[0] : null;
+        return await response.json();
 
     } catch (error) {
         return null;
@@ -165,7 +156,6 @@ function selectSuspect(suspectId) {
     }
     
     selectedSuspectId = suspectId;
-    
     enableVerifyButton();
 }
 
@@ -201,7 +191,7 @@ async function verifyCulprit() {
 function getLevelFromURL() {
     const params = new URLSearchParams(window.location.search);
     const level = params.get('id');
-    return level ? parseInt(id) : 1;
+    return level ? parseInt(level) : 1; 
 }
 
 function updateTitle() {
@@ -232,23 +222,25 @@ function showMessage(containerId, title, message, type = 'info') {
 
 function setupEvents() {
     const verifyBtn = document.getElementById('btn-verify-culprit');
-    if (verifyBtn) verifyBtn.addEventListener('click', verifyCulprit);
+    if (verifyBtn) {
+        verifyBtn.onclick = verifyCulprit;
+    }
     
     const codeButtons = document.querySelectorAll('.boton-code');
     codeButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            handleCodeInput(this.textContent);
-        });
+        btn.onclick = function() {
+            handleCodeInput(this.textContent.trim());
+        };
     });
     
-    const clearBtn = document.querySelector('button.is-light');
-    if (clearBtn && (clearBtn.textContent.trim() === 'C')) {
-        clearBtn.addEventListener('click', clearCodeInput);
+    const clearBtn = document.querySelector('.cont-code button.is-light');
+    if (clearBtn) {
+        clearBtn.onclick = clearCodeInput;
     }
     
-    const submitBtn = document.querySelector('button.is-primary');
-    if (submitBtn && (submitBtn.textContent.includes('↵') || submitBtn.textContent.includes('Enter'))) {
-        submitBtn.addEventListener('click', submitCode);
+    const submitBtn = document.querySelector('.cont-code button.is-primary');
+    if (submitBtn) {
+        submitBtn.onclick = submitCode;
     }
 }
 
@@ -276,13 +268,8 @@ function updateCodeDisplay() {
 async function submitCode() {
     if (!currentCaseId) return;
 
-    
     const codeMessage = document.getElementById('code-message');
-        
-    if (!codeMessage) {
-        console.error("No se encontró el elemento con ID 'code-message' en el HTML.");
-        return;
-    }
+    if (!codeMessage) return;
 
     try {
         const response = await fetch(`${API_BASE_URL}/game-code/verify`, {
@@ -297,29 +284,20 @@ async function submitCode() {
         const data = await response.json();
 
         if (response.ok && data.success) {
-            
-            codeMessage.textContent = '✅ ¡Código correcto! Sigue avanzando en el caso.';
+            codeMessage.innerHTML = `✅ ¡Código correcto!<br>🔍 <strong>Evidencia:</strong> ${data.clue || 'Sigue avanzando en el caso.'}`;
             codeMessage.className = 'notification is-success mb-3'; 
             codeMessage.classList.remove('is-hidden');
-            
             setTimeout(() => {
                 const teclado = document.querySelector('.cont-code');
                 if (teclado) teclado.classList.add('is-hidden');
             }, 5000);
-            
         } else {
-            
             codeMessage.textContent = '❌ Código incorrecto. Sigue buscando pistas.';
             codeMessage.className = 'notification is-warning mb-3';
             codeMessage.classList.remove('is-hidden');
             clearCodeInput();
         }
-
-        
-       
     } catch (error) {
-        
-        console.error('Error verificando código:', error);
         codeMessage.textContent = '❌ Error al conectar con el servidor.';
         codeMessage.className = 'notification is-danger mb-3';
         codeMessage.classList.remove('is-hidden');
