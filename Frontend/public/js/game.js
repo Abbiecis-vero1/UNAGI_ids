@@ -1,20 +1,35 @@
+<<<<<<< Updated upstream
 // /js/game.js - Versión simple sin clases
 const API_BASE_URL = 'http://localhost:3000';
 
 // Variables globales
+=======
+(() => {
+const API_BASE_URL = 'http://localhost:3000';
+
+>>>>>>> Stashed changes
 let currentLevel = 1;
 let currentCaseId = null;
 let selectedSuspectId = null;
 
+<<<<<<< Updated upstream
 // ========== FUNCIONES PRINCIPALES ==========
 
 // Función principal que se ejecuta al cargar la página
+=======
+let correctAnswer = null; 
+let currentInterrogation = null;
+
+>>>>>>> Stashed changes
 async function initGame() {
     // 1. Obtener nivel de la URL
     currentLevel = getLevelFromURL();
     console.log('🎮 Iniciando nivel:', currentLevel);
     
+<<<<<<< Updated upstream
     // 2. Cargar datos del caso
+=======
+>>>>>>> Stashed changes
     await loadCaseData();
     
     // 3. Configurar eventos
@@ -42,6 +57,8 @@ async function loadCaseData() {
         
         // Cargar sospechosos
         await loadSuspects();
+        await loadInterrogations();
+
         
     } catch (error) {
         console.error('❌ Error cargando caso:', error);
@@ -71,9 +88,33 @@ async function loadSuspects() {
     }
 }
 
+<<<<<<< Updated upstream
 // ========== FUNCIONES DE API ==========
 
 // Obtener caso por nivel
+=======
+async function loadInterrogations() {
+    if (!currentCaseId) return;
+
+    try {
+        const interrogations = await getInterrogationsByCase(currentCaseId);
+
+        if (interrogations.length === 0) {
+            console.warn('No hay interrogatorios para este caso');
+            return;
+        }
+
+        currentInterrogation = interrogations[0];
+        correctAnswer = currentInterrogation.answer;
+
+        renderInterrogation(currentInterrogation);
+
+    } catch (error) {
+        console.error('❌ Error cargando interrogatorios:', error);
+    }
+}
+
+>>>>>>> Stashed changes
 async function getCaseByLevel(levelId) {
     try {
         const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
@@ -128,6 +169,24 @@ async function getSuspectById(suspectId) {
     }
 }
 
+<<<<<<< Updated upstream
+=======
+async function getInterrogationsByCase(caseId) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/interrogation/case/${caseId}`);
+
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error('Error en getInterrogationsByCase:', error);
+        return [];
+    }
+}
+
+>>>>>>> Stashed changes
 // ========== FUNCIONES DE UI ==========
 
 // Mostrar sospechosos en un contenedor
@@ -230,6 +289,43 @@ function enableVerifyButton() {
     }
 }
 
+<<<<<<< Updated upstream
+=======
+// Renderizar interrogatorio (declaración + opciones)
+function renderInterrogation(interrogation) {
+    // Declaración
+    const statementEl = document.querySelector(
+        '.cont-juego h4'
+    );
+
+    if (statementEl) {
+        statementEl.textContent =
+            `Declaración de ${interrogation.suspect}: "${interrogation.statement}"`;
+    }
+
+    // Opciones
+    const buttonsContainer = document.querySelector(
+        '.cont-juego .buttons'
+    );
+
+    if (!buttonsContainer) return;
+
+    buttonsContainer.innerHTML = '';
+
+    interrogation.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'button has-text-white mb-3 option p-3';
+        btn.textContent = option;
+
+        btn.addEventListener('click', () =>
+            handleInterrogationAnswer(option)
+        );
+
+        buttonsContainer.appendChild(btn);
+    });
+}
+
+>>>>>>> Stashed changes
 // Verificar si el sospechoso seleccionado es culpable
 async function verifyCulprit() {
     if (!selectedSuspectId) {
@@ -380,3 +476,5 @@ document.addEventListener('DOMContentLoaded', function() {
 
 window.selectSuspect = selectSuspect;
 window.verifyCulprit = verifyCulprit;
+})();
+
