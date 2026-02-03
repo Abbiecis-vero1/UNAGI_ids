@@ -38,6 +38,7 @@ CREATE TABLE cases (
    peculiar_element VARCHAR(100) NOT NULL,
    time_of_death_from TIME NOT NULL,
    time_of_death_to TIME NOT NULL,
+   pista_puzzle VARCHAR(100) NOT NULL,
    CONSTRAINT uq_level_case UNIQUE(level_id)
 );
 
@@ -81,15 +82,19 @@ INSERT INTO levels (numbers, title, sinopsis, image_url) VALUES
 INSERT INTO user_levels (user_id, level_id, current_status) VALUES 
 (1, 1, 'in_progress');
 
-INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to) VALUES 
-(1, '1834', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30'),
-(2, '3719', 'María Eugenia Torres, 38 años, chef reconocida', 'Cocina de un restaurante de alta gama', 'Intoxicación por monóxido de carbono', 'El sistema de ventilación fue manipulado recientemente', '19:00', '20:00'),
-(3, '2056', 'Roberto Salinas, 61 años, ingeniero civil jubilado', 'Casa quinta en las afueras de la ciudad', 'Traumatismo craneal', 'Reloj detenido exactamente a la hora del golpe', '23:30', '00:30');
+INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to, pista_puzzle) VALUES 
+(1, '9542', 'Dr. Álvaro Reyes, 52 años, curador del Museo de Antropología', 'Oficina privada del museo', 'Envenenamiento por recina', 'Falta un artefacto precolombino valioso', '21:30', '22:30', 'a'),
+(2, '3719', 'María Eugenia Torres, 38 años, chef reconocida', 'Cocina de un restaurante de alta gama', 'Intoxicación por monóxido de carbono', 'El sistema de ventilación fue manipulado recientemente', '19:00', '20:00', 'e'),
+(3, '2056', 'Roberto Salinas, 61 años, ingeniero civil jubilado', 'Casa quinta en las afueras de la ciudad', 'Traumatismo craneal', 'Reloj detenido exactamente a la hora del golpe', '23:30', '00:30', 'i');
 
 -- Asumimos que el caso anterior tiene ID 1
 INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) VALUES 
 (1, 'Victoria Blackwood', 'Esposa', 'Heredar la fortuna familiar y deudas de juego', 'Recibo de compra de veneno en su bolso', TRUE),
-(1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
+(1, 'Alfredo Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE),
+(2, 'Alfredo RIVER', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE),
+(2, 'Alfredo BOCA', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', TRUE),
+(3, 'ROJO Pennyworth', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE),
+(3, 'Alfredo racing', 'Mayordomo', 'Despedido recientemente tras 20 años de servicio', 'Huellas de zapatos en el jardín', FALSE);
 
 INSERT INTO game_drag (case_id, description, correct_category) VALUES 
 (1, 'Mancha extraña en la alfombra', 'Evidencia'),

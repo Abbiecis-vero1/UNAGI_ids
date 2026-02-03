@@ -7,14 +7,19 @@ let currentCode = '';
 
 async function initGame() {
     currentLevel = getLevelFromURL();
+    console.log('🎮 Iniciando nivel:', currentLevel);
+    
     await loadCaseData();
+    
     setupEvents();
+    
     updateTitle();
 }
-
+      
 async function loadCaseData() {
     try {
         const caseData = await getCaseByLevel(currentLevel);
+        console.log("📦 caseData:", caseData);
         
         if (!caseData) {
             showMessage('game-suspects-container', '⚠️ Caso no configurado', 'Este nivel no tiene caso asignado.', 'warning');
@@ -22,7 +27,9 @@ async function loadCaseData() {
         }
         
         currentCaseId = caseData.id;
+        
         updateCaseInfo(caseData);
+
         await loadSuspects();
         
     } catch (error) {
@@ -52,9 +59,18 @@ async function loadSuspects() {
 async function getCaseByLevel(levelId) {
     try {
         const response = await fetch(`${API_BASE_URL}/cases/level/${levelId}`);
-        if (response.status === 404) return null;
-        if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
-        return await response.json();
+        
+        if (response.status === 404) {
+            return null; 
+        }
+        
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
+        }
+        
+        const cases = await response.json();
+        return cases.length ? cases[0] : null;
+
     } catch (error) {
         return null;
     }
@@ -147,7 +163,9 @@ function selectSuspect(suspectId) {
         selectedCard.style.border = '3px solid #9c76a2';
         selectedCard.style.boxShadow = '0 0 15px rgba(156, 118, 162, 0.5)';
     }
+    
     selectedSuspectId = suspectId;
+    
     enableVerifyButton();
 }
 
@@ -182,8 +200,8 @@ async function verifyCulprit() {
 
 function getLevelFromURL() {
     const params = new URLSearchParams(window.location.search);
-    const level = params.get('level');
-    return level ? parseInt(level) : 1;
+    const level = params.get('id');
+    return level ? parseInt(id) : 1;
 }
 
 function updateTitle() {
@@ -258,10 +276,9 @@ function updateCodeDisplay() {
 async function submitCode() {
     if (!currentCaseId) return;
 
-    // 1. Declaramos la variable CORRECTAMENTE (solo una vez y con el nombre exacto)
-    const codeMessage = document.getElementById('code-message');
     
-    // Verificación de seguridad: si no existe el div en el HTML, avisamos en consola
+    const codeMessage = document.getElementById('code-message');
+        
     if (!codeMessage) {
         console.error("No se encontró el elemento con ID 'code-message' en el HTML.");
         return;
