@@ -41,13 +41,83 @@
   </aside>
 
   <main class="section">
-    <h1 class="title">Panel Principal</h1>
-    <h3>Usuarios Registrados:</h3>
-    <p>50 usuarios registrados</p>
-    <h3>Niveles creados:</h3>
-    <p>3 niveles en linea</p>
-  </main>
+  
+  <div class="mt-5 mb-5">
+        <h1 class="title">Panel de Administración</h1>
+        <p class="subtitle is-6">Resumen de actividad de la Agencia</p>
+  </div>
+
+  <div class="columns is-multiline is-centered">
+    
+    <div class="column is-6">
+      <div class="box has-background-primary-light">
+            <div>
+              <p class="heading has-text-info-dark">Usuarios registrados</p>
+              <h2 class="title is-3 has-text-info-dark" id="total-users">Cargando...</h2>
+            </div>
+      </div>
+    </div>
+
+    <div class="column is-6">
+      <div class="box has-background-info-light">
+            <div>
+              <p class="heading has-text-info-dark">Casos Disponibles</p>
+              <h2 class="title is-3 has-text-info-dark" id="total-levels">Cargando...</h2>
+            </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="title is-4 mt-5">Acciones Rápidas</h3>
+  <div class="columns">
+    
+    <div class="column is-6">
+      <a href="users-panel.html" class="box has-text-centered is-clickable">
+        <span class="is-size-1">👥</span>
+        <p class="title is-5 mt-2">Gestionar Detectives</p>
+        <p class="subtitle is-6">Ver, editar o eliminar usuarios</p>
+      </a>
+    </div>
+
+    <div class="column is-6">
+      <a href="levels-panel.html" class="box has-text-centered is-clickable">
+        <span class="is-size-1">🧩</span>
+        <p class="title is-5 mt-2">Crear Nuevo Caso</p>
+        <p class="subtitle is-6">Agregar o modificar niveles de juego</p>
+      </a>
+    </div>
+
+  </div>
+</main>
   <script src="../../js/api/users.api.js"></script>
   <script src="../../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+    const countUsers = document.getElementById('total-users');
+    const countLevels = document.getElementById('total-levels')
+    
+    if(countUsers) {
+        try {
+            const response = await fetch('http://localhost:3000/users');
+            const users = await response.json();
+            countUsers.textContent = users.length;
+        } catch (error) {
+            countUsers.textContent = "-";
+            console.error("Error contando usuarios:", error);
+        }
+    }
+
+    if(countLevels){
+      try {
+            const response = await fetch('http://localhost:3000/levels');
+            const levels = await response.json();
+            countLevels.textContent = levels.length;
+        } catch (error) {
+            countLevels.textContent = "-";
+            console.error("Error contando niveles:", error);
+        }
+    }
+});
+  </script>
 </body>
 </html>

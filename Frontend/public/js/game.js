@@ -17,6 +17,19 @@ async function initGame() {
 
 async function loadCaseData() {
     try {
+async function initGame() {
+    currentLevel = getLevelFromURL();
+    console.log('🎮 Iniciando nivel:', currentLevel);
+    
+    await loadCaseData();
+    
+    setupEvents();
+    
+    updateTitle();
+}
+      
+async function loadCaseData() {
+    try {
         const caseData = await getCaseByLevel(currentLevel);
         console.log("📦 caseData:", caseData);
         
@@ -28,7 +41,7 @@ async function loadCaseData() {
         currentCaseId = caseData.id;
         
         updateCaseInfo(caseData);
-        
+
         await loadSuspects();
         
     } catch (error) {
