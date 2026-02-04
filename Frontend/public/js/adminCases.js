@@ -98,6 +98,7 @@
           ? "Caso actualizado correctamente"
           : "Caso creado correctamente"
       );
+      window.location.href = "levels-panel.html";
 
     } catch {
       alert ("Error al guardar el caso");
