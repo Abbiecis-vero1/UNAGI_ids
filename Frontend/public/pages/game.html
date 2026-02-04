@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-    <link rel="stylesheet" href="../css/bulma.css">
     <link rel="stylesheet" href="../css/game.css">
     <link rel="stylesheet" href="../css/main.css">
-    <!-- FontAwesome para íconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <title>Academia de detectives - juego</title>
 </head>
@@ -136,6 +134,7 @@
             <div class="panel-interno" style="border-radius: 10px;">
                 
                 <h2 class="title is-4 mb-1">Codigo encontrado</h2>
+                <div id="code-message" class="notification is-hidden mb-3"></div> 
                 <p class="has-text-white mb-5">Haz encontrado algun codigo? puedes probar suerte</p> 
                 <div class="columns is-centered">
                     <div class="column is-half">
@@ -164,6 +163,7 @@
                                 <div class="column is-4">
                                     <button class="button is-fullwidth is-primary" id="btn-submit-code">↵</button>
                                 </div>
+                                
                             </div>
                         </div>
                     </div>
@@ -182,7 +182,7 @@
                     <div class="column"> 
                         <div class="p-4 cont-juego">
 
-                            <div id="interrogation-container"></div>
+                            <div id="interrogation-container" class="block"></div>
 
                             <div 
                                 id="interrogation-message" 
@@ -246,7 +246,7 @@
         </div>
     </div>
 
-    <!-- Modal de reintento (respuesta incorrecta) -->
+  
     <div class="modal" id="retry-modal">
         <div class="modal-background"></div>
         <div class="modal-card">
@@ -328,8 +328,10 @@
     
     <script src="../js/navbar.js"></script>
     <script src="../js/api/gameDragDrop.api.js"></script>
-    <script src="../js/api/interrogation.api.js"></script>
+    <script src="../js/api/interrogation.api.js"></script> 
     <script src="../js/api/cases.js"></script>
-    <script src="../js/game.js"></script>
+    <script src="../js/game.js"></script> 
 </body>
 </html>
+
+

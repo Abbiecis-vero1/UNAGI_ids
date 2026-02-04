@@ -68,6 +68,7 @@ CREATE TABLE interrogations (
     wrong_option_2 TEXT NOT NULL 
 );
 
+
 INSERT INTO users (name, country, birth_date, email, password, role) VALUES 
 ('Admin', 'Argentina', '1995-12-09', 'admin@unagi.com', 'admin1234', 'admin'),
 ('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');

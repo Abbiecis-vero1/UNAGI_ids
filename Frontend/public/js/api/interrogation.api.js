@@ -60,7 +60,7 @@ function renderInterrogation(data) {
 
     options.forEach(option => {
         const btn = document.createElement("button");
-        btn.className = "button interrogation-option mb-2";
+        btn.className = "button interrogation-option mb-2 is-fullwidth";
         btn.innerText = option.text;
 
         btn.addEventListener("click", () => handleAnswer(btn, option.correct));
@@ -84,6 +84,14 @@ function handleAnswer(button, isCorrect) {
     } else {
         button.classList.add("is-danger");
         viewAlert("Incorrecto. Esa no es la contradicción", "danger");
+
+        setTimeout(() => {
+            button.classList.remove("is-danger");
+            const msg = document.getElementById("interrogation-message");
+            if (msg) msg.classList.add("is-hidden");
+            buttons.forEach(btn => btn.disabled = false);
+            tryCompleted = false;
+        }, 2000);
     }
 }
 
@@ -101,5 +109,6 @@ function shuffleArray(array) {
 }
 
 document.addEventListener("DOMContentLoaded", interrogationGame);
+window.interrogationGame = interrogationGame;
 
 })();

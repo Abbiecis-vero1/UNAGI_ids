@@ -28,7 +28,7 @@ async function mostrarNiveles() {
             nivelDiv.className = "nivel";
             
             let urlFinal = level.image_url || 'img/default.png';
-            // Ajuste de ruta para que encuentre las imágenes desde la carpeta /pages/
+            
             if (!urlFinal.startsWith('http') && !urlFinal.startsWith('..')) {
                 urlFinal = '../' + urlFinal;
             }
@@ -48,7 +48,6 @@ async function mostrarNiveles() {
             nivelDiv.appendChild(contentDiv);
             carrusel.appendChild(nivelDiv);
 
-            // Crear indicadores (los puntitos)
             const indicador = document.createElement("span");
             indicador.className = `indicador ${index === 0 ? 'activo' : ''}`;
             indicador.onclick = () => window.irANivel(index); 
@@ -62,7 +61,7 @@ async function mostrarNiveles() {
     }
 }
 
-// --- FUNCIONES GLOBALES (Para que funcionen los botones del HTML) ---
+
 
 window.moverCarrusel = function(direccion) {
     const niveles = document.querySelectorAll('.nivel');
@@ -108,7 +107,7 @@ function inicializarComportamientoCarrusel() {
         const niveles = document.querySelectorAll('.nivel');
         niveles.forEach((nivel, index) => {
             const rect = nivel.getBoundingClientRect();
-            // Si el nivel está centrado en la pantalla
+            
             if (rect.left >= 0 && rect.left < window.innerWidth / 2) {
                 nivelActual = index;
                 actualizarIndicadores();
