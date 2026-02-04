@@ -32,7 +32,6 @@ router.get("/case/:caseId", async (req, res) => {
     }
 });
 
-
 router.post("/", async (req, res) => {
     try {
         const nuevo = await Interrogation.create(req.body);

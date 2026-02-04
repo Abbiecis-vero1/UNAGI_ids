@@ -41,28 +41,6 @@ router.get("/:id", async (req, res) => {
    }
 });
 
-router.get("/level/:levelId", async (req, res) => {
-    try {
-        const result = await pool.query(
-            "SELECT * FROM cases WHERE level_id = $1 LIMIT 1",
-            [req.params.levelId]
-        );
-        
-        if (result.rows.length === 0) {
-            return res.status(404).json({ 
-                error: "Caso no encontrado",
-                message: "No hay caso configurado para este nivel" 
-            });
-        }
-        
-        res.json(result.rows[0]);
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: "Error de base de datos" });
-    }
-});
-
-
 router.post("/", async (req, res) => {
     try {
         const result = await createCase(req.body);
