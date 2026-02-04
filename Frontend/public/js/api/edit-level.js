@@ -2,7 +2,6 @@ const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id') || 1; 
 
 
-
 async function cargarDatosDelNivel() {
     try {
         const response = await fetch(`${levelsBackendURL}/${levelId}`);

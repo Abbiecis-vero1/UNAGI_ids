@@ -1,4 +1,4 @@
-var levelsBackendURL = 'http://localhost:3000/levels';
+const levelsBackendURL = 'http://localhost:3000/levels';
 
 const btnGuardar = document.getElementById('btn-guardar-nivel');
 
