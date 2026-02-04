@@ -27,7 +27,7 @@ async function interrogationGame() {
 
 async function loadInterrogation() {
     try {
-        const response = await fetch(`${BackendURL}/interrogations/case/${levelId}`);
+        const response = await fetch(`${BackendURL}/interrogation/case/${levelId}`);
         if (!response.ok) throw new Error("Error fetching interrogation");
 
         const interrogation = await response.json();
