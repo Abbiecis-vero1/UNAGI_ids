@@ -13,6 +13,7 @@
   const causeInput = document.getElementById("case-cause");
   const timeFromInput = document.getElementById("case-time-from");
   const timeToInput = document.getElementById("case-time-to");
+  const pistaInput = document.getElementById("case-pista");
 
   async function loadCase(caseId) {
 
@@ -29,6 +30,7 @@
     causeInput.value = c.cause_of_death;
     timeFromInput.value = c.time_of_death_from;
     timeToInput.value = c.time_of_death_to;
+    pistaInput.value = c.pista_puzzle;
   }
 
   async function loadCaseByLevel() {
@@ -62,7 +64,8 @@
       peculiar_element: peculiarInput.value,
       cause_of_death: causeInput.value,
       time_of_death_from: timeFromInput.value,
-      time_of_death_to: timeToInput.value
+      time_of_death_to: timeToInput.value,
+      pista_puzzle: pistaInput.value
     };
 
     if (!levelId) {
@@ -95,6 +98,7 @@
           ? "Caso actualizado correctamente"
           : "Caso creado correctamente"
       );
+      window.location.href = "levels-panel.html";
 
     } catch {
       alert ("Error al guardar el caso");
@@ -116,6 +120,7 @@
     
       clearForm();
       currentCaseId = null;
+      window.location.href = "levels-panel.html";
 
     } catch {
       alert("Error al borrar el caso");

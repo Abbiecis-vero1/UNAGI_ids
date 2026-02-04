@@ -10,7 +10,6 @@ import {
 
 const router = Router();
 
-
 router.get("/", async (req, res) => {
    try {
     const { level_id } = req.query;
@@ -29,7 +28,6 @@ router.get("/", async (req, res) => {
        res.status(500).json({ error: "DB error" });
    }
 });
-
 
 router.get("/:id", async (req, res) => {
    try {
@@ -51,7 +49,6 @@ router.post("/", async (req, res) => {
     }
 });
 
-
 router.delete("/:id", async (req, res) => {
     try {
     const result = await deleteCaseById(req.params.id);
@@ -64,7 +61,6 @@ router.delete("/:id", async (req, res) => {
         res.status(500).json({ error:"DB error" });
     }
 });
-
 
 router.put("/:id", async (req, res) => {
   try {
