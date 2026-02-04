@@ -62,44 +62,6 @@ async function viewOneUser() {
         console.error("Error cargando el perfil:", error);
     }
 }
-async function viewAllUsers() {
-    try {
-        const response = await fetch(usersBackendURL);
-        const data = await response.json();
-        const table = document.getElementById("users-table");
-        
-        table.innerHTML = "";
-
-        data.forEach(user => {
-            const row = document.createElement("tr");
-            row.innerHTML = `
-                <td>${user.id}</td>
-                <td>${user.name}</td>
-                <td>${user.email}</td>
-                <td>${user.country}</td>
-                <td>${user.birth_date ? user.birth_date.split("T")[0] : '-'}</td>
-                <td>${user.role || 'User'}</td>
-                
-                <td>
-                    <button class="button is-info is-small" onclick="editUser(${user.id})">
-                        Editar
-                    </button>
-                </td>
-
-                <td>
-                    <button class="button is-danger is-small" onclick="deleteUserByAdmin(this)" data-user-id="${user.id}">
-                        Borrar
-                    </button>
-                </td>
-            `;
-
-            table.appendChild(row);
-        });
-
-    } catch (error) {
-        console.error("Hubo un error cargando usuarios", error);
-    }
-}
 
 function editUser(id) {
     localStorage.setItem("userEditID", id);
@@ -181,11 +143,6 @@ async function viewAllUsers() {
     } catch (error) {
         console.error("Hubo un error cargando usuarios", error);
     }
-}
-
-function editUser(id) {
-    localStorage.setItem("userEditID", id);
-    window.location.href = "../edit-profile.html"; 
 }
 
 
