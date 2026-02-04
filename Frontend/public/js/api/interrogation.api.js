@@ -45,8 +45,8 @@ function renderInterrogation(data) {
     container.innerHTML = "";
 
     const statement = document.createElement("div");
-    statement.className = "box mb-4";
-    statement.innerText = data.statement;
+    statement.className = "interrogatorio-texto mb-4";
+    statement.innerHTML = `<strong>Declaración del sospechoso:</strong> "${data.statement}"`;
 
     const optionsContainer = document.createElement("div");
     optionsContainer.className = "buttons is-flex is-flex-direction-column";
@@ -60,7 +60,7 @@ function renderInterrogation(data) {
 
     options.forEach(option => {
         const btn = document.createElement("button");
-        btn.className = "button is-light mb-2";
+        btn.className = "button interrogation-option mb-2";
         btn.innerText = option.text;
 
         btn.addEventListener("click", () => handleAnswer(btn, option.correct));
