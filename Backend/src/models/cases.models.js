@@ -13,7 +13,7 @@ export const getCaseById = (id) => {
 
 export const getCasesByLevelId = (levelId) => {
   return pool.query(
-    "SELECT * FROM cases WHERE id = $1",
+    "SELECT * FROM cases WHERE level_id = $1",
     [levelId]
   );
 };
@@ -26,9 +26,10 @@ export const createCase = ({
   cause_of_death,
   peculiar_element,
   time_of_death_from,
-  time_of_death_to
+  time_of_death_to,
+  pista_puzzle
 }) => {
-  if (!level_id || !puzzle_code || !victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
+  if (!level_id || !puzzle_code || !victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to || !pista_puzzle) {
     throw new Error("Todos los campos son obligatorios");
   }
   if (time_of_death_from > time_of_death_to) {
@@ -36,9 +37,9 @@ export const createCase = ({
   }
   const query = `
     INSERT INTO cases
-      (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to)
+      (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to, pista_puzzle)
     VALUES
-      ($1, $2, $3, $4, $5, $6, $7, $8)
+      ($1, $2, $3, $4, $5, $6, $7, $8, $9)
       RETURNING *;
   `;
   return pool.query(query, [
@@ -49,7 +50,8 @@ export const createCase = ({
     cause_of_death,
     peculiar_element,
     time_of_death_from,
-    time_of_death_to
+    time_of_death_to,
+    pista_puzzle
   ]);
 };
 
@@ -70,10 +72,11 @@ export const updateCaseById = (
     cause_of_death,
     peculiar_element,
     time_of_death_from,
-    time_of_death_to
+    time_of_death_to,
+    pista_puzzle
   }
 ) => {
-    if (!level_id || !puzzle_code || !victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to) {
+    if (!level_id || !puzzle_code || !victim || !scene || !cause_of_death || !peculiar_element || !time_of_death_from || !time_of_death_to || !pista_puzzle) {
     throw new Error("Todos los campos son obligatorios");
   }
     if (time_of_death_from > time_of_death_to) {
@@ -89,8 +92,9 @@ export const updateCaseById = (
       cause_of_death = $5,
       peculiar_element = $6,
       time_of_death_from = $7,
-      time_of_death_to = $8
-    WHERE id = $9
+      time_of_death_to = $8,
+      pista_puzzle = $9
+    WHERE id = $10
     RETURNING *;
   `;
 
@@ -103,6 +107,14 @@ export const updateCaseById = (
     peculiar_element,
     time_of_death_from,
     time_of_death_to,
+    pista_puzzle,
     id
   ]);
+};
+
+export const getOneCaseByLevel = (levelId) => {
+  return pool.query(
+    "SELECT * FROM cases WHERE level_id = $1 LIMIT 1",
+    [levelId]
+  );
 };

@@ -1,16 +1,21 @@
+/* Altura del navbar de Bulma */
 :root {
   --navbar-height: 3.25rem;
 }
+
 
 #nav-burger{
   margin-left: 0;
 }
 
+/* Overlay */
 #overlay {
   display: none;
 }
 
-
+#sidebar{
+  background-color: var(--bulma-scheme-main);
+}
 @media (max-width: 1023px) {
 
   #sidebar {
@@ -77,4 +82,10 @@
   #overlay {
     display: none !important;
   }
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #000000;
+    margin-bottom: 4px;
 }
