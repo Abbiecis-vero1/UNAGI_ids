@@ -85,3 +85,36 @@
 .cont-general{
     background: linear-gradient(rgba(0, 0, 0, 0.781), rgba(0,0,0,0.781)), url(../img/fondo.webp);
 }
+
+.interrogatorio-texto {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;               
+    font-size: 1.2rem;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 8px;
+}
+
+.interrogatorio-texto strong {
+    color: var(--color-link); 
+    margin-right: 5px;
+}
+
+.interrogation-option {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;                            
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    transition: all 0.3s ease;
+}
+
+.interrogation-option:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important; 
+    color: #ffffff !important;
+    border-color: var(--color-link); 
+    transform: scale(1.02);
+}
+
+.interrogation-option:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
