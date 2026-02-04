@@ -74,6 +74,9 @@
             <li data-tab="tab-evidencias">
                 <a><span class="icon"><i class="fas fa-search"></i></span> <span>Items del juego</span></a>
             </li>
+            <li data-tab="tab-interrogatorio">
+                <a><span class="icon"><i class="fas fa-search"></i></span> <span>Interrogatorio</span></a>
+            </li>
         </ul>
     </div>
 
@@ -321,9 +324,95 @@
             </table>
             </form>
         </div>
+
+        <div id="tab-interrogatorio" class="tab-content">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid var(--bulma-border);;">Interrogatorio de sospechosos</h2>
+            
+            <div class="field mt-4 mb-5">
+                <label class="label">Sospechoso</label>
+
+                <div class="control" style="max-width: 400px;">
+                    <div class="select is-fullwidth">
+                        <select id="suspects-select">
+                            <option value="">Seleccionar sospechoso</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="interrogations-list" class="mb-5"></div>
+
+            <div class="box">
+
+                <h3 class="title is-6 mb-4">Interrogatorio</h3>
+
+                <form id="interrogation-form">
+                    <input type="hidden" id="interrogation-id" />
+
+                    <div class="field">
+                        <label class="label">Declaración del sospechoso</label>
+                        <div class="control">
+                            <textarea
+                                id="statement-text"
+                                class="textarea"
+                                rows="4"
+                                placeholder="Escribí la declaración del sospechoso..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Contradicción correcta</label>
+                        <div class="control">
+                            <textarea
+                                id="correct-contradiction"
+                                class="textarea is-info"
+                                rows="3"
+                                placeholder="Respuesta correcta que contradice la declaración"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Opción incorrecta 1</label>
+                        <div class="control">
+                            <textarea
+                                id="wrong-option-1"
+                                class="textarea"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Opción incorrecta 2</label>
+                        <div class="control">
+                            <textarea
+                                id="wrong-option-2"
+                                class="textarea"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field is-grouped mt-5">
+                        <button class="button is-primary">
+                           Guardar
+                        </button>
+                        <button
+                            type="button"
+                            id="delete-interrogation"
+                            class="button is-light"
+                            hidden
+                            >Borrar
+                         </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>  
     </div>
 </main>
-
 
   <script src="../../js/api/users.api.js"></script>
   <script src="../../js/api/gameDragDrop.api.js"></script>
@@ -331,6 +420,7 @@
   <script src="../../js/api/suspects.api.js"></script>
   <script src="../../js/api/edit-level.js"></script>
   <script src="../../js/adminCases.js"></script>
+  <script src="../../js/interrogation.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');

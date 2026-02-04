@@ -13,7 +13,7 @@ async function mostrarNiveles() {
         if (!Array.isArray(niveles) || niveles.length === 0) {
             console.error("La API no devolvió niveles válidos:", data);
             return;
-        } 
+        }
 
         const carrusel = document.getElementById("carrusel");
         const indicadoresContainer = document.querySelector(".indicadores");
