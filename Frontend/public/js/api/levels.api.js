@@ -1,4 +1,6 @@
-var levelsBackendURL = 'http://localhost:3000/levels';
+import CONFIG from '../config.js';
+
+const levelsBackendURL = `${CONFIG.API_URL}/levels`;
 let nivelActual = 0;
 
 async function mostrarNiveles() {

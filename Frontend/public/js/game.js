@@ -1,5 +1,7 @@
-{
-const API_BASE_URL = 'http://localhost:3000';
+
+import CONFIG from './config.js';
+
+const API_BASE_URL = `${CONFIG.API_URL}`;
 let currentCaseId = null;
 let selectedSuspectId = null;
 
@@ -216,4 +218,3 @@ window.closeModal = closeModal;
 window.reselectSuspect = reselectSuspect;
 window.goToLevels = goToLevels;
 window.restartLevel = restartLevel;
-}

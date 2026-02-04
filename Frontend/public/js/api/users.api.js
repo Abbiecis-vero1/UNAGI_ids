@@ -1,4 +1,6 @@
-const usersBackendURL = 'http://localhost:3000/users';
+import CONFIG from '../config.js';
+
+const usersBackendURL = `${CONFIG.API_URL}/users`;
 
 document.addEventListener("DOMContentLoaded", () => {
     if (document.getElementById("name") && !document.getElementById("form-edit")) {
@@ -303,3 +305,11 @@ async function handleEditSubmit(e) {
         console.error("Error al conectar:", error);
     }
 }
+
+window.viewOneUser = viewOneUser;
+window.viewAllUsers = viewAllUsers;
+window.editUser = editUser;
+window.deleteUser = deleteUser;
+window.deleteUserByAdmin = deleteUserByAdmin;
+window.initEditForm = initEditForm;
+window.handleEditSubmit = handleEditSubmit;

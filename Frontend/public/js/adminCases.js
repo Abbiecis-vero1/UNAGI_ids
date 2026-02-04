@@ -1,5 +1,7 @@
-(() => { 
-  const API_URL = "http://localhost:3000/cases";
+
+  import CONFIG from './config.js';
+  
+  const API_URL = `${CONFIG.API_URL}/cases`;
   const params = new URLSearchParams(window.location.search);
   const levelId = params.get("id");
   let currentCaseId = null;
@@ -129,4 +131,6 @@
   if (levelId) {
   loadCaseByLevel();
   }
-})(); 
+
+window.loadCase = loadCase;
+window.clearForm = clearForm;

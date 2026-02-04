@@ -1,5 +1,7 @@
-const navbarBackendURL = 'http://localhost:3000/users';
 
+import CONFIG from './config.js';
+  
+const navbarBackendURL = `${CONFIG.API_URL}/users`;
 document.addEventListener('DOMContentLoaded', () => {
 
   // Get all "navbar-burger" elements

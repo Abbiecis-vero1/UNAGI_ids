@@ -1,5 +1,7 @@
-{
-const suspectsBackendURL = 'http://localhost:3000/suspects';
+
+import CONFIG from '../config.js';
+
+const suspectsBackendURL = `${CONFIG.API_URL}/suspects`;
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id');
 
@@ -280,4 +282,3 @@ async function deleteSuspect(suspectId) {
 window.prepareEditSuspect = prepareEditSuspect;
 window.prepareDeleteSuspect = prepareDeleteSuspect;
 window.handleAddSuspectSubmit = handleAddSuspectSubmit;
-}
