@@ -63,10 +63,6 @@ async function viewOneUser() {
     }
 }
 
-function editUser(id) {
-    localStorage.setItem("userEditID", id);
-    window.location.href = "../editar_perfil.html"; 
-}
 
 async function deleteUser(){
     try{
@@ -143,6 +139,11 @@ async function viewAllUsers() {
     } catch (error) {
         console.error("Hubo un error cargando usuarios", error);
     }
+}
+
+function editUser(id) {
+    localStorage.setItem("userEditID", id);
+    window.location.href = "../edit-profile.html"; 
 }
 
 
