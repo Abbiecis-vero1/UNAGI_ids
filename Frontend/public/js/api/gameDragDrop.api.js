@@ -1,4 +1,6 @@
-const BackendURL = 'http://localhost:3000';
+import CONFIG from '../config.js';
+
+const BackendURL = `${CONFIG.API_URL}`;
 const params = new  URLSearchParams(window.location.search);
 const levelIdParam = params.get('id');
 
@@ -232,3 +234,5 @@ async function createItemDrag(event){
 }
 
 document.addEventListener('DOMContentLoaded', initEvidenceSystem);
+window.deleteItemDrag = deleteItemDrag;
+window.checkAnswers = checkAnswers;

@@ -1,6 +1,7 @@
-const API_BASE_URL = 'http://localhost:3000';
 
-let currentLevel = 1;
+import CONFIG from './config.js';
+
+const API_BASE_URL = `${CONFIG.API_URL}`;
 let currentCaseId = null;
 let selectedSuspectId = null;
 let currentCode = '';
@@ -339,10 +340,5 @@ window.verifyCulprit = verifyCulprit;
 window.submitCode = submitCode;
 window.closeModal = closeModal;
 window.reselectSuspect = reselectSuspect;
-window.goToLevels = () => window.location.href = 'levels.html';
-window.restartLevel = () => window.location.reload();
-
-
-
-
-  
+window.goToLevels = goToLevels;
+window.restartLevel = restartLevel;

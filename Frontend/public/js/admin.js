@@ -1,3 +1,5 @@
+import CONFIG from './config.js';
+
 const burger = document.getElementById('nav-burger');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
@@ -13,7 +15,7 @@ function toggleMenu() {
 if (burger) burger.addEventListener('click', toggleMenu);
 if (overlay) overlay.addEventListener('click', toggleMenu);
 
-var levelsBackendURL = 'http://localhost:3000/levels';
+var levelsBackendURL = `${CONFIG.API_URL}/levels`;
 
 async function cargarNivelesEnPanel() {
     try {
