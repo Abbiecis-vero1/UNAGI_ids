@@ -1,8 +1,7 @@
 import CONFIG from '../config.js';
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id') || 1; 
-// const levelsBackendURL = `${CONFIG.API_URL}/api/levels`;
-
+const levelsBackendURL = `${CONFIG.API_URL}/levels`;
 
 async function cargarDatosDelNivel() {
     try {
