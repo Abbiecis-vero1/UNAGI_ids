@@ -1,4 +1,3 @@
-
 import CONFIG from '../config.js';
 
 const suspectsBackendURL = `${CONFIG.API_URL}/suspects`;
@@ -35,9 +34,19 @@ async function viewAllSuspects() {
 }
     try {
         const urlParams = new URLSearchParams(window.location.search);
-        const case_id = urlParams.get('id');
+        const level_id = urlParams.get('id');
 
-        if (!case_id) return;
+        if (!level_id) return;
+
+        const responseCase = await fetch(`${CONFIG.API_URL}/cases?level_id=${levelId}`);
+        const cases = await responseCase.json();
+
+        if (cases.length === 0) {
+            console.warn("No hay un caso para este nivel");
+            return;
+        }
+
+        const case_id = cases[0].id
 
         const response = await fetch(`${suspectsBackendURL}/case/${case_id}`);
         const data = await response.json();
@@ -99,12 +108,20 @@ function initAddSuspectForm() {
 async function handleAddSuspectSubmit() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
-        let case_id = urlParams.get('id') || localStorage.getItem("currentCaseID");
+        let level_id = urlParams.get('id') || localStorage.getItem("currentCaseID");
 
-        if (!case_id || isNaN(case_id)) {
-            alert("Error: El ID del caso no es válido. Regresa a la lista de niveles.");
+        if (!level_id) {
+            alert("Error: No se encontro el ID del nivel");
             return;
         }
+        const responseCase = await fetch(`${CONFIG.API_URL}/cases?level_id=${level_id}`);
+        const cases = await responseCase.json();
+
+        if (!cases || cases.length === 0) {
+            alert("Este nivel no tiene un Caso creado. Crea el caso primero.");
+            return;
+        }
+        const realCaseId = cases[0].id;
 
         const nameInput = document.getElementById('add-name_suspect');
         const name_suspect = nameInput.value.trim();
@@ -116,7 +133,7 @@ async function handleAddSuspectSubmit() {
         }
 
         const newSuspect = {
-            case_id: parseInt(case_id),
+            case_id: realCaseId,
             name_suspect,
             relation: document.getElementById('add-relation')?.value.trim() || null,
             motive: document.getElementById('add-motive')?.value.trim() || null,
@@ -132,8 +149,7 @@ async function handleAddSuspectSubmit() {
 
         if (response.ok) {
             alert("Sospechoso creado");
-            const idToRedirect = case_id || localStorage.getItem("currentCaseID");
-            window.location.href = `edit-level.html?id=${idToRedirect}#tab-sospechosos`;
+            window.location.href = `edit-level.html?id=${level_id}#tab-sospechosos`;
         } else {
             const errorData = await response.json();
             alert(`Error del Servidor: ${errorData.details}`);
