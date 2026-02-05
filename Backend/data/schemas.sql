@@ -74,41 +74,49 @@ INSERT INTO users (name, country, birth_date, email, password, role) VALUES
 ('Jugador', 'España', '2001-10-10', 'player@test.com', 'user1234', 'user');
 
 INSERT INTO levels (numbers, title, sinopsis, image_url) VALUES 
-(1, 'Última Función en el Grand Opera', 'La soprano estrella colapsó en pleno clímax. El telón cayó, pero el asesino sigue tras bambalinas.', '/assets/levels/mansion_level.jpg'),
-(2, 'El Algoritmo Mortal', 'Un genio de la ciberseguridad aparece muerto en un búnker digital sin conexión física al exterior.', '/assets/levels/mansion_level.jpg'),
-(3, 'Cenizas en el Viñedo', 'Durante una cata a ciegas, el patriarca fallece tras probar su reserva más cara. Un brindis que resultó ser el último.', '/assets/levels/mansion_level.jpg');
+(1, 'Última Función en el Grand Opera', 'La soprano estrella colapsó. El telón cayó, pero el asesino dejó un rastro digital en los accesos.', 'https://us.123rf.com/450wm/duha127/duha1272304/duha127230400352/211458408-interior-del-teatro-bolshoi-de-mosc%C3%BA.jpg?ver=6'),
+(2, 'El Algoritmo Mortal', 'Un genio muerto en un búnker. El sistema de refrigeración fue manipulado físicamente.', 'https://definicion.de/wp-content/uploads/2012/10/subterraneo.jpg'),
+(3, 'Cenizas en el Viñedo', 'Muerte por polen en una cava. El año de la reserva de vino oculta la verdad.', 'https://www.cava.wine/media/images/Cava-Do-Conservacion.2e16d0ba.fill-800x800.png'),
+(4, 'Crisis en Boedo', 'El presidente de San Lorenzo hallado sin vida. El asesino dejó una marca de identidad cuerva en la escena.', 'https://www.clarin.com/img/2023/12/27/GILpR27gu_2000x1500__1.jpg');
 
 INSERT INTO user_levels (user_id, level_id, current_status) VALUES 
 (1, 1, 'in_progress');
-
+-- --- CASOS ---
 INSERT INTO cases (level_id, puzzle_code, victim, scene, cause_of_death, peculiar_element, time_of_death_from, time_of_death_to, pista_puzzle) VALUES 
-(1, 'OPERA_123', 'Elena Vance, 28 años, Soprano', 'Camerino principal', 'Inhalación de gas tóxico', 'Una rosa negra fresca sobre el tocador', '20:00', '20:30', 'El asesino usó una tarjeta de acceso'),
-(2, 'TECH_456', 'Ian Kross, 34 años, Programador', 'Servidor central refrigerado', 'Hipotermia inducida', 'Teclado con desgaste solo en teclas X, O y Enter', '02:00', '04:00', 'La clave está en el acceso físico a la consola'),
-(3, 'WINE_789', 'Don Valerio Moretti, 72 años', 'Cava subterránea', 'Shock anafiláctico', 'Residuo de polen de flor extinta en la copa', '21:00', '21:15', 'El veneno fue introducido mucho antes de abrir la botella');
+(1, '2015', 'Elena Vance', 'Camerino principal', 'Gas tóxico', 'Rosa negra fresca', '20:00', '20:30', 'Contrato ensangrentado. Julián sabía que Elena planeaba echarlo.'),
+(2, '0512', 'Ian Kross', 'Servidor central', 'Hipotermia', 'Teclas X, O gastadas', '02:00', '04:00', 'Log: El sistema se enfrió desde la PC de Fox el 05/12 a las 03AM.'),
+(3, '1972', 'Don Valerio Moretti', 'Cava subterránea', 'Shock anafiláctico', 'Polen extinto en copa', '21:00', '21:15', 'Hallazgo: Corchos perforados y polen en el despacho de Dante.'),
+(4, '2014', 'Marcelo Moretti', 'Oficina presidencial', 'Asfixia con bufanda', 'Carnet de socio antiguo', '18:30', '19:45', 'Revelación: El carnet pertenece al abuelo de Camejo.');
 
+-- --- SOSPECHOSOS ---
 INSERT INTO suspects (case_id, name_suspect, relation, motive, evidence_text, is_culprit) VALUES 
-(1, 'Julián Castro', 'Coprotagonista', 'Elena lo iba a reemplazar por un tenor más joven.', 'Frasco de ácido sulfúrico vacío en su maletín.', TRUE),
-(1, 'Sofía Méndez', 'Asistente', 'Elena la había despedido esa misma mañana.', 'Nota de despido arrugada en su bolsillo.', FALSE),
-(1, 'Marco Rossi', 'Director', 'Pasión obsesiva no correspondida.', 'Cartas de amor anónimas en papel oficial.', FALSE),
-(2, 'Dra. Aristhé Fox', 'Socia', 'Evitar que Kross liberara el código fuente gratis.', 'Comando de ejecución programado desde su terminal.', TRUE),
-(2, 'Leo Varga', 'Becario', 'Venganza por robo de propiedad intelectual.', 'Disco duro oculto con software de bloqueo.', FALSE),
-(2, 'Sargento Miller', 'Seguridad', 'Soborno de una empresa rival.', 'Depósito de 500k en paraíso fiscal.', FALSE),
-(3, 'Dante Moretti', 'Hijo mayor', 'El padre iba a desheredarlo por sus métodos industriales.', 'Invernadero secreto con flores de polen mortal.', TRUE),
-(3, 'Isabella Moretti', 'Hija menor', 'Vender las tierras para un complejo hotelero.', 'Contrato de venta pre-firmado con constructora.', FALSE),
-(3, 'Hugo Blanco', 'Sommelier', 'Valerio descubrió que era un impostor.', 'Diploma falsificado y kit de jeringas.', FALSE);
+(1, 'Julián Castro', 'Coprotagonista', 'Iba a ser reemplazado.', 'Tarjeta de acceso con entrada a las 20:15.', TRUE),
+(1, 'Sofía Méndez', 'Asistente', 'Despido reciente.', 'Nota de despido arrugada.', FALSE),
+(2, 'Dra. Aristhé Fox', 'Socia', 'Control del código.', 'Calendario con el 05/12 marcado como "Día del Cierre".', TRUE),
+(2, 'Leo Varga', 'Becario', 'Robo de ideas.', 'Disco duro con software de bloqueo.', FALSE),
+(3, 'Dante Moretti', 'Hijo mayor', 'Herencia y ambición.', 'Botella de cosecha 1972 abierta con rastros de polen.', TRUE),
+(3, 'Hugo Blanco', 'Sommelier', 'Impostor descubierto.', 'Diploma falsificado y jeringas.', FALSE),
+(4, 'Manuel Camejo', 'Vocal Opositor', 'Control del club.', 'Clave personal usada para el cierre de oficina a las 20:14.', TRUE),
+(4, 'Chiqui Tapia', 'Presidente AFA', 'Poder político.', 'Amenazas por arbitrajes polémicos.', FALSE);
 
+-- --- DRAG & DROP (Pistas para los códigos) ---
 INSERT INTO game_drag (case_id, description, correct_category) VALUES 
-(1, 'Mancha extraña en la alfombra', 'Evidencia'),
-(1, 'Carta de amor antigua', 'Irrelevante'),
-(1, 'Botella de vino abierta', 'Evidencia'),
-(1, 'Ticket de lavandería', 'Irrelevante');
+(1, 'Tarjeta magnética: Registro de acceso a las 20:15.', 'Oportunidad'),
+(1, 'Frasco de veneno en maletín de maquillaje.', 'Metodo'),
+(1, 'Contrato de reemplazo de Elena.', 'Motivo'),
+(2, 'Calendario: El 05/12 figura como fecha límite.', 'Oportunidad'),
+(2, 'Script remoto para apagar ventiladores.', 'Metodo'),
+(2, 'Chat: Fox planeaba vender el código.', 'Motivo'),
+(3, 'Etiqueta: "Reserva Especial" cosecha 1972.', 'Oportunidad'),
+(3, 'Jeringa para inyectar polen en el corcho.', 'Metodo'),
+(3, 'Testamento: Donación de tierras hoy mismo.', 'Motivo'),
+(4, 'Reloj de oficina: Agujas detenidas a las 20:14.', 'Oportunidad'),
+(4, 'Bufanda de lana con restos de ADN.', 'Metodo'),
+(4, 'Balance contable con deudas millonarias.', 'Motivo');
 
+-- --- INTERROGATORIOS ---
 INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2) VALUES 
-(1, 'Después de mi escena a las 20:00, me quedé en el bar del teatro celebrando con los técnicos.', 'El registro de acceso muestra que tu tarjeta magnética abrió el pasillo de camerinos a las 20:15.', 'La rosa negra tiene tus huellas dactilares.', 'Vieron a tu asistente comprando el veneno ayer.'),
-(2, 'Nunca entraría al camerino sin permiso, respetaba demasiado su ritual previo al show.', 'El personal de limpieza dice que te vio salir de allí llorando a las 19:45.', 'Tu nota de despido tiene sangre.', 'Elena no tenía rituales previos.'),
-(3, 'Estuve afinando los instrumentos en el foso hasta un minuto antes de que subiera el telón.', 'El primer violín dice que estuviste ausente durante toda la prueba de sonido.', 'Tus cartas son evidencia de acoso.', 'El humidificador era tuyo.'),
-(4, 'Cuando se cortó la energía, yo estaba en el piso 10 intentando restablecer el sistema desde la consola de emergencia.', 'La consola de emergencia requiere una llave física que estuvo en la caja fuerte todo el día.', 'El sistema dice que tu contraseña fue la última en usarse.', 'Te vieron salir del servidor con una campera de invierno.'),
-(5, 'Yo no sé nada de servidores, solo me encargo de organizar los cables y el inventario.', 'Tu firma aparece en los logs de actualización del núcleo del servidor de la semana pasada.', 'El disco duro tiene tu nombre.', 'Kross no te robó ninguna tesis.'),
-(6, 'Las cámaras fallaron por el frío, no es mi culpa que el equipo sea sensible.', 'Las cámaras de ese sector tienen su propio sistema de calefacción independiente.', 'Tu cuenta bancaria dice lo contrario.', 'El frío no afecta a los sensores digitales.'),
-(7, 'Serví el vino directamente de la botella sellada frente a todos; es imposible que yo haya puesto algo dentro sin que lo vieran.', 'El corcho tiene una perforación de aguja milimétrica hecha antes de colocar la cápsula de plomo.', 'Tu hermana te vio poner polen en su copa.', 'El vino tenía un sabor amargo inconfundible.'),
-(8, 'Yo ni siquiera bebo vino tinto debido a mi migraña, me serví agua toda la noche.', 'El análisis de tu copa vacía muestra restos de taninos del mismo vino que mató a tu padre.', 'Tu contrato de venta te incrimina.', 'El agua estaba envenenada también.'),
+(1, 'Estuve en el escenario hasta las 20:30.', 'El registro indica que tu tarjeta entró a las 20:15.', 'Vieron flores.', 'Camerino lejos.'),
+(3, 'El 05/12 estuve en una conferencia fuera del búnker.', 'El log registra tu huella digital en el servidor ese día.', 'Código simple.', 'Ian no sabía C.'),
+(5, 'Esa botella de 1972 estaba bajo llave.', 'Encontramos una copia de la llave en tu escritorio.', 'Vino picado.', 'Padre prefería 1980.'),
+(7, 'A las 20:00 ya estaba en casa viendo el partido.', 'El sistema registró tu clave cerrando la oficina a las 20:14.', 'Moretti te mandó un chat.', 'Te vieron corriendo.');
