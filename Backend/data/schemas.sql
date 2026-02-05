@@ -115,8 +115,13 @@ INSERT INTO game_drag (case_id, description, correct_category) VALUES
 (4, 'Balance contable con deudas millonarias.', 'Motivo');
 
 -- --- INTERROGATORIOS ---
+-- --- INTERROGATORIOS ---
 INSERT INTO interrogations (suspect_id, statement_text, correct_contradiction, wrong_option_1, wrong_option_2) VALUES 
 (1, 'Estuve en el escenario hasta las 20:30.', 'El registro indica que tu tarjeta entró a las 20:15.', 'Vieron flores.', 'Camerino lejos.'),
+(2, 'Yo respetaba a Elena, nunca entraría a su camerino sin permiso.', 'Varios testigos te vieron salir de allí llorando a las 19:45.', 'Encontramos veneno.', 'Elena te prometió un aumento.'),
 (3, 'El 05/12 estuve en una conferencia fuera del búnker.', 'El log registra tu huella digital en el servidor ese día.', 'Código simple.', 'Ian no sabía C.'),
+(4, 'Soy un becario, no tengo acceso físico al servidor central.', 'Tu disco duro tiene un software usado para saltar la seguridad física.', 'Fox dice que vos lo instalaste.', 'Ian te denunció por plagio.'),
 (5, 'Esa botella de 1972 estaba bajo llave.', 'Encontramos una copia de la llave en tu escritorio.', 'Vino picado.', 'Padre prefería 1980.'),
-(7, 'A las 20:00 ya estaba en casa viendo el partido.', 'El sistema registró tu clave cerrando la oficina a las 20:14.', 'Moretti te mandó un chat.', 'Te vieron corriendo.');
+(6, 'Serví el vino sellado; es imposible poner algo dentro.', 'El diploma de sommelier en tu oficina es falso y resta ética a tu palabra.', 'Isabella te vio inyectando.', 'El vino era de otra cosecha.'),
+(7, 'A las 20:00 ya estaba en casa viendo el partido.', 'El sistema registró tu clave cerrando la oficina a las 20:14.', 'Moretti te mandó un chat.', 'Te vieron corriendo.'),
+(8, 'Esa noche estuve en una cena en Ezeiza, hay fotos.', 'Tu chofer declaró que te dejó en la puerta de la sede a las 18:45.', 'Los árbitros dicen que no llegaste.', 'Se halló una bufanda con tus iniciales.');
