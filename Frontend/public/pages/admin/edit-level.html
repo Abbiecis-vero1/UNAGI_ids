@@ -126,7 +126,7 @@
                     Lista de Sospechosos
                 </h2>
                 <div>
-                    <a href="add-suspect.html" class="button is-success" style="display: flex; align-items: center; gap: 8px;">
+                    <a id="btn-add-suspect-link" href="add-suspect.html" class="button is-success" style="display: flex; align-items: center; gap: 8px;">
                         <i class="fas fa-plus"></i>
                         Agregar Sospechoso
                     </a>
@@ -278,51 +278,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div id="tab-evidencias" class="tab-content">
-            <h2 class="title is-5 pb-2">Objetos del Escenario</h2>
-            <p class="subtitle is-6 mb-4 has-text-grey">Arrastrar y Soltar: Configura la clasificación correcta.</p>
-
-            <form id="form-create-items">
-                <table class="table is-fullwidth is-hoverable is-striped">
-                <thead>
-                    <tr>
-                        <th>Caso id</th>
-                        <th>Id</th>
-                        <th>Evidencia encontrada</th>
-                        <th>Clasificación</th>
-                        <th class="has-text-right">Acción</th>
-                    </tr>
-                </thead>
-                <tbody id="table-dragdrop">
-            
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td>#</td>
-                        <td><span class="is-light">Nuevo</span></td> <td>
-                            <input id="description" class="input is-small" type="text" placeholder="Escribe la evidencia..." required>
-                        </td>
-                        <td>
-                            <div class="select is-small is-fullwidth">
-                                <select id="correct_category">
-                                    <option value="Método">Método</option>
-                                    <option value="Oportunidad">Oportunidad</option>
-                                    <option value="Motivo">Motivo</option>
-                                </select>
-                            </div>
-                        </td>
-                        
-                        <td class="has-text-right">
-                            <button class="button is-small is-success" type="submit">
-                                <span class="icon is-small"><i class="fas fa-plus"></i></span>
-                            </button>
-                        </td>
-                    </tr>
-                </tfoot>
-            </table>
-            </form>
         </div>
 
         <div id="tab-interrogatorio" class="tab-content">

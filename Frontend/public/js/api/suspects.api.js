@@ -96,7 +96,6 @@ function initAddSuspectForm() {
     }
 }
 
-
 async function handleAddSuspectSubmit() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
@@ -124,7 +123,7 @@ async function handleAddSuspectSubmit() {
             evidence_text: document.getElementById('add-evidence_text')?.value.trim() || null,
             is_culprit: document.getElementById('add-is_culprit')?.value === "true"
         };
-
+        
         const response = await fetch(suspectsBackendURL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
