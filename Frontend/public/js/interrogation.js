@@ -1,4 +1,4 @@
-import CONFIG from '../config.js';
+import CONFIG from './config.js';
 
 const BackendURL = `${CONFIG.API_URL}`;
 
@@ -68,8 +68,8 @@ const BackendURL = `${CONFIG.API_URL}`;
       const div = document.createElement("div");
       div.className = "box is-clickable mb-3";
       div.innerHTML = `
-        <strong>${i.suspect}</strong>
-        <p class="mt-2">${i.statement}</p>
+            <strong>${i.suspect || "Sospechoso"}</strong>
+            <p class="mt-2">${i.statement || "Sin declaración"}</p>
       `;
 
       div.addEventListener("click", () => loadInterrogationIntoForm(i));
@@ -79,19 +79,13 @@ const BackendURL = `${CONFIG.API_URL}`;
 
   function loadInterrogationIntoForm(i) {
     currentInterrogationId = i.id;
-    statementInput.value = i.statement_text;
-    correctContradictionInput.value = i.answer;
+    statementInput.value = i.statement || "";
+    correctContradictionInput.value = i.answer || "";
 
     if (i.suspect_id) {
           suspectsSelect.value = i.suspect_id;
-      } else {
-          const option = Array.from(suspectsSelect.options).find(opt => opt.text === i.name_suspect);
-          if (option) suspectsSelect.value = option.value;
-      }
-
-    const wrongs = i.options.filter(
-      o => o !== i.answer
-    );
+      } 
+    const wrongs = i.options.filter(opt => opt !== i.answer);
 
     wrongOption1Input.value = wrongs[0] || "";
     wrongOption2Input.value = wrongs[1] || "";
@@ -165,4 +159,3 @@ const BackendURL = `${CONFIG.API_URL}`;
 window.loadInterrogationIntoForm = loadInterrogationIntoForm;
 window.resetForm = resetForm;
 window.loadInterrogations = loadInterrogations;
-
