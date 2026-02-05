@@ -19,8 +19,9 @@
   const interrogationsList = document.getElementById("interrogations-list");
 
   async function loadCaseByLevel() {
-    const res = await fetch(`${CASES_API_URL}/level/${levelId}`);
-    const data = await res.json();
+    const res = await fetch(`${CASES_API_URL}?level_id=${levelId}`);
+    const cases = await res.json();
+    const data = cases[0];
 
     if (!data || !data.id) {
       console.error("No se encontró el caso para este nivel");
@@ -41,7 +42,7 @@
     suspects.forEach(s => {
       const option = document.createElement("option");
       option.value = s.id;
-      option.textContent = s.name;
+      option.textContent = s.name_suspect;
       suspectsSelect.appendChild(option);
     });
   }
