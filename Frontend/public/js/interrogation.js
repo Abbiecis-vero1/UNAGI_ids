@@ -26,12 +26,13 @@ const BackendURL = `${CONFIG.API_URL}`;
     const cases = await res.json();
     const data = cases[0];
 
-    if (!data || !data.id) {
+    if (!data || data.length === 0) {
       console.error("No se encontró el caso para este nivel");
       return;
     }
 
-    currentCaseId = data.id;
+    currentCaseId = data[0].id;
+    console.log("Case ID cargado:", currentCaseId);
   }
 
   async function loadSuspects() {
@@ -73,13 +74,13 @@ const BackendURL = `${CONFIG.API_URL}`;
 
   function loadInterrogationIntoForm(i) {
     currentInterrogationId = i.id;
-    statementInput.value = i.statement;
+    statementInput.value = i.statement_text;
     correctContradictionInput.value = i.answer;
 
     if (i.suspect_id) {
           suspectsSelect.value = i.suspect_id;
       } else {
-          const option = Array.from(suspectsSelect.options).find(opt => opt.text === i.suspect);
+          const option = Array.from(suspectsSelect.options).find(opt => opt.text === i.name_suspect);
           if (option) suspectsSelect.value = option.value;
       }
 
