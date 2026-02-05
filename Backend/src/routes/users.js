@@ -66,7 +66,7 @@ router.post("/", async (req, res) => {
         const userExists = await getUserByEmail(email);
         
         if (userExists) {
-            return res.status(409).json({ error: "El correo electrónico ya está registrado" }); // 409 = Conflict
+            return res.status(409).json({ error: "El correo electrónico ya está registrado" });
         }
 
         const newUsers = await createUsers(
