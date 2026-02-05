@@ -174,27 +174,20 @@
         <div class="container mt-5">
             <div class="panel-interno">
                 <h2 class="title is-4 mb-1">Análisis de Declaraciones</h2>
-                <p class="has-text-white mb-5"></p> 
+                <p class="has-text-white mb-5">
+                Selecciona la opción que contradice la respuesta del acusado
+                </p> 
+
                 <div class="columns"> 
                     <div class="column"> 
                         <div class="p-4 cont-juego">
-                            <h4 class="is-size-5 mb-5 has-text-centered">Declaración de Sofía: "Estuve en casa viendo películas toda la noche"</h4>
 
-                            <div class="buttons is-centered">
-                                
-                                <button class="button has-text-white mb-3 option p-3">
-                                    Huellas en la escena del crimen
-                                </button>
+                            <div id="interrogation-container" class="block"></div>
 
-                                <button class="button has-text-white mb-3 option p-3">
-                                    Registro de su tarjeta en cafetería a las 21:15
-                                </button>
-
-                                <button class="button has-text-white mb-3 option p-3">
-                                    Conocimiento del sistema de alarmas
-                                </button>
-
-                            </div>
+                            <div 
+                                id="interrogation-message" 
+                                class="notification is-hidden mt-4"
+                            ></div>
                         </div>
                     </div>
                 </div>
