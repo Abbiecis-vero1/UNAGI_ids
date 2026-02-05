@@ -1,4 +1,5 @@
-const usersBackendURL = 'http://localhost:3000/users';
+import CONFIG from '../config.js';
+const usersBackendURL = `${CONFIG.API_URL}/users`;
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("loginForm");
@@ -135,3 +136,6 @@ function initLogin(form){
         }
     });
 }
+
+window.createUser = createUser;
+window.initLogin = initLogin;

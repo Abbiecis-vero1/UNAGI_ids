@@ -3,7 +3,6 @@ import { levelModel } from "../models/levels.model.js";
 
 const router = express.Router();
 
-// Endpoint: GET /api/levels
 router.get("/", async (req, res) => {
     try {
         const levels = await levelModel.findAll();
@@ -19,7 +18,7 @@ router.get("/", async (req, res) => {
 
 });
 
-// Endpoint: GET /api/levels/:id
+
 router.get("/:id", async (req, res) => {
     try {
         const level = await levelModel.findById(req.params.id);
@@ -29,7 +28,7 @@ router.get("/:id", async (req, res) => {
         res.status(500).json({ error: "Error en la DB" });
     }
 });
-// POST (Crear)
+
 router.post("/", async (req, res) => {
     try {
         const newLevel = await levelModel.create(req.body);
@@ -40,7 +39,7 @@ router.post("/", async (req, res) => {
     }
 });
 
-// PUT (Actualizar)
+
 router.put("/:id", async (req, res) => {
     try {
         const updated = await levelModel.update(req.params.id, req.body);
@@ -54,7 +53,7 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-// DELETE
+
 router.delete("/:id", async (req, res) => {
     try {
         const deleted = await levelModel.delete(req.params.id);

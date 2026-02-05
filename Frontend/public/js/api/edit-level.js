@@ -1,7 +1,7 @@
+import CONFIG from '../config.js';
 const urlParams = new URLSearchParams(window.location.search);
 const levelId = urlParams.get('id') || 1; 
-// const levelsBackendURL = 'http://localhost:3000/api/levels';
-
+const levelsBackendURL = `${CONFIG.API_URL}/levels`;
 
 async function cargarDatosDelNivel() {
     try {
@@ -52,3 +52,5 @@ document.getElementById('btn-guardar-nivel').addEventListener('click', async () 
         console.error('Error:', error);
     }
 });
+
+window.cargarDatosDelNivel = cargarDatosDelNivel;

@@ -11,7 +11,7 @@ const Interrogation = {
                     i.correct_contradiction,
                     i.wrong_option_1,
                     i.wrong_option_2,
-                    s.name AS suspect_name
+                    s.name_suspect AS suspect_name
                 FROM interrogations i
                 JOIN suspects s ON i.suspect_id = s.id
                 WHERE s.case_id = $1`;

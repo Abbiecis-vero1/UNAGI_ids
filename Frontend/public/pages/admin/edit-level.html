@@ -74,6 +74,9 @@
             <li data-tab="tab-evidencias">
                 <a><span class="icon"><i class="fas fa-search"></i></span> <span>Items del juego</span></a>
             </li>
+            <li data-tab="tab-interrogatorio">
+                <a><span class="icon"><i class="fas fa-search"></i></span> <span>Interrogatorio</span></a>
+            </li>
         </ul>
     </div>
 
@@ -123,7 +126,7 @@
                     Lista de Sospechosos
                 </h2>
                 <div>
-                    <a href="add-suspect.html" class="button is-success" style="display: flex; align-items: center; gap: 8px;">
+                    <a id="btn-add-suspect-link" href="add-suspect.html" class="button is-success" style="display: flex; align-items: center; gap: 8px;">
                         <i class="fas fa-plus"></i>
                         Agregar Sospechoso
                     </a>
@@ -277,60 +280,103 @@
             </div>
         </div>
 
-        <div id="tab-evidencias" class="tab-content">
-            <h2 class="title is-5 pb-2">Objetos del Escenario</h2>
-            <p class="subtitle is-6 mb-4 has-text-grey">Arrastrar y Soltar: Configura la clasificación correcta.</p>
-
-            <form id="form-create-items">
-                <table class="table is-fullwidth is-hoverable is-striped">
-                <thead>
-                    <tr>
-                        <th>Caso id</th>
-                        <th>Id</th>
-                        <th>Evidencia encontrada</th>
-                        <th>Clasificación</th>
-                        <th class="has-text-right">Acción</th>
-                    </tr>
-                </thead>
-                <tbody id="table-dragdrop">
+        <div id="tab-interrogatorio" class="tab-content">
+            <h2 class="title is-5 pb-2" style="border-bottom: 1px solid var(--bulma-border);;">Interrogatorio de sospechosos</h2>
             
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td>#</td>
-                        <td><span class="is-light">Nuevo</span></td> <td>
-                            <input id="description" class="input is-small" type="text" placeholder="Escribe la evidencia..." required>
-                        </td>
-                        <td>
-                            <div class="select is-small is-fullwidth">
-                                <select id="correct_category">
-                                    <option value="Método">Método</option>
-                                    <option value="Oportunidad">Oportunidad</option>
-                                    <option value="Motivo">Motivo</option>
-                                </select>
-                            </div>
-                        </td>
-                        
-                        <td class="has-text-right">
-                            <button class="button is-small is-success" type="submit">
-                                <span class="icon is-small"><i class="fas fa-plus"></i></span>
-                            </button>
-                        </td>
-                    </tr>
-                </tfoot>
-            </table>
-            </form>
-        </div>
+            <div class="field mt-4 mb-5">
+                <label class="label">Sospechoso</label>
+
+                <div class="control" style="max-width: 400px;">
+                    <div class="select is-fullwidth">
+                        <select id="suspects-select">
+                            <option value="">Seleccionar sospechoso</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="interrogations-list" class="mb-5"></div>
+
+            <div class="box">
+
+                <h3 class="title is-6 mb-4">Interrogatorio</h3>
+
+                <form id="interrogation-form">
+                    <input type="hidden" id="interrogation-id" />
+
+                    <div class="field">
+                        <label class="label">Declaración del sospechoso</label>
+                        <div class="control">
+                            <textarea
+                                id="statement-text"
+                                class="textarea"
+                                rows="4"
+                                placeholder="Escribí la declaración del sospechoso..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Contradicción correcta</label>
+                        <div class="control">
+                            <textarea
+                                id="correct-contradiction"
+                                class="textarea is-info"
+                                rows="3"
+                                placeholder="Respuesta correcta que contradice la declaración"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Opción incorrecta 1</label>
+                        <div class="control">
+                            <textarea
+                                id="wrong-option-1"
+                                class="textarea"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Opción incorrecta 2</label>
+                        <div class="control">
+                            <textarea
+                                id="wrong-option-2"
+                                class="textarea"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field is-grouped mt-5">
+                        <button class="button is-primary">
+                           Guardar
+                        </button>
+                        <button
+                            type="button"
+                            id="delete-interrogation"
+                            class="button is-light"
+                            hidden
+                            >Borrar
+                         </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>  
     </div>
 </main>
 
 
-  <script src="../../js/api/users.api.js"></script>
-  <script src="../../js/api/gameDragDrop.api.js"></script>
-  <script src="../../js/admin.js"></script>
-  <script src="../../js/api/suspects.api.js"></script>
-  <script src="../../js/api/edit-level.js"></script>
-  <script src="../../js/adminCases.js"></script>
+  <script type="module" src="../../js/api/users.api.js"></script>
+  <script type="module" src="../../js/api/gameDragDrop.api.js"></script>
+  <script type="module" src="../../js/admin.js"></script>
+  <script type="module" src="../../js/api/suspects.api.js"></script>
+  <script type="module" src="../../js/api/edit-level.js"></script>
+  <script type="module" src="../../js/adminCases.js"></script>
+  <script type="module" src="../../js/interrogation.js"></script>
   <script>
     const tabs = document.querySelectorAll('.tabs li');
     const tabContents = document.querySelectorAll('.tab-content');

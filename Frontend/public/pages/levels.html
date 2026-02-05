@@ -64,8 +64,9 @@
         </nav>      
     </header>
 
-    <div class="nivel0">
-        <h2 class="nivel0-titulo">Nivel 0</h2>
+    <div>
+        <h2 class="levels-titulo">Niveles</h2>
+        <h4 class="levels-subtitulo">¡Elige tu siguiente caso!</h4>
     </div>
 
     <div class="carrusel-container">
@@ -74,9 +75,7 @@
         <button class="flecha flecha-derecha" onclick="moverCarrusel(1)">&#10095;</button>
         
         <div class="indicadores">
-            <span class="indicador activo" onclick="irANivel(0)"></span>
-            <span class="indicador" onclick="irANivel(1)"></span>
-            <span class="indicador" onclick="irANivel(2)"></span>
+            
         </div>
     </div>
 
@@ -111,9 +110,9 @@
         </div>
     </footer>
 
-    <script src="../js/api/levels.api.js"></script>
-    <script src="../js/navbar.js"></script>     
-    <script src="../js/niveles.js"></script>
+    <script type="module" src="../js/api/levels.api.js"></script>
+    <script type="module" src="../js/navbar.js"></script>     
+    <script type="module" src="../js/niveles.js"></script>
      
 </body>
 </html>

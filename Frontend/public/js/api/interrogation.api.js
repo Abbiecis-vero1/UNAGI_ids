@@ -1,8 +1,9 @@
-(() => {
-const BackendURL = 'http://localhost:3000';
+import CONFIG from '../config.js';
+
+const BackendURL = `${CONFIG.API_URL}`;
 const params = new  URLSearchParams(window.location.search);
 const levelId = params.get('id');
-
+let currentCaseId = null;
 let tryCompleted = false; 
 
 async function interrogationGame() {
@@ -15,7 +16,9 @@ async function interrogationGame() {
         const cases = await response.json();
 
         if (cases.length === 0) return;
-            
+        
+        currentCaseId = cases[0].id;
+
         if (document.getElementById("interrogation-container")) {
             loadInterrogation();
         }
@@ -27,7 +30,7 @@ async function interrogationGame() {
 
 async function loadInterrogation() {
     try {
-        const response = await fetch(`${BackendURL}/interrogation/case/${levelId}`);
+        const response = await fetch(`${BackendURL}/interrogation/case/${currentCaseId}`);
         if (!response.ok) throw new Error("Error fetching interrogation");
 
         const interrogation = await response.json();
@@ -111,4 +114,3 @@ function shuffleArray(array) {
 document.addEventListener("DOMContentLoaded", interrogationGame);
 window.interrogationGame = interrogationGame;
 
-})();
