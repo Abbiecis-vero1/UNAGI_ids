@@ -1,7 +1,10 @@
-(() => {
-  const API_URL = "http://localhost:3000/interrogation";
-  const CASES_API_URL = "http://localhost:3000/cases";
-  const SUSPECTS_API_URL = "http://localhost:3000/suspects";
+import CONFIG from '../config.js';
+
+const BackendURL = `${CONFIG.API_URL}`;
+
+  const API_URL = `${CONFIG.API_URL}/interrogation`;
+  const CASES_API_URL = `${CONFIG.API_URL}/cases`;
+  const SUSPECTS_API_URL = `${CONFIG.API_URL}/suspects`;
 
   const params = new URLSearchParams(window.location.search);
   const levelId = params.get("id");
@@ -152,4 +155,8 @@
     await loadSuspects();
     await loadInterrogations();
   });
-})();
+  
+window.loadInterrogationIntoForm = loadInterrogationIntoForm;
+window.resetForm = resetForm;
+window.loadInterrogations = loadInterrogations;
+

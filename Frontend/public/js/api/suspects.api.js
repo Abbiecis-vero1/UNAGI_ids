@@ -29,6 +29,10 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 async function viewAllSuspects() {
+    if (!window.location.search.includes('id=') && localStorage.getItem("currentCaseID")) {
+    const savedID = localStorage.getItem("currentCaseID");
+    window.location.href = `edit-level.html?id=${savedID}#tab-sospechosos`;
+}
     try {
         const urlParams = new URLSearchParams(window.location.search);
         const case_id = urlParams.get('id');
@@ -92,7 +96,6 @@ function initAddSuspectForm() {
     }
 }
 
-
 async function handleAddSuspectSubmit() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
@@ -120,7 +123,7 @@ async function handleAddSuspectSubmit() {
             evidence_text: document.getElementById('add-evidence_text')?.value.trim() || null,
             is_culprit: document.getElementById('add-is_culprit')?.value === "true"
         };
-
+        
         const response = await fetch(suspectsBackendURL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -129,7 +132,8 @@ async function handleAddSuspectSubmit() {
 
         if (response.ok) {
             alert("Sospechoso creado");
-            window.location.href = `edit-level.html?id=${case_id}#tab-sospechosos`;
+            const idToRedirect = case_id || localStorage.getItem("currentCaseID");
+            window.location.href = `edit-level.html?id=${idToRedirect}#tab-sospechosos`;
         } else {
             const errorData = await response.json();
             alert(`Error del Servidor: ${errorData.details}`);
@@ -232,12 +236,12 @@ async function handleEditSuspectSubmit(suspectId) {
         
         if (response.ok) {
             const result = await response.json();
-            
+            const caseId = localStorage.getItem("currentCaseID");
             alert(" Sospechoso actualizado correctamente");
             localStorage.removeItem("suspectEditID");
             
             setTimeout(() => {
-                window.location.href = "edit-level.html#tab-sospechosos";
+                window.location.href = `edit-level.html?id=${caseId}#tab-sospechosos`;
             }, 1000);
             
         } else {
@@ -282,3 +286,4 @@ async function deleteSuspect(suspectId) {
 window.prepareEditSuspect = prepareEditSuspect;
 window.prepareDeleteSuspect = prepareDeleteSuspect;
 window.handleAddSuspectSubmit = handleAddSuspectSubmit;
+window.viewAllSuspects = viewAllSuspects;

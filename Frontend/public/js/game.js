@@ -5,8 +5,7 @@ const API_BASE_URL = `${CONFIG.API_URL}`;
 let currentCaseId = null;
 let selectedSuspectId = null;
 let currentCode = '';
-
-
+let currentLevel = null;
 
 async function initGame() {
     currentLevel = getLevelFromURL();
@@ -15,8 +14,6 @@ async function initGame() {
     await loadCaseData();
     updateTitle();
     setupEvents();
-
-   
 }
 
 window.addEventListener('caseReady', (event) => {
@@ -340,5 +337,9 @@ window.verifyCulprit = verifyCulprit;
 window.submitCode = submitCode;
 window.closeModal = closeModal;
 window.reselectSuspect = reselectSuspect;
-window.goToLevels = goToLevels;
-window.restartLevel = restartLevel;
+window.goToLevels = () => window.location.href = 'levels.html';
+window.restartLevel = () => window.location.reload();
+window.handleCodeInput = handleCodeInput;
+window.clearCodeInput = clearCodeInput;
+
+
