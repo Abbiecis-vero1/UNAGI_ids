@@ -91,33 +91,35 @@
 </main>
   <script type="module" src="../../js/api/users.api.js"></script>
   <script type="module" src="../../js/admin.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-    const countUsers = document.getElementById('total-users');
-    const countLevels = document.getElementById('total-levels')
-    
-    if(countUsers) {
-        try {
-            const response = await fetch('http://localhost:3000/users');
-            const users = await response.json();
-            countUsers.textContent = users.length;
-        } catch (error) {
-            countUsers.textContent = "-";
-            console.error("Error contando usuarios:", error);
-        }
-    }
+  <script type="module">
+    import CONFIG from '../../js/config.js'; 
 
-    if(countLevels){
-      try {
-            const response = await fetch('http://localhost:3000/levels');
-            const levels = await response.json();
-            countLevels.textContent = levels.length;
-        } catch (error) {
-            countLevels.textContent = "-";
-            console.error("Error contando niveles:", error);
+    document.addEventListener('DOMContentLoaded', async () => {
+        const countUsers = document.getElementById('total-users');
+        const countLevels = document.getElementById('total-levels');
+        
+        if(countUsers) {
+            try {
+                const response = await fetch(`${CONFIG.API_URL}/users`);
+                const users = await response.json();
+                countUsers.textContent = users.length;
+            } catch (error) {
+                countUsers.textContent = "-";
+                console.error("Error contando usuarios:", error);
+            }
         }
-    }
-});
-  </script>
+
+        if(countLevels){
+            try {
+                const response = await fetch(`${CONFIG.API_URL}/levels`);
+                const levels = await response.json();
+                countLevels.textContent = levels.length;
+            } catch (error) {
+                countLevels.textContent = "-";
+                console.error("Error contando niveles:", error);
+            }
+        }
+    });
+</script>
 </body>
 </html>
