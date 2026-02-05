@@ -22,17 +22,22 @@ const BackendURL = `${CONFIG.API_URL}`;
   const interrogationsList = document.getElementById("interrogations-list");
 
   async function loadCaseByLevel() {
-    const res = await fetch(`${CASES_API_URL}?level_id=${levelId}`);
-    const cases = await res.json();
-    const data = cases[0];
+    try {
+      const res = await fetch(`${CASES_API_URL}?level_id=${levelId}`);
+      const cases = await res.json();
 
-    if (!data || data.length === 0) {
-      console.error("No se encontró el caso para este nivel");
-      return;
+      if (!cases || cases.length === 0) {
+        console.error("No se encontró el caso para este nivel");
+        return;
+      }
+
+      const activeCase = cases[0];
+      currentCaseId = activeCase.id; 
+    
+      console.log("Case ID cargado con éxito:", currentCaseId);
+    } catch (error) {
+      console.error("Error cargando el caso:", error);
     }
-
-    currentCaseId = data[0].id;
-    console.log("Case ID cargado:", currentCaseId);
   }
 
   async function loadSuspects() {
